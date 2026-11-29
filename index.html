@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>UNDERTALE: LAST NIGHT</title>
-  <meta name="description" content="Playable 5-phase Undertale fan game with 24 non-repeating attacks, Hardcore difficulty, original 138-168 BPM Web Audio OST, Twilight Antechamber, and W.D. Gaster 4th-wall breaks.">
+  <title>NOT ANOTHER FAN GAME — Play the Original. Skip the Rest.</title>
+  <meta name="description" content="A playable, self-aware Undertale fan-game satire roasting the 10,000+ fan games out there: 5 absurd Sans/Gaster phases, studio synth OST, or one click to skip this AU and play the original.">
   <meta name="theme-color" content="#050508">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
@@ -12,13 +12,13 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="UNDERTALE: LAST NIGHT">
-  <meta property="og:description" content="5-Phase playable Undertale fan game with 24 non-repeating attacks, Hardcore difficulty, original 138-168 BPM Web Audio soundtrack, and W.D. Gaster 4th-wall breaks.">
+  <meta property="og:title" content="NOT ANOTHER FAN GAME — Undertale AU #4,827">
+  <meta property="og:description" content="Everyone makes a fan game of EVERY game—especially Undertale. Play the original and skip the other 9,999 (or survive our playable 5-phase parody).">
   <meta property="og:url" content="https://efeartn.github.io/UndertaleLastNight/">
   <meta property="og:image" content="https://efeartn.github.io/UndertaleLastNight/assets/og-preview.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="UNDERTALE: LAST NIGHT">
-  <meta name="twitter:image" content="https://efeartn.github.io/UndertaleLastNight/assets/og-preview.png">
+  <meta name="twitter:title" content="NOT ANOTHER FAN GAME">
+  <meta property="twitter:image" content="https://efeartn.github.io/UndertaleLastNight/assets/og-preview.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
@@ -28,9 +28,9 @@
   <div id="app">
     <header class="hud-bar" aria-label="Game controls">
       <div class="hud-brand">
-        <img src="assets/logo.png" alt="UNDERTALE: LAST NIGHT Logo" class="brand-logo" width="24" height="24">
-        <span class="brand-title">UNDERTALE: LAST NIGHT</span>
-        <span id="hudModePill" class="mode-pill">TITLE</span>
+        <img src="assets/logo.png" alt="NOT ANOTHER FAN GAME Logo" class="brand-logo" width="24" height="24">
+        <span class="brand-title">NOT ANOTHER FAN GAME</span>
+        <span id="hudModePill" class="mode-pill">AU #4827</span>
       </div>
       <div class="hud-actions">
         <div class="audio-group" aria-label="Audio settings">
@@ -57,9 +57,10 @@
           <button id="btnEndless" class="hud-btn hud-btn-sm" type="button" title="Endless Survival Mode (Phases 2-5)">∞ Endless</button>
         </div>
 
-        <button id="btnJukebox" class="hud-btn hud-btn-sm" type="button" title="Open Sound Test & Live Visualizer">🎵 Jukebox</button>
-        <button id="btnModifiers" class="hud-btn hud-btn-sm" type="button" title="Name, Outfits, Modifiers, SOUL Skins & Leaderboard">⚡ Mods</button>
-        <button id="btnAchievements" class="hud-btn" type="button" title="View Unlocked Trophies">🏆 Trophies (<span id="achCount">0/16</span>)</button>
+        <button id="btnSkipFanGame" class="hud-btn hud-btn-sm skip-btn" type="button" title="Skip This Fan Game &amp; Play the Original">⏭ Skip AU</button>
+        <button id="btnJukebox" class="hud-btn hud-btn-sm" type="button" title="Open Sound Test &amp; Live Visualizer">🎵 Jukebox</button>
+        <button id="btnModifiers" class="hud-btn hud-btn-sm" type="button" title="Name, Outfits, Modifiers, SOUL Skins &amp; Leaderboard">⚡ Mods</button>
+        <button id="btnAchievements" class="hud-btn" type="button" title="View Unnecessary Trophies">🏆 Trophies (<span id="achCount">0/17</span>)</button>
         <button id="btnFullscreen" class="hud-btn" type="button" title="Fullscreen">⛶</button>
       </div>
       <div class="mobile-header-actions" aria-label="Mobile quick controls">
@@ -131,9 +132,10 @@
         <button id="btnCloseDrawer" class="hud-btn hud-btn-sm" type="button" aria-label="Close">✕</button>
       </div>
       <div class="drawer-section">
-        <div class="drawer-title">PLAY MODES</div>
+        <div class="drawer-title">PLAY MODES (AU #4,827)</div>
         <div class="drawer-grid">
-          <button class="hud-btn" data-drawer-trigger="btnJumpOverworld" type="button">🏛 Hall</button>
+          <button class="hud-btn skip-btn" data-drawer-trigger="btnSkipFanGame" type="button">⏭ Skip Fan Game</button>
+          <button class="hud-btn" data-drawer-trigger="btnJumpOverworld" type="button">🏛 Hallway</button>
           <button class="hud-btn" data-drawer-trigger="btnJumpP1" type="button">Phase 1</button>
           <button class="hud-btn" data-drawer-trigger="btnJumpP2" type="button">Phase 2</button>
           <button class="hud-btn" data-drawer-trigger="btnJumpP3" type="button">Phase 3</button>
@@ -174,7 +176,7 @@
   <div id="jukeboxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="jukeboxModalTitle">
     <div class="modal-box">
       <div class="modal-header">
-        <h2 id="jukeboxModalTitle">🎵 SOUND TEST // JUKEBOX OST (10)</h2>
+        <h2 id="jukeboxModalTitle">🎵 SOUND TEST // MANDATORY FAN-GAME OST (10)</h2>
         <button id="btnCloseJukebox" class="hud-btn hud-btn-sm" type="button" aria-label="Close">✕</button>
       </div>
       <div id="jukeboxNowPlaying" class="ach-summary">Select a track to play live synthesized audio.</div>
@@ -217,7 +219,7 @@
   <div id="achievementsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="achModalTitle">
     <div class="modal-box">
       <div class="modal-header">
-        <h2 id="achModalTitle">★ HALL OF DETERMINATION — TROPHIES</h2>
+        <h2 id="achModalTitle">★ HALL OF UNNECESSARY TROPHIES</h2>
         <button id="btnCloseAchievements" class="hud-btn hud-btn-sm" type="button" aria-label="Close">✕</button>
       </div>
       <div id="achSummary" class="ach-summary"></div>

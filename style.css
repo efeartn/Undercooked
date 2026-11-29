@@ -258,6 +258,17 @@ body {
   min-width: 30px;
 }
 
+.skip-btn {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #1a1608;
+}
+
+.skip-btn:hover {
+  background: #2b230c;
+  color: #fff;
+}
+
 .stage-wrap {
   width: 100%;
   max-width: 920px;

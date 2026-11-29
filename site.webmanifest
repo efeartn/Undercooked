@@ -1,7 +1,7 @@
 {
-  "name": "UNDERTALE: LAST NIGHT",
-  "short_name": "Last Night",
-  "description": "Playable 4-phase Undertale fan game with 16 attacks, original 138-168 BPM synth OST, and 4th-wall W.D. Gaster Void anomalies.",
+  "name": "NOT ANOTHER FAN GAME",
+  "short_name": "Skip AU",
+  "description": "Self-aware Undertale fan-game satire: Everyone makes a fan game of every game. Play the original and skip the other 9,999.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#050508",

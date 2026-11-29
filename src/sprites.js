@@ -285,12 +285,12 @@ const SOUL_SHARD_GRID = [
 ];
 
 export const SOUL_SKINS = {
-  classic: { id: 'classic', name: 'Classic Soul', trim: null, core: null, desc: 'Pure Determination.' },
-  void_prism: { id: 'void_prism', name: 'Void Prism', trim: '#2ce8f5', altTrim: '#c084fc', desc: 'Shifting cyan/violet prism rim.' },
-  golden_dawn: { id: 'golden_dawn', name: 'Golden Dawn', trim: '#ffef3f', altTrim: '#fde047', desc: 'Judgment Hall sunlight aura.' },
-  cyber_cyan: { id: 'cyber_cyan', name: 'Cyber Holo', trim: '#38bdf8', altTrim: '#ffffff', desc: 'Crisp neon wireframe trim.' },
-  crimson_flame: { id: 'crimson_flame', name: 'Crimson Flame', trim: '#fb923c', altTrim: '#ef4444', desc: 'Burning ember ring.' },
-  gaster_mono: { id: 'gaster_mono', name: 'Void Mono', trim: '#e2e8f0', altTrim: '#a855f7', desc: 'Gaster Secret Vault emblem.' }
+  classic: { id: 'classic', name: 'Classic Soul', trim: null, core: null, desc: 'Pure 2015 Determination. No AU gimmick needed.' },
+  void_prism: { id: 'void_prism', name: 'Void Prism', trim: '#2ce8f5', altTrim: '#c084fc', desc: 'Mandatory neon glow every fan game adds.' },
+  golden_dawn: { id: 'golden_dawn', name: 'Golden Dawn', trim: '#ffef3f', altTrim: '#fde047', desc: 'Shiny corridor aura for clickbait thumbnails.' },
+  cyber_cyan: { id: 'cyber_cyan', name: 'Cyber Holo', trim: '#38bdf8', altTrim: '#ffffff', desc: 'Sci-Fi AU skin #419 for no lore reason.' },
+  crimson_flame: { id: 'crimson_flame', name: 'Crimson Flame', trim: '#fb923c', altTrim: '#ef4444', desc: 'Edgy fire ring included by AU law.' },
+  gaster_mono: { id: 'gaster_mono', name: 'Void Mono', trim: '#e2e8f0', altTrim: '#a855f7', desc: 'Reward for visiting the obligatory Gaster room.' }
 };
 
 const SOUL_MODE_PALS = {
@@ -466,7 +466,7 @@ export const CHAR_OUTFITS = {
     id: 'frisk',
     name: 'Frisk (Classic)',
     badgeColor: '#38bdf8',
-    desc: 'Classic blue sweater, magenta stripes & determination.',
+    desc: 'Original 2015 sweater before 10,000 AUs copied it.',
     pal: {
       K: '#09070e', // crisp ink outline
       H: '#4a2511', // hair midtone
@@ -490,7 +490,7 @@ export const CHAR_OUTFITS = {
     id: 'chara',
     name: 'Chara (Royal)',
     badgeColor: '#4ade80',
-    desc: 'Emerald green sweater, cream stripe & crimson eyes.',
+    desc: 'The costume used in 94% of all edgy Undertale fan games.',
     pal: {
       K: '#09070e',
       H: '#592f16',
@@ -514,7 +514,7 @@ export const CHAR_OUTFITS = {
     id: 'kris',
     name: 'Kris (Dark World)',
     badgeColor: '#2ce8f5',
-    desc: 'Slate indigo hair, cyan mantle trim & dark knight tunic.',
+    desc: 'Wrong Toby Fox game (just like stealing his TP bar).',
     pal: {
       K: '#070912',
       H: '#2b1912',
@@ -538,7 +538,7 @@ export const CHAR_OUTFITS = {
     id: 'twilight',
     name: 'Twilight Vessel',
     badgeColor: '#c084fc',
-    desc: 'Judgment Hall shadow cloak with glowing violet runes.',
+    desc: 'Obligatory edgy hood OC created at 3 AM.',
     pal: {
       K: '#06050c',
       H: '#2c2747',

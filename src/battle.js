@@ -62,79 +62,80 @@ export const DIFFICULTIES = {
 };
 
 export const ACHIEVEMENT_DEFS = [
-  { id: 'First Graze', title: 'First Graze', desc: 'Collect Tension (TP) by closely grazing a hazard.' },
-  { id: 'Shield Master', title: 'Shield Master', desc: 'Deflect 4+ incoming spears as the Green SOUL.' },
-  { id: 'Sharpshooter', title: 'Sharpshooter', desc: 'Shatter 3+ yellow targets cleanly with the Justice SOUL.' },
-  { id: 'Untouchable Turn', title: 'Untouchable Turn', desc: 'Survive any attack pattern without taking a single hit.' },
-  { id: 'Phase 1 Cleared', title: 'Phase 1 Cleared', desc: 'Push past Sans\'s opening barrage into Phase 2.' },
-  { id: 'Gaster Challenger', title: 'Gaster Challenger', desc: 'Witness W.D. Gaster\'s interference in the Void.' },
-  { id: 'Dawn Savior', title: 'Dawn Savior', desc: 'Reach the sunrise ending in Story or Boss Rush.' },
-  { id: 'Master of the Night', title: 'Master of the Night', desc: 'No-Hit 5 unique attacks or clear Full Boss Rush.' },
-  { id: 'Web Dancer', title: 'Web Dancer', desc: 'Clear any Purple SOUL 3-rail attack without taking a hit.' },
-  { id: 'Style Legend', title: 'Style Legend', desc: 'Reach Style Rank S or SS during active combat.' },
-  { id: 'Void Sovereign', title: 'Void Sovereign', desc: 'Defeat Secret Phase 5 Boss W.D. Gaster Unbound.' },
-  { id: 'Ironman Legend', title: 'Ironman Legend', desc: 'Survive 3 turns or clear an attack with 1-HP Ironman active.' },
-  { id: 'Hardcore Survivor', title: 'Hardcore Survivor', desc: 'Clear any Story or Boss Rush run on HARD or NIGHTMARE.' },
-  { id: 'Nightmare Sovereign', title: 'Nightmare Sovereign', desc: 'Triumph on NIGHTMARE difficulty without lowering the bar.' },
-  { id: 'Perfect Striker', title: 'Perfect Striker', desc: 'Nail a dead-center PERFECT CRIT on the FIGHT target bar.' },
-  { id: 'Dawnbreaker', title: 'Dawnbreaker', desc: 'Unleash a SOUL OVERDRIVE shockwave at 80%+ TP during combat.' }
+  { id: 'First Graze', title: 'First Graze', desc: 'Collect stolen Deltarune TP by grazing recycled bones.' },
+  { id: 'Shield Master', title: 'Shield Master', desc: 'Deflect 4+ spears because every Sans AU borrows Undyne.' },
+  { id: 'Sharpshooter', title: 'Sharpshooter', desc: 'Break 3+ targets with the mandatory Mettaton shooter segment.' },
+  { id: 'Untouchable Turn', title: 'Untouchable Turn', desc: 'No-hit one of the 10,000 Undertale fan-game patterns.' },
+  { id: 'Phase 1 Cleared', title: 'Phase 1 Cleared', desc: 'Reach Phase 2, because no fan game stops at one phase.' },
+  { id: 'Gaster Challenger', title: 'Gaster Challenger', desc: 'Witness the obligatory random W.D. Gaster cameo.' },
+  { id: 'Dawn Savior', title: 'Dawn Savior', desc: 'Survive this parody and go replay the original Undertale.' },
+  { id: 'Master of the Night', title: 'Master of the Night', desc: 'No-Hit 5 patterns or beat the 24-cliche Boss Rush.' },
+  { id: 'Web Dancer', title: 'Web Dancer', desc: 'Clear a borrowed Muffet 3-rail attack without getting hit.' },
+  { id: 'Style Legend', title: 'Style Legend', desc: 'Hit Style Rank S/SS (yes, every fan game adds Devil May Cry ranks).' },
+  { id: 'Void Sovereign', title: 'Void Sovereign', desc: 'Defeat Phase 5 DeviantArt OC W.D. Gaster Unbound.' },
+  { id: 'Ironman Legend', title: 'Ironman Legend', desc: 'Beat a turn at 1-HP Ironman like a YouTube clickbait thumbnail.' },
+  { id: 'Hardcore Survivor', title: 'Hardcore Survivor', desc: 'Clear any run on inflated HARD or NIGHTMARE fan-game difficulty.' },
+  { id: 'Nightmare Sovereign', title: 'Nightmare Sovereign', desc: 'Finish NIGHTMARE difficulty without quitting back to the original.' },
+  { id: 'Perfect Striker', title: 'Perfect Striker', desc: 'Hit center CRIT on the FIGHT bar so Sans sweats slightly harder.' },
+  { id: 'Dawnbreaker', title: 'Dawnbreaker', desc: 'Pop an 80% TP anime shockwave inside an Undertale hallway.' },
+  { id: 'True Original Fan', title: 'True Original Fan', desc: 'Skipped this fan game to play the original instead. Wise choice.' }
 ];
 
 const FLAVOR_TEXTS = {
   1: [
-    '* You feel like you are going to have a bad time.',
-    '* Sans watches you quietly with empty sockets.',
-    '* The stained glass shimmers across the silent hall.',
-    '* Your sins feel heavy on your shoulders.'
+    '* You feel like you are playing Undertale Fan Game #4,827.',
+    '* Sans already knows there are 9,999 other versions of this fight.',
+    '* Yellow corridor pillars. Originality level: critically low.',
+    '* Why play 10,000 copies when Toby Fox nailed it the first time?'
   ],
   2: [
-    '* Sans refuses to let the last night end here.',
-    '* Sweat beads on Sans\'s brow, yet his grin holds.',
-    '* KARMA courses through the air like static.',
-    '* The air crackles with blue and golden determination.'
+    '* Mandatory Phase 2 triggered! Sweat droplet PNG equipped.',
+    '* The fan-game formula demands faster attacks and louder guitar.',
+    '* Notice how we borrowed Deltarune TP AND Undyne shields?',
+    '* Everyone makes a fan game of EVERY game. Especially Undertale.'
   ],
   3: [
-    '* Sans is breathing hard. This is his final stand.',
-    '* The corridor glows with the first light of dawn.',
-    '* Just a little further until the night breaks.'
+    '* Oh look, an edgy glowing diagonal scar just appeared on Sans.',
+    '* Three phases?! Even Toby Fox stopped cleanly at one!',
+    '* You are one click away from skipping straight back to the original.'
   ],
   4: [
-    '* Reality fractures behind Sans as the Void watches.',
-    '* Hands from beyond time steady the bone storm.',
-    '* One last trial stands before the true sunrise.'
+    '* Obligatory Gaster cameo unlocked because Phase 3 was not enough.',
+    '* Floating hands with holes appear to justify a 168 BPM track.',
+    '* How many fan-game timelines can fit inside one 640x480 box?'
   ],
   5: [
-    '* W.D. Gaster Unbound looms across shattered reality.',
-    '* Entry Seventeen echoes louder than your heartbeat.',
-    '* Every timeline converges inside this single box.'
+    '* Phase 5: The DeviantArt OC Final Form nobody ever asked for.',
+    '* Every single Undertale mechanic thrown into one kitchen sink.',
+    '* Survive this last AU cliche and go play the real Undertale.'
   ]
 };
 
 const SANS_SPEECH_BY_TURN = [
-  "it's a quiet night outside. birds are asleep, flowers are closed... on nights like this, kids like you shouldn't be standing.",
-  "here's a rule to remember: blue attacks won't hurt if you stay completely still. blink and miss orange, though.",
-  "you're pretty stubborn, huh? keeping your footing even when the floor itself is sharp bone.",
-  "alright, let's wind up the carousel. see if you can keep your cool inside crossfire.",
-  "four walls, zero mercy. let's test whether you can still dodge when gravity picks the side.",
-  "huff... you don't quit, do you? alright. second wind. welcome to the corridor.",
-  "shields up, kid. green means face the spear—especially the red ones that spin behind your back.",
-  "the doctor left a few spinning toys in the lab. try not to get clipped between gears.",
-  "sawblades running hot tonight. weave the lanes and brace for the final slam.",
-  "blink and you'll miss it. lights out—hope you memorized the beat.",
-  "justice soul, huh? blast through my barricade before the corridor crushes you.",
-  "diamond walls locked down with bone wheels. break a path through before the crossfire locks in.",
-  "wait... the corridor's cracking? stay sharp—this timeline isn't letting go quietly.",
-  "huff... puff... almost dawn already? survive one last slam... *yawn*...",
-  "the doctor's storm is tearing the ceiling open. defend every direction at once!",
-  "blast through the prison walls while the blasters close in. zero room for hesitation.",
-  "twelve ticks around the abyssal clock. move with the pendulum or get crushed.",
-  "dual matrices engaged. blue slams and void blasters at full pressure now!",
-  "huff... alright... survive this final singularity, and morning is all yours...",
-  "...DARKER. YET DARKER. LET EVERY PURPLE THREAD TREMBLE.",
-  "...MY ARCANUM DOES NOT RESPECT YOUR TIMELINE BORDERS.",
-  "...EVERY VECTOR SHATTERS WHEN THE VOID UNBINDS.",
-  "...YELLOW, BLUE, PURPLE... WATCH YOUR TIMELINE COLLAPSE.",
-  "...FINAL RECORDING: LAST NIGHT APOCALYPSE. SHOW ME TRUE DETERMINATION."
+  "heya. welcome to undertale fan game #4,827. let's guess—you played the original, loved it, and saw ten thousand of these on youtube.",
+  "rule one of every fan game: copy my opening dialogue, then shove orange bones and a giant warning banner onto turn two.",
+  "oh man, blue soul platforming. nothing screams 'brand new AU' quite like the exact same bone floor from 2016.",
+  "and next up: spin forty gaster blasters in a circle for thumbnails. honestly? i'd skip this and boot up the original.",
+  "four-way gravity slams! because dodging normally wasn't annoying enough for clickbait 'HARDMODE NO-HIT' videos.",
+  "huff... wait, phase TWO?! yep, nobody ends an undertale fan game in one health bar anymore. sweat sprite activated.",
+  "wait—why are you green now? did the dev literally copy undyne's shield just to pad out the phase count?",
+  "spinning bone wheels! because regular bones weren't dramatic enough for the soundtrack composer.",
+  "crimson sawblades?? look pal, if i wanted a buzzsaw festival i'd play super meat boy. you can still hit Skip AU up top.",
+  "blackout cuts mid-attack! peak 2018 fan-game storytelling right here.",
+  "yellow soul blaster breakout! wait—what's mettaton's phone shooty mode doing in the sans hallway?!",
+  "armored diamond walls! every creator thinks 'more glowing polygons = deeper lore'.",
+  "uh oh, the box is tilting now. i think the mystery man from room 269 just wandered into the script.",
+  "huff... puff... okay, surely THREE phases is enough, right? time for my iconic nap attack... *yawn*...",
+  "psyche!! PHASE FOUR! why stop at three when a random gaster cameo gets twice as many views?",
+  "more walls, more lasers, and 168 bpm synth organ! we're checking every single undertale AU bingo square.",
+  "abyssal clockwork! sounds cool until you realize every other fan game names a move like this.",
+  "red, green, yellow, AND blue in one turn? somebody tell the dev to just play the original game instead.",
+  "huff... last void attack... unless you grabbed the mandatory secret key to force a fifth phase...",
+  "...DARKER. YET DARKER. OH BOY, EVEN I HAD TO SHOW UP FOR PHASE FIVE.",
+  "...EVERY UNDERTALE FAN GAME OBLIGATED TO INCLUDE ME SPEAKING IN ALL CAPS.",
+  "...YELLOW, BLUE, AND MUFFET'S PURPLE WEB RAILS?! WE HAVE OFFICIALLY RUN OUT OF ORIGINAL IDEAS.",
+  "...WAIT—WE STOLE DELTARUNE'S TP BAR TOO?! AT THIS POINT JUST REPLAY UNDERTALE 2015.",
+  "...PHASE 5 GRAND CLIMAX! DO YOURSELF A FAVOR AFTER THIS: SKIP THE OTHER 9,999 FAN GAMES."
 ];
 
 export class BattleEngine {
@@ -1061,8 +1062,8 @@ export class BattleEngine {
     if (this.phase >= 2 && !this.sans.sleeping && this.practiceAttackIndex === null && this.turnsTaken % 3 === 2) {
       this.flavorText =
         this.turnsTaken % 2 === 0
-          ? `* Attempt #${Math.max(1, this.resetCount)} logged in localStorage... Sans winks at the canvas.`
-          : '* Something in the Void keeps glancing past the HTML frame at you.';
+          ? `* Attempt #${Math.max(1, this.resetCount)} in AU #4,827. Still okay to skip to the original!`
+          : '* Gaster is checking how many Undertale fan games exist (count: 10,000+).';
     } else {
       this.flavorText = pool[this.turnsTaken % pool.length];
     }
@@ -1085,7 +1086,7 @@ export class BattleEngine {
         [order[0], order[3]] = [order[3], order[0]];
       }
       this.buttonOrder = order;
-      this.addPopup(320, 382, '4TH WALL: BUTTONS SCRAMBLED!', '#c084fc');
+      this.addPopup(320, 382, 'AU GIMMICK: BUTTONS SCRAMBLED!', '#c084fc');
       audio.fourthWallGlitch?.();
     }
 
@@ -1283,7 +1284,7 @@ export class BattleEngine {
         this._pendingTurnAdvance = 1;
         this._syncPhaseFromTurnIndex();
         this._showSansSpeech(
-          '* ...THE VOID KEY SHATTERED THE SEAL. WITNESS ENTRY SEVENTEEN UNBOUND.',
+          '* ...SURPRISE PHASE FIVE! MANDATORY SECRET BOSS UNLOCKED.',
           () => this._startDefendAttack()
         );
       } else if (this.voidInterventionPending) {
@@ -1292,7 +1293,7 @@ export class BattleEngine {
         this._pendingTurnAdvance = 1;
         this._syncPhaseFromTurnIndex();
         this._showSansSpeech(
-          "* ...he won't let the timeline end here. welcome to the void, kid.",
+          "* ...yep. gaster blocked the ending just to force phase 4. classic fan game.",
           () => this._startDefendAttack()
         );
       } else if (this.sans.defeated) {
@@ -1304,7 +1305,7 @@ export class BattleEngine {
   }
 
   _updateActMenu(input) {
-    const acts = ['Check', 'Reason', 'Taunt', 'Focus', 'Heal (40 TP)', 'Barrier (60 TP)'];
+    const acts = ['Inspect AU', 'Play Orig', 'Skip Cliche', 'Ignore Lore', 'Heal (40 TP)', 'Barrier (60 TP)'];
     if (input.justPressed('KeyX') || input.justPressed('Escape')) {
       audio.menuMove();
       this._enterPlayerMenu();
@@ -1326,47 +1327,47 @@ export class BattleEngine {
       audio.menuMove();
     } else if (input.justPressed('KeyZ') || input.justPressed('Enter')) {
       const act = acts[this.subIndex];
-      if (act === 'Check') {
+      if (act === 'Inspect AU') {
         audio.menuSelect();
         const modeTag = this.endlessMode
-          ? `Endless Wave ${this.endlessWave}`
+          ? `Endless Recycle #${this.endlessWave}`
           : this.practiceAttackIndex !== null
-            ? `Practice #${this.practiceAttackIndex + 1}`
-            : `Phase ${this.phase} / 4 | Truce: ${this.trucePoints}/3`;
+            ? `Cliche #${this.practiceAttackIndex + 1}`
+            : `Phase ${this.phase} / 5 | Skip: ${this.trucePoints}/3`;
         this._showBoxDialogue(
-          `* SANS  1 ATK  1 DEF  |  ${modeTag}\n* WPN: ${this.weaponName}  |  ARM: ${this.armorName}\n* TP: ${Math.floor(this.tp)}%${this.shieldBarrier ? '  [BARRIER ACTIVE]' : ''}`,
+          `* SANS (AU #4,827)  1 ATK  1 DEF  |  ${modeTag}\n* Cliche Density: 999%  |  Stolen TP: ${Math.floor(this.tp)}%${this.shieldBarrier ? '  [BARRIER]' : ''}\n* Tip: Hit [Skip AU] or MERCY to play the original instead!`,
           () => this._enterPlayerMenu()
         );
-      } else if (act === 'Reason') {
+      } else if (act === 'Play Orig') {
         audio.menuSelect();
         if (this.endlessMode) {
           this.tp = Math.min(100, this.tp + 15);
           this._showBoxDialogue(
-            '* You steady your breath amidst the endless storm.\n* Sans nods faintly across the static. (+15 TP)',
+            '* You tell Sans the original 2015 game needs no 10,000th remix.\n* Sans nods approvingly. (+15% TP)',
             () => this._advanceTurnAfterAction(1)
           );
         } else {
           this.trucePoints += 1;
           const line =
             this.trucePoints >= 3
-              ? '* You lower your weapon and speak from the heart.\n* Sans hesitates... MERCY may now reach him!'
-              : `* You remind Sans that sunrise is almost here.\n* His grip loosens slightly. (Truce ${this.trucePoints}/3)`;
+              ? '* You swear to play the ORIGINAL & skip every other AU.\n* Sans tears up with relief... MERCY -> Skip Fan Game is ready!'
+              : `* You tell Sans you skip other fan games for the real Undertale.\n* "smart kid," he mutters. (Agreement ${this.trucePoints}/3)`;
           this._showBoxDialogue(line, () => this._advanceTurnAfterAction(1));
         }
-      } else if (act === 'Taunt') {
+      } else if (act === 'Skip Cliche') {
         audio.menuSelect();
         this.tauntSpeedBoost = true;
         this._showBoxDialogue(
-          '* You beckon Sans to give it everything he has.\n* Sans\'s stamina drops faster (+2 turns), but attacks speed up!',
+          '* You yawn loudly at the recycled bone storm.\n* Sans skips an extra turn to wrap this AU up (+2 turns, faster!)',
           () => this._advanceTurnAfterAction(2)
         );
-      } else if (act === 'Focus') {
+      } else if (act === 'Ignore Lore') {
         audio.menuSelect();
         this.krShieldActive = true;
         this.spawnGreenBonus = true;
         audio.heal();
         this._showBoxDialogue(
-          '* You steady your SOUL against KARMA.\n* KR buildup halved & a Green healing bone approaches!',
+          '* You refuse to read the 40-page AU DeviantArt lore wiki.\n* KARMA halved & a sympathetic green heal bone spawns!',
           () => this._advanceTurnAfterAction(1)
         );
       } else if (act === 'Heal (40 TP)') {
@@ -1649,7 +1650,7 @@ export class BattleEngine {
           this.turnIndex >= ATTACK_NAMES.length - 1);
       if (canSpare) {
         this._showBoxDialogue(
-          '* You offer genuine MERCY before the rising sun.\n* Sans lets out a long breath... and lowers his hands.',
+          '* You agree to skip the remaining 9,999 fan games.\n* Sans shakes your hand: "good taste, pal. go play the real thing."',
           () => this._finishVictory('truce')
         );
       } else {
@@ -1657,8 +1658,8 @@ export class BattleEngine {
         this.sans.pose = 'shrug';
         this._pendingTurnAdvance = 1;
         const msg = this.endlessMode
-          ? "spare? in endless mode? sorry pal, the timeline clock's broken tonight."
-          : this._pickFourthWallSpeech("geeettttttt dunked on?? ...nah, not quite yet. keep your guard up — we aren't done talking.");
+          ? "skip endless mode? sorry pal, the algorithm keeps spawning new AUs forever."
+          : this._pickFourthWallSpeech("want to skip me cleanly? tell me 3x via ACT -> Play Orig that you actually prefer the original game.");
         this._showSansSpeech(msg, () => this._startDefendAttack());
       }
     }
@@ -1713,12 +1714,12 @@ export class BattleEngine {
       const bgmMap = { 1: 'phase1', 2: 'phase2', 3: 'phase3', 4: 'phase4', 5: 'phase5' };
       audio.transitionToBGM?.(bgmMap[this.phase] || 'phase3') || audio.playBGM(bgmMap[this.phase] || 'phase3');
       const bannerByPhase = {
-        2: 'PHASE 2: SECOND WIND',
-        3: 'PHASE 3: UNTIL DAWN',
-        4: 'PHASE 4: VOID FRACTURE',
-        5: 'PHASE 5: GASTER UNBOUND'
+        2: 'PHASE 2: OBLIGATORY SECOND WIND',
+        3: 'PHASE 3: UNNECESSARY EDGY SCAR',
+        4: 'PHASE 4: RANDOM GASTER CAMEO',
+        5: 'PHASE 5: DEVIANTART FINAL FORM'
       };
-      this.phaseBannerText = bannerByPhase[this.phase] || 'PHASE SHIFT';
+      this.phaseBannerText = bannerByPhase[this.phase] || 'MANDATORY PHASE SHIFT';
       this.phaseBannerTimer = 2.6;
       this.sans.sweat = true;
     }
@@ -1729,19 +1730,19 @@ export class BattleEngine {
     if (this.assistMode && !this.metaCalloutsUsed.has('assist') && this.turnsTaken >= 1) {
       this.metaCalloutsUsed.add('assist');
       audio.fourthWallGlitch?.();
-      return "hey... i see that bright green 'Assist: ON' toggle up on your browser HUD. won't stop me from trying though.";
+      return "hey... turning on 'Assist: ON' so you can breeze through this fan game faster? honestly, i respect it.";
     }
     if (audio.muted && !this.metaCalloutsUsed.has('mute') && this.turnsTaken >= 1) {
       this.metaCalloutsUsed.add('mute');
-      return "did you seriously mute the tab? c'mon, our synth tracks go at 150+ bpm for a reason.";
+      return "muted our mandatory Megalovania-inspired synth track? fair—the original soundtrack is unbeatable anyway.";
     }
     if (this.usedMouseThisBattle && !this.metaCalloutsUsed.has('mouse') && this.turnsTaken >= 1) {
       this.metaCalloutsUsed.add('mouse');
-      return "clicking my menu with a mouse cursor? careful—maybe i'll start scrambling where those buttons sit.";
+      return "clicking buttons in an undertale fan game? careful, now i have to scramble them to pretend it's deep lore.";
     }
     if (this.resetCount >= 3 && !this.metaCalloutsUsed.has('resets') && this.turnIndex >= 2) {
       this.metaCalloutsUsed.add('resets');
-      return `localStorage says this is timeline attempt #${this.resetCount}. dedication looks weirdly good on you.`;
+      return `attempt #${this.resetCount} in an undertale AU. remember: Toby Fox's original game is right there waiting.`;
     }
     return baseSpeech;
   }
@@ -3497,9 +3498,9 @@ export class BattleEngine {
   }
 
   _renderActMenu(ctx) {
-    const acts = ['Check', 'Reason', 'Taunt', 'Focus', 'Heal (40 TP)', 'Barrier (60 TP)'];
+    const acts = ['Inspect AU', 'Play Orig', 'Skip Cliche', 'Ignore Lore', 'Heal (40 TP)', 'Barrier (60 TP)'];
     ctx.save();
-    ctx.font = '13px "Press Start 2P", monospace';
+    ctx.font = '12px "Press Start 2P", monospace';
     acts.forEach((act, idx) => {
       const col = idx % 2;
       const row = Math.floor(idx / 2);
@@ -3602,16 +3603,16 @@ export class BattleEngine {
         this.turnIndex >= ATTACK_NAMES.length - 1);
     drawSoul(ctx, this.box.x + 52, this.box.y + 48, 'red', { scale: 0.9 });
     ctx.fillStyle = ready ? '#ffef3f' : '#ffffff';
-    ctx.font = '16px "Press Start 2P", monospace';
-    ctx.fillText('* Spare', this.box.x + 74, this.box.y + 54);
+    ctx.font = '15px "Press Start 2P", monospace';
+    ctx.fillText('* Skip Fan Game', this.box.x + 74, this.box.y + 54);
 
     ctx.fillStyle = ready ? '#4ade80' : '#9090a8';
     ctx.font = '10px "Press Start 2P", monospace';
     const subMsg = this.endlessMode
-      ? 'No mercy in Endless Survival — endure the storm!'
+      ? 'No escape in Endless AU Recycling!'
       : ready
-        ? 'Sans is ready to listen!'
-        : `Use ACT -> Reason (${this.trucePoints}/3) or outlast him`;
+        ? 'Sans agrees—skip AUs & play the original!'
+        : `Tell Sans ACT -> Play Orig (${this.trucePoints}/3) to skip!`;
     ctx.fillText(subMsg, this.box.x + 36, this.box.y + 114);
     ctx.restore();
   }
@@ -3622,11 +3623,11 @@ export class BattleEngine {
     ctx.fillStyle = '#ffef3f';
     ctx.font = '9px "Press Start 2P", monospace';
     ctx.textAlign = 'center';
-    ctx.fillText('SANS IS EXHAUSTED!', cx, this.box.y + 24);
+    ctx.fillText('CLICHE #999: HE NODS OFF!', cx, this.box.y + 24);
     ctx.fillStyle = '#ffffff';
-    ctx.fillText('<- PUSH LEFT: FIGHT', cx, this.box.y + 124);
+    ctx.fillText('<- LEFT: SLASH (SPOILER)', cx, this.box.y + 124);
     ctx.fillStyle = '#4ade80';
-    ctx.fillText('PUSH RIGHT: MERCY ->', cx, this.box.y + 144);
+    ctx.fillText('RIGHT: SKIP FAN GAME ->', cx, this.box.y + 144);
     ctx.restore();
   }
 
@@ -3712,14 +3713,14 @@ export class BattleEngine {
       ctx.font = '34px "Press Start 2P", monospace';
       ctx.fillText('GAME OVER', 320, 152);
 
-      ctx.font = '14px "Press Start 2P", monospace';
+      ctx.font = '12px "Press Start 2P", monospace';
       ctx.fillStyle = '#e0e0ec';
       if (this.endlessMode) {
-        ctx.fillText(`REACHED WAVE ${this.endlessWave}  |  BEST WAVE ${this.endlessBestWave}`, 320, 224);
-        ctx.fillText('Stay determined!', 320, 260);
+        ctx.fillText(`RECYCLED ${this.endlessWave} WAVES | BEST ${this.endlessBestWave}`, 320, 224);
+        ctx.fillText('Even Sans agrees: skip AUs & play the original!', 320, 260);
       } else {
-        ctx.fillText(`${this.stats.name}! You cannot give up just yet...`, 320, 232);
-        ctx.fillText('Stay determined!', 320, 266);
+        ctx.fillText(`${this.stats.name}! You died to Undertale AU #4,827...`, 320, 232);
+        ctx.fillText('Just skip these fan games & play the original!', 320, 266);
       }
 
       if (go.timer >= 1.5) {
@@ -3773,26 +3774,26 @@ export class BattleEngine {
     ctx.font = '21px "Press Start 2P", monospace';
     ctx.fillText(
       isVoidUnbound
-        ? 'VOID UNBOUND DEFEATED'
+        ? 'DEVIANTART PHASE 5 BEATEN!'
         : isBossRush
-          ? 'BOSS RUSH CLEARED!'
+          ? '24 CLICHES SURVIVED!'
           : isTruce
-            ? 'DAWN TRUCE REACHED'
-            : 'LAST NIGHT CLEARED',
+            ? 'SKIPPED THE FAN GAME!'
+            : 'AU #4,827 CLEARED!',
       320,
       110
     );
 
     ctx.fillStyle = '#ffffff';
-    ctx.font = '13px "Press Start 2P", monospace';
+    ctx.font = '11px "Press Start 2P", monospace';
     ctx.fillText(
       isVoidUnbound
-        ? 'Entry Seventeen sealed. Reality stabilizes at dawn.'
+        ? 'Please stop making 5-phase AUs. Go play the original!'
         : isBossRush
-          ? `All ${ATTACK_NAMES.length} signature patterns endured.`
+          ? `Endured all ${ATTACK_NAMES.length} tropes. Play 2015 Undertale next!`
           : isTruce
-            ? 'You lowered your blade and chose mercy.'
-            : 'The final judgment ends in silence.',
+            ? 'Play the original. Skip the other 9,999 fan games.'
+            : 'Now go replay Toby Fox\'s original masterpiece.',
       320,
       154
     );

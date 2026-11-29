@@ -39,218 +39,218 @@ export const ATTACK_META = [
   {
     id: 'openingBadTime',
     index: 0,
-    title: 'Opening Bad Time',
+    title: 'AU Opener #4,827',
     phase: 1,
     soulMode: 'blue',
     stars: 3,
-    desc: 'Rapid Blue slam opener into tight sweeping tunnel & aimed Gaster Blaster crossfire'
+    desc: 'Mandatory copy of Sans\'s 2015 opening slam + blaster tutorial'
   },
   {
     id: 'blueStopSigns',
     index: 1,
-    title: 'Blue & Orange Signs',
+    title: 'Color-Coded Cliché',
     phase: 1,
     soulMode: 'blue',
     stars: 3,
-    desc: 'High-tempo Blue freeze gates, Orange dash walls, low bone hops & lane blasters'
+    desc: 'Stand still for blue, move for orange, yawn at the AU formula'
   },
   {
     id: 'platformPeril',
     index: 2,
-    title: 'Platform Peril',
+    title: 'Recycled Floor Bones',
     phase: 1,
     soulMode: 'blue',
     stars: 3,
-    desc: 'Shifting elevated decks over floor bone beds with color gates & dual-lane blasters'
+    desc: 'Standard elevated platforms over an ocean of white fan-game bones'
   },
   {
     id: 'blasterCarousel',
     index: 3,
-    title: 'Blaster Carousel',
+    title: 'Clickbait Carousel',
     phase: 1,
     soulMode: 'red',
     stars: 4,
-    desc: 'Accelerating 360-degree Gaster Blaster carousel, bone wheels & X-crossfire'
+    desc: '360-degree Blaster ring made solely for YouTube challenge thumbnails'
   },
   {
     id: 'fourWaySlam',
     index: 4,
-    title: 'Four-Way Slam',
+    title: '4-Wall Slam Padding',
     phase: 1,
     soulMode: 'blue',
     stars: 4,
-    desc: 'Rapid 4-wall gravity slams, wall eruptions, sweep hops & corner sniper blasters'
+    desc: 'Random wall slams every fan-game dev adds to look hardcore'
   },
   {
     id: 'sineBoneTunnel',
     index: 5,
-    title: 'Sine Bone Corridor',
+    title: 'Phase 2 Boogaloo',
     phase: 2,
     soulMode: 'red',
     stars: 4,
-    desc: 'Tight oscillating bone corridor, tilted cross-gates & outer rail blasters'
+    desc: 'Sine-wave bone tunnel justifying an unnecessary second health bar'
   },
   {
     id: 'greenShieldBarrage',
     index: 6,
-    title: 'Green Shield Barrage',
+    title: 'Borrowed Undyne Mode',
     phase: 2,
     soulMode: 'green',
     stars: 4,
-    desc: 'Accelerating directional spear deflection with red reverse-spin fakes & heal spear'
+    desc: 'When a Sans fan game randomly steals Undyne\'s spear shield'
   },
   {
     id: 'boneWheelLab',
     index: 7,
-    title: 'Bone Wheel Lab',
+    title: 'Spiky Gears Tropes',
     phase: 2,
     soulMode: 'red',
     stars: 4,
-    desc: 'Counter-rotating 3/4/5-spoke bone wheels inside a drifting tilted Battle Box'
+    desc: 'Spinning bone wheels + tilting box to simulate deeper difficulty'
   },
   {
     id: 'crimsonSawmill',
     index: 8,
-    title: 'Crimson Sawmill',
+    title: 'Edgy Buzzsaw Filler',
     phase: 2,
     soulMode: 'red',
     stars: 4,
-    desc: 'Paired oscillating sawblade wheels carving across lanes before a Blue slam finisher'
+    desc: 'Oscillating sawblades shoved into the Judgment Hall for drama'
   },
   {
     id: 'blackoutCuts',
     index: 9,
-    title: 'Blackout Cuts',
+    title: 'Mandatory Blackouts',
     phase: 2,
     soulMode: 'red',
     stars: 4,
-    desc: 'Snap blackout transitions between Blue jumps, alternating gates & blaster pairs'
+    desc: 'Screen flickers black mid-dodge (required by fan-game law)'
   },
   {
     id: 'yellowShooterCorridor',
     index: 10,
-    title: 'Justice Corridor',
+    title: 'Borrowed Mettaton Mode',
     phase: 3,
     soulMode: 'yellow',
     stars: 4,
-    desc: 'Blast through armored yellow bone walls & target convoys while dodging blasters'
+    desc: 'Why does Frisk have a laser gun in Sans\'s hallway? Don\'t ask'
   },
   {
     id: 'shatterPrism',
     index: 11,
-    title: 'Shatter Prism',
+    title: 'Glowing Poly-Filler',
     phase: 3,
     soulMode: 'yellow',
     stars: 5,
-    desc: 'Armored prism bone diamond formations guarded by rotating wheels & corner blasters'
+    desc: 'Breakable neon diamonds because Phase 3 needed more particle effects'
   },
   {
     id: 'gasterHandMatrix',
     index: 12,
-    title: 'Gaster Hand Matrix',
+    title: 'Foreshadowed Gaster',
     phase: 3,
     soulMode: 'red',
     stars: 5,
-    desc: 'W.D. Gaster warps the tilted box with tight grid gates, wheels & slam blasters'
+    desc: 'Moving Battle Box + random Mystery Man hands gripping the border'
   },
   {
     id: 'finalGambitAndSleep',
     index: 13,
-    title: 'Final Gambit',
+    title: 'Fake-Out Nap Scene',
     phase: 3,
     soulMode: 'blue',
     stars: 4,
-    desc: 'Sans unleashes his last slam & twin blasters before nodding off'
+    desc: 'Sans pretends to fall asleep before the inevitable Phase 4 cliffhanger'
   },
   {
     id: 'greenShieldStorm',
     index: 14,
-    title: 'Green Shield Storm',
+    title: 'Overworked Spear Spam',
     phase: 4,
     soulMode: 'green',
     stars: 5,
-    desc: 'High-tempo Gaster-distorted spear storm with double-taps & tight spins'
+    desc: 'Because nobody ever actually plays an Undertale fan game with 1 ending'
   },
   {
     id: 'yellowBlasterBreakout',
     index: 15,
-    title: 'Justice Breakout',
+    title: 'Laser Wall Checklist',
     phase: 4,
     soulMode: 'yellow',
     stars: 5,
-    desc: 'Shatter multi-HP yellow barriers while dodging Gaster Blaster crossfire'
+    desc: 'Shoot armored walls while dodging even more diagonal blasters'
   },
   {
     id: 'abyssalClockwork',
     index: 16,
-    title: 'Abyssal Clockwork',
+    title: 'Cool-Sounding Title',
     phase: 4,
     soulMode: 'blue',
     stars: 5,
-    desc: 'Synchronized 4-wall clockwise slams, orbiting 5-spoke void wheels & blaster sweeps'
+    desc: 'Clockwork wall slams named to sound super serious and deep'
   },
   {
     id: 'gasterDualFinale',
     index: 17,
-    title: 'Enigmatic Dual Finale',
+    title: 'Kitchen Sink Duo',
     phase: 4,
     soulMode: 'mixed',
     stars: 5,
-    desc: 'Red, Green, Yellow & Blue SOUL gauntlet under Gaster & Sans command'
+    desc: 'Four SOUL modes thrown at once by Sans & Mystery Man'
   },
   {
     id: 'voidSingularity',
     index: 18,
-    title: 'Void Singularity',
+    title: 'AU Climax #9,998',
     phase: 4,
     soulMode: 'mixed',
     stars: 5,
-    desc: 'Ultimate 4-SOUL Void singularity: Charge Shot barriers, Spear storm, Blue slam & Blaster ring'
+    desc: 'You could have beaten Toby\'s original game twice by this turn'
   },
   {
     id: 'purpleWebWeave',
     index: 19,
-    title: 'Purple Web Matrix',
+    title: 'Borrowed Muffet Rails',
     phase: 5,
     soulMode: 'purple',
     stars: 5,
-    desc: 'Switch cleanly across 3 glowing void web rails through bidirectional gates & blasters'
+    desc: 'DeviantArt Phase 5 Boss steals Muffet\'s 3 web lines out of nowhere'
   },
   {
     id: 'gasterRuneBarrage',
     index: 20,
-    title: 'Arcane Rune Storm',
+    title: 'ALL-CAPS WINGDINGS',
     phase: 5,
     soulMode: 'purple+red',
     stars: 5,
-    desc: 'W.D. Gaster Unbound fires horizontal web blasters before unleashing arcane wheels'
+    desc: 'Arcane wheels + dramatic screen-shake + obligatory edgy subtitles'
   },
   {
     id: 'voidShatterCascade',
     index: 21,
-    title: 'Dimensional Shatter',
+    title: 'No Ideas Left Mode',
     phase: 5,
     soulMode: 'mixed',
     stars: 5,
-    desc: 'Cycle rapidly between Justice Charge Shots, Blue ceiling slams & Purple 3-rail dodging'
+    desc: 'Cycles yellow shooter, ceiling slams, and purple rails in 11 seconds'
   },
   {
     id: 'darkerYetDarker',
     index: 22,
-    title: 'DARKER YET DARKER',
+    title: 'Obligatory Meme Title',
     phase: 5,
     soulMode: 'mixed',
     stars: 5,
-    desc: 'All 5 SOUL modes in one relentless reality-tilting finale against W.D. Gaster Unbound'
+    desc: 'Yes, literally every Phase 5 Gaster fight is titled Darker Yet Darker'
   },
   {
     id: 'lastNightApocalypse',
     index: 23,
-    title: 'LAST NIGHT APOCALYPSE',
+    title: 'SKIP THE OTHER 9,999',
     phase: 5,
     soulMode: 'mixed',
     stars: 5,
-    desc: 'Extreme 5-SOUL true climax: lightning web weaves, spear barrage, 2-HP walls & diamond blasters'
+    desc: 'Five-SOUL finale! Survive this absurdity, then go play original Undertale'
   }
 ];
 
@@ -1902,7 +1902,7 @@ const ATTACK_BUILDERS = {
 
     a._at(0.08, () => {
       audio.gasterSpeak();
-      a.setFourthWallMessage('SHATTER PRISM MATRIX ARMED', 2.2);
+      a.setFourthWallMessage('AU CLICHE: BREAKABLE NEON PRISMS', 2.2);
       a.spawnWarning({ x: L + 24, y: T + 10, w: a.targetBoxW - 48, h: 24, duration: 0.72, color: '#ffe640', label: 'PRISM' });
     });
 
@@ -1971,7 +1971,7 @@ const ATTACK_BUILDERS = {
 
     a._at(0.05, () => {
       audio.gasterSpeak();
-      a.setFourthWallMessage('⚠ 4TH WALL FRACTURE: BOX TILT ACTIVE', 2.4);
+      a.setFourthWallMessage('⚠ FAN GAME TROPE: TILTING BATTLE BOX', 2.4);
       a.spawnWarning({ x: L + 18, y: T + 10, w: a.targetBoxW - 36, h: 24, duration: 0.75, color: '#c480ff', label: 'GASTER' });
     });
     a.setBoxTilt((t) => (t < 3.1 || t > 6.3 ? Math.sin(t * 2.1) * 0.065 : 0));
@@ -2188,7 +2188,7 @@ const ATTACK_BUILDERS = {
 
     a._at(0.05, () => {
       audio.gasterSpeak();
-      a.setFourthWallMessage('CHRONO-SLAMS ENGAGED', 2.4);
+      a.setFourthWallMessage('4-WALL SLAMS (BECAUSE WHY NOT)', 2.4);
     });
     a.setBoxTilt((t) => (t > 6.5 ? Math.sin((t - 6.5) * 2.6) * 0.065 : 0));
 
@@ -2263,7 +2263,7 @@ const ATTACK_BUILDERS = {
     // Act 1 (0.0 - 2.8s): Red SOUL + Bone Wheels + Corner Blasters
     a._at(0.05, () => {
       audio.gasterSpeak();
-      a.setFourthWallMessage('⚠ GASTER IS REWRITING THE CANVAS', 2.5);
+      a.setFourthWallMessage('⚠ RANDOM GASTER CAMEO ACTIVATED', 2.5);
       a.spawnWarning({ x: L + 20, y: T + 10, w: a.targetBoxW - 40, h: 24, duration: 0.65, color: '#c480ff', label: 'FINALE' });
     });
     a.setBoxTilt((t) => (t < 2.75 || t > 8.95 ? Math.sin(t * 2.8) * 0.07 : 0));
@@ -2347,7 +2347,7 @@ const ATTACK_BUILDERS = {
     // Act 1 (0.0 - 2.8s): Yellow SOUL Charge Shot Breakout
     a._at(0.05, () => {
       audio.gasterSpeak();
-      a.setFourthWallMessage('⚠ TIMELINE ANOMALY: FOUR SOULS UNBOUND', 2.6);
+      a.setFourthWallMessage('⚠ FAN GAME #4,827: FOUR SOULS AT ONCE', 2.6);
       a.spawnWarning({ x: L + 18, y: T + 10, w: a.targetBoxW - 36, h: 24, duration: 0.65, color: '#ffef3f', label: 'SINGULARITY' });
     });
     a.setBoxTilt((t) => (t < 2.75 || t > 7.85 ? Math.cos(t * 2.5) * 0.06 : 0));
@@ -2427,7 +2427,7 @@ const ATTACK_BUILDERS = {
     const T = a.boxTop(opts);
     const webY = (railIdx) => T + a.targetBoxH * [0.24, 0.50, 0.76][railIdx];
 
-    a._at(0.25, () => a.setFourthWallMessage('MATRIX STRINGS LOCKED', 2.2));
+    a._at(0.25, () => a.setFourthWallMessage('BORROWED MUFFET RAILS ACTIVATED', 2.2));
     a.setBoxTilt((t) => (t > 6.2 ? Math.sin((t - 6.2) * 2.2) * 0.045 : 0));
 
     const spawnRailPack = (railIdx, side, color = 'purple', spd = 175) => {
@@ -2476,7 +2476,7 @@ const ATTACK_BUILDERS = {
 
     // Act 3: Final outer rail pincer keeping Rail 1 clean
     a._at(8.35, () => {
-      a.setFourthWallMessage('REALITY MATRIX OVERRIDE', 2.0);
+      a.setFourthWallMessage('PHASE 5 EXISTS FOR NO REASON', 2.0);
       a.spawnBlaster({ startX: L - 150, startY: webY(0), x: L - 72, y: webY(0), angle: -Math.PI / 2, scale: 0.9, chargeTime: 0.76, fireTime: 0.42 });
       a.spawnBlaster({ startX: R + 150, startY: webY(2), x: R + 72, y: webY(2), angle: Math.PI / 2, scale: 0.9, chargeTime: 0.76, fireTime: 0.42 });
     });
@@ -2497,7 +2497,7 @@ const ATTACK_BUILDERS = {
     const CY = a.boxCenterY(opts);
     const webY = (railIdx) => T + a.targetBoxH * [0.24, 0.50, 0.76][railIdx];
 
-    a._at(0.2, () => a.setFourthWallMessage('ENTRY NUMBER SEVENTEEN', 2.4));
+    a._at(0.2, () => a.setFourthWallMessage('MANDATORY ENTRY 17 QUOTE', 2.4));
     a.setBoxTilt((t) => Math.sin(t * 2.0) * 0.05);
 
     const railWaves = [
@@ -2601,7 +2601,7 @@ const ATTACK_BUILDERS = {
     const B = a.boxBottom(opts);
     const webY = (railIdx) => T + a.targetBoxH * [0.24, 0.50, 0.76][railIdx];
 
-    a._at(0.2, () => a.setFourthWallMessage('DIMENSIONAL CORE FRACTURING', 2.4));
+    a._at(0.2, () => a.setFourthWallMessage('DEV RAN OUT OF IDEAS AT PHASE 5', 2.4));
 
     // Act 1 (0.4 - 3.6s): Yellow Justice descending cracked walls + upper blaster
     scheduleCrackedRow(a, opts, 0.45, { count: 6, h: 18, vy: 72, hp: 2 });
@@ -2692,7 +2692,7 @@ const ATTACK_BUILDERS = {
     const CX = a.boxCenterX(opts);
     const webY = (railIdx) => T + a.targetBoxH * [0.24, 0.50, 0.76][railIdx];
 
-    a._at(0.15, () => a.setFourthWallMessage('DARKER, YET DARKER...', 2.6));
+    a._at(0.15, () => a.setFourthWallMessage('YES, DARKER YET DARKER. AGAIN.', 2.6));
     a.setBoxTilt((t) => (t > 8.0 ? Math.sin((t - 8.0) * 2.1) * 0.055 : 0));
 
     // Act 1 (0.35 - 2.7s): Purple 3-rail opening
@@ -2775,7 +2775,7 @@ const ATTACK_BUILDERS = {
     // Act 5 (10.35 - 12.5s): Red SOUL 4-Corner Blaster Finale
     a._at(10.35, (_, api) => {
       api.setSoulMode('red');
-      a.setFourthWallMessage('NO MORE TIMELINES LEFT', 2.2);
+      a.setFourthWallMessage('TOO MANY TIMELINES! PLAY ORIGINAL!', 2.2);
     });
     a._at(10.55, () => {
       a.spawnBlaster({ startX: CX - 64, startY: T - 170, x: CX - 64, y: T - 70, angle: 0, scale: 0.98, chargeTime: 0.74, fireTime: 0.44 });
@@ -2800,7 +2800,7 @@ const ATTACK_BUILDERS = {
     const ch = a.diffCharge.bind(a);
     const webY = (railIdx) => T + a.targetBoxH * [0.24, 0.50, 0.76][railIdx];
 
-    a._at(0.12, () => a.setFourthWallMessage('TIMELINE INTEGRITY: 0.01%', 2.6));
+    a._at(0.12, () => a.setFourthWallMessage('AU CLICHE SATURATION: 100%', 2.6));
     a.setBoxTilt((t) => (t < 2.9 || t > 8.1 ? Math.sin(t * 2.5) * 0.065 : 0));
 
     // Act 1 (0.3 - 2.8s): Fast Purple 3-rail lightning weave
@@ -2880,7 +2880,7 @@ const ATTACK_BUILDERS = {
     // Act 5 (10.5 - 12.9s): Red SOUL Diamond Gaster Blaster Grand Finale
     a._at(10.50, (_, api) => {
       api.setSoulMode('red');
-      a.setFourthWallMessage('SURVIVE THE LAST NIGHT!', 2.3);
+      a.setFourthWallMessage('NOW GO PLAY THE ORIGINAL 2015 GAME!', 2.3);
     });
     a._at(10.75, () => {
       a.spawnBlaster({ startX: CX - 70, startY: T - 170, x: CX - 70, y: T - 70, angle: 0, scale: 0.98, chargeTime: ch(0.72), fireTime: 0.44 });

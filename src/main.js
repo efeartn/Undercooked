@@ -159,8 +159,10 @@ export class UndertaleLastNightGame {
     this.ctx = canvas ? canvas.getContext('2d') : null;
     this.input = new InputManager();
 
-    this.mode = 'TITLE'; // TITLE | CONTROLS_LORE | ATTACK_SELECT | OVERWORLD | BATTLE
+    this.mode = 'TITLE'; // TITLE | SKIP_MANIFESTO | CONTROLS_LORE | ATTACK_SELECT | OVERWORLD | BATTLE
     this.titleIndex = 0;
+    this.skipChoiceIdx = 0;
+    this._skipRects = [];
     this.attackSelectIndex = 0;
     this.attackSelectPage = 0;
     this.customSpeedMult = 1.0;
@@ -261,9 +263,9 @@ export class UndertaleLastNightGame {
       this.overworld.unlockedSkins = keepUnlockedSkins;
       this.overworld.enterRoom('antechamber', 120, 362);
       this.overworld.startDialogue([
-        '* Long ago, a timeline stalled on the threshold of morning.',
-        '* Tonight is the Last Night in the Judgment Hall.',
-        '* Walk east to confront Sans, or visit the Relic Pedestal & SAVE Star.'
+        '* Welcome to UNDERTALE AU #4,827 (nobody asked for this).',
+        '* Yes, they made a fan game of EVERY game—especially Undertale.',
+        '* Walk east for the 10,000th sans hallway, or press [Skip AU] up top!'
       ]);
     }
     this.mode = 'OVERWORLD';
@@ -374,6 +376,18 @@ export class UndertaleLastNightGame {
     this.mode = 'ATTACK_SELECT';
   }
 
+  openSkipManifesto() {
+    audio.ensureContext();
+    audio.setTempoMult?.(1.0);
+    if (audio.ctx && audio.ctx.state === 'running') {
+      audio.playBGM('victory');
+    }
+    this.battle.unlockAchievement('True Original Fan');
+    this.skipChoiceIdx = 0;
+    this.mode = 'SKIP_MANIFESTO';
+    this._onHudSync?.();
+  }
+
   handleBattleVictory(res) {
     this.overworld.battleCleared = true;
     this.overworld.lastEnding = res.ending;
@@ -387,30 +401,32 @@ export class UndertaleLastNightGame {
     this.overworld.enterRoom('throne_approach', 130, 365);
     this.overworld.startDialogue([
       res.ending === 'void_unbound'
-        ? '* W.D. Gaster Unbound dissolves into light. Every broken string mends at dawn.'
+        ? '* DeviantArt Phase 5 Boss defeated! Please stop making 5-phase fan games.'
         : res.ending === 'truce'
-          ? '* For the first time in countless resets, the sky outside brightens.'
-          : '* Silence settles over the hall as dawn spills across the stone.',
-      '* Walk up to the balcony railing and press [Z] to view your summary.'
+          ? '* Sans agrees to skip the remaining 9,999 Undertale fan games with you.'
+          : '* Congrats, you beat AU #4,827. Now go replay the original Undertale!',
+      '* Walk up to the balcony railing and press [Z] for your final verdict.'
     ]);
   }
 
   getTitleOptions() {
-    const opts = [];
+    const opts = [
+      { label: '★ SKIP FAN GAME (Play Original)', action: () => this.openSkipManifesto() }
+    ];
     if (this.hasSave) {
-      opts.push({ label: 'Continue Saved File', action: () => this.startFullGame(true) });
+      opts.push({ label: 'Continue Overused Save File', action: () => this.startFullGame(true) });
     }
     opts.push(
-      { label: 'Start Full Game (Overworld + Story)', action: () => this.startFullGame(false) },
-      { label: 'Jump to Sans Battle (Phase 1)', action: () => this.jumpToBattlePhase(1) },
-      { label: 'Jump to Sans Battle (Phase 2)', action: () => this.jumpToBattlePhase(2) },
-      { label: 'Jump to Sans Battle (Phase 3)', action: () => this.jumpToBattlePhase(3) },
-      { label: 'Jump to Sans Battle (Phase 4)', action: () => this.jumpToBattlePhase(4) },
-      { label: 'Secret Phase 5 (W.D. Gaster Unbound)', action: () => this.jumpToBattlePhase(5) },
-      { label: `Full Boss Rush (${ATTACK_META.length} Attacks)`, action: () => this.startBossRush() },
-      { label: 'Endless Survival (Phases 2-5)', action: () => this.startEndlessBattle() },
-      { label: `Attack Practice Menu (${ATTACK_META.length})`, action: () => this.openAttackSelect() },
-      { label: 'Controls & Mechanics Guide', action: () => { this.mode = 'CONTROLS_LORE'; } }
+      { label: 'Play Parody Hallway (AU Story)', action: () => this.startFullGame(false) },
+      { label: 'Phase 1: Yet Another Sans Fight', action: () => this.jumpToBattlePhase(1) },
+      { label: 'Phase 2: Obligatory Second Wind', action: () => this.jumpToBattlePhase(2) },
+      { label: 'Phase 3: Edgy Chest Scar Phase', action: () => this.jumpToBattlePhase(3) },
+      { label: 'Phase 4: Random Gaster Cameo', action: () => this.jumpToBattlePhase(4) },
+      { label: 'Phase 5: DeviantArt Final Form', action: () => this.jumpToBattlePhase(5) },
+      { label: `24-Attack Overkill Boss Rush`, action: () => this.startBossRush() },
+      { label: 'Endless AU Recycling Mode', action: () => this.startEndlessBattle() },
+      { label: `Attack Practice (${ATTACK_META.length} Cliches)`, action: () => this.openAttackSelect() },
+      { label: 'Controls & Fan-Game Cliches', action: () => { this.mode = 'CONTROLS_LORE'; } }
     );
     return opts;
   }
@@ -421,6 +437,16 @@ export class UndertaleLastNightGame {
         if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) {
           if (this.titleIndex !== r.idx) {
             this.titleIndex = r.idx;
+            audio.menuMove();
+          }
+          return;
+        }
+      }
+    } else if (this.mode === 'SKIP_MANIFESTO') {
+      for (const r of this._skipRects) {
+        if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) {
+          if (this.skipChoiceIdx !== r.idx) {
+            this.skipChoiceIdx = r.idx;
             audio.menuMove();
           }
           return;
@@ -451,6 +477,16 @@ export class UndertaleLastNightGame {
           audio.menuSelect();
           const opts = this.getTitleOptions();
           opts[this.titleIndex]?.action();
+          return;
+        }
+      }
+    } else if (this.mode === 'SKIP_MANIFESTO') {
+      for (const r of this._skipRects) {
+        if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) {
+          this.skipChoiceIdx = r.idx;
+          audio.menuSelect();
+          if (r.idx === 0) this.startFullGame(false);
+          else this.returnToTitle();
           return;
         }
       }
@@ -508,6 +544,23 @@ export class UndertaleLastNightGame {
       } else if (this.input.justPressed('KeyZ') || this.input.justPressed('Enter')) {
         audio.menuSelect();
         opts[this.titleIndex]?.action();
+      }
+    } else if (this.mode === 'SKIP_MANIFESTO') {
+      if (
+        this.input.justPressed('ArrowLeft') ||
+        this.input.justPressed('ArrowRight') ||
+        this.input.justPressed('KeyA') ||
+        this.input.justPressed('KeyD')
+      ) {
+        this.skipChoiceIdx = this.skipChoiceIdx ^ 1;
+        audio.menuMove();
+      } else if (this.input.justPressed('KeyZ') || this.input.justPressed('Enter')) {
+        audio.menuSelect();
+        if (this.skipChoiceIdx === 0) this.startFullGame(false);
+        else this.returnToTitle();
+      } else if (this.input.justPressed('KeyX') || this.input.justPressed('Escape')) {
+        audio.menuMove();
+        this.returnToTitle();
       }
     } else if (this.mode === 'ATTACK_SELECT') {
       this._updateAttackSelect();
@@ -589,6 +642,8 @@ export class UndertaleLastNightGame {
 
     if (this.mode === 'TITLE') {
       this._renderTitle(ctx);
+    } else if (this.mode === 'SKIP_MANIFESTO') {
+      this._renderSkipManifesto(ctx);
     } else if (this.mode === 'ATTACK_SELECT') {
       this._renderAttackSelect(ctx);
     } else if (this.mode === 'CONTROLS_LORE') {
@@ -626,15 +681,19 @@ export class UndertaleLastNightGame {
     ctx.save();
     ctx.textAlign = 'center';
     ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 34px "Press Start 2P", monospace';
-    ctx.fillText('UNDERTALE', 320, 66);
+    ctx.font = 'bold 23px "Press Start 2P", monospace';
+    ctx.fillText('NOT ANOTHER FAN GAME', 320, 54);
 
     ctx.fillStyle = '#ffef3f';
-    ctx.font = 'bold 18px "Press Start 2P", monospace';
-    ctx.fillText('LAST NIGHT', 320, 98);
+    ctx.font = 'bold 12px "Press Start 2P", monospace';
+    ctx.fillText('UNDERTALE AU #4,827 (OF 10,000+)', 320, 80);
 
     ctx.fillStyle = '#2ce8f5';
-    ctx.fillRect(140, 112, 360, 2);
+    ctx.fillRect(96, 92, 448, 2);
+
+    ctx.fillStyle = '#9be8ff';
+    ctx.font = '16px "VT323", "Courier New", monospace';
+    ctx.fillText('"Play the original. Skip the other 9,999 fan games."', 320, 111);
 
     if (this.logoImg && this.logoImg.complete && this.logoImg.naturalWidth > 0) {
       const bob = Math.sin(this.time * 2.4) * 3;
@@ -659,10 +718,10 @@ export class UndertaleLastNightGame {
     });
 
     const opts = this.getTitleOptions();
-    const boxX = 204;
-    const boxY = 128;
-    const boxW = 412;
-    const boxH = 312;
+    const boxX = 200;
+    const boxY = 124;
+    const boxW = 416;
+    const boxH = 318;
 
     ctx.fillStyle = 'rgba(0, 0, 0, 0.88)';
     ctx.fillRect(boxX, boxY, boxW, boxH);
@@ -671,19 +730,19 @@ export class UndertaleLastNightGame {
     ctx.strokeRect(boxX, boxY, boxW, boxH);
 
     this._titleRects = [];
-    const rowStep = Math.min(28, Math.floor((boxH - 18) / opts.length));
+    const rowStep = Math.min(27, Math.floor((boxH - 18) / opts.length));
     ctx.textAlign = 'left';
     ctx.font = '10px "Press Start 2P", monospace';
     opts.forEach((opt, idx) => {
-      const oy = boxY + 24 + idx * rowStep;
+      const oy = boxY + 23 + idx * rowStep;
       this._titleRects.push({ idx, x: boxX + 8, y: oy - 15, w: boxW - 16, h: rowStep });
       if (idx === this.titleIndex) {
-        ctx.fillStyle = 'rgba(255, 239, 63, 0.08)';
+        ctx.fillStyle = idx === 0 ? 'rgba(74, 222, 128, 0.14)' : 'rgba(255, 239, 63, 0.08)';
         ctx.fillRect(boxX + 8, oy - 14, boxW - 16, rowStep - 3);
         drawSoul(ctx, boxX + 20, oy - 5, 'red', { scale: 0.85 });
-        ctx.fillStyle = '#ffef3f';
+        ctx.fillStyle = idx === 0 ? '#4ade80' : '#ffef3f';
       } else {
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = idx === 0 ? '#86efac' : '#ffffff';
       }
       ctx.fillText(this._fitText(ctx, opt.label, boxW - 48), boxX + 38, oy);
     });
@@ -691,7 +750,71 @@ export class UndertaleLastNightGame {
     ctx.textAlign = 'center';
     ctx.fillStyle = '#9e9eb8';
     ctx.font = '9px "Press Start 2P", monospace';
-    ctx.fillText('Arrows / Mouse: Select   [Z] / Click: Confirm   [M]: Mute', 320, 460);
+    ctx.fillText('Pick #1 to Skip This Fan Game  |  [Z] / Click  |  [M]: Mute', 320, 462);
+    ctx.restore();
+  }
+
+  _renderSkipManifesto(ctx) {
+    ctx.fillStyle = '#06060d';
+    ctx.fillRect(0, 0, 640, 480);
+
+    for (const s of this.stars) {
+      const alpha = 0.25 + 0.35 * Math.sin(this.time * 2 + s.phase);
+      ctx.fillStyle = `rgba(255, 224, 130, ${alpha})`;
+      ctx.fillRect(Math.round(s.x), Math.round(s.y), s.r, s.r);
+    }
+
+    ctx.save();
+    ctx.strokeStyle = '#ffef3f';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(42, 38, 556, 404);
+
+    drawSoul(ctx, 320, 74, 'red', { scale: 1.35, dashReady: true });
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffef3f';
+    ctx.font = '18px "Press Start 2P", monospace';
+    ctx.fillText('YOU SKIPPED THE FAN GAME!', 320, 118);
+
+    ctx.fillStyle = '#2ce8f5';
+    ctx.font = '10px "Press Start 2P", monospace';
+    ctx.fillText('★ TROPHY UNLOCKED: True Original Fan', 320, 146);
+
+    const lines = [
+      'They make a fan game of EVERY single game—',
+      'especially Undertale, where there are thousands of them.',
+      '',
+      'Another hallway. Another glowing blue eye.',
+      '5 phases, bullet-time, and a random Gaster cameo...',
+      '',
+      'You did the smartest thing possible:',
+      'Play the original masterpiece. Skip the other 9,999.'
+    ];
+    ctx.font = '20px "VT323", "Courier New", monospace';
+    lines.forEach((ln, i) => {
+      ctx.fillStyle = i >= 6 ? '#4ade80' : '#f1f5f9';
+      ctx.fillText(ln, 320, 184 + i * 22);
+    });
+
+    const choices = [
+      { label: 'Play Parody Anyway', x: 184 },
+      { label: 'Back to Title', x: 472 }
+    ];
+    this._skipRects = [];
+    ctx.font = '11px "Press Start 2P", monospace';
+    choices.forEach((c, idx) => {
+      const oy = 398;
+      const w = ctx.measureText(c.label).width;
+      this._skipRects.push({ idx, x: c.x - w / 2 - 24, y: oy - 18, w: w + 40, h: 30 });
+      if (this.skipChoiceIdx === idx) {
+        drawSoul(ctx, c.x - w / 2 - 16, oy - 5, 'red', { scale: 0.9 });
+        ctx.fillStyle = '#ffef3f';
+      } else {
+        ctx.fillStyle = '#ffffff';
+      }
+      ctx.fillText(c.label, c.x, oy);
+    });
+
     ctx.restore();
   }
 
@@ -994,22 +1117,22 @@ export class UndertaleLastNightGame {
 
     ctx.textAlign = 'center';
     ctx.fillStyle = '#ffef3f';
-    ctx.font = '17px "Press Start 2P", monospace';
-    ctx.fillText('CONTROLS & MECHANICS', 320, 62);
+    ctx.font = '15px "Press Start 2P", monospace';
+    ctx.fillText('FAN-GAME CLICHES & CONTROLS', 320, 62);
 
     ctx.textAlign = 'left';
     ctx.font = '9px "Press Start 2P", monospace';
     const rows = [
-      { c: '#ffffff', t: 'MOVE / SHIELD: Arrow Keys / WASD / Handheld Stick' },
-      { c: '#ffef3f', t: 'CONFIRM / CRIT:[Z] Center FIGHT bar = PERFECT CRIT (+20% TP)!' },
-      { c: '#2ce8f5', t: 'DASH / SPRINT: Hold [X]/[Shift] in Hall to sprint; tap in battle!' },
-      { c: '#ffef3f', t: 'OVERDRIVE (80%): Press [C] during defense -> Shockwave + +12 HP!' },
-      { c: '#94a3b8', t: 'PAUSE BATTLE:  Press [P] or [Esc] mid-attack to pause / retry' },
-      { c: '#2ce8f5', t: 'BLUE BONES:    Freeze still! (Blue SOUL jumps)' },
-      { c: '#ffa024', t: 'ORANGE / TP:   Keep moving! Close-call graze triggers slow-mo!' },
-      { c: '#4ade80', t: 'GREEN SOUL:    Point shield at incoming spears (+TP)' },
-      { c: '#e879f9', t: 'PURPLE / YEL:  Up/Down switches 3 web rails; Hold [Z] = BIG SHOT' },
-      { c: '#c084fc', t: 'ECHO SANCTUM:  Walk West for Void Key -> Secret Phase 5!' }
+      { c: '#4ade80', t: 'GOLDEN RULE:   Play the original Undertale. Skip 9,999 AUs!' },
+      { c: '#ffffff', t: 'MOVE / SHIELD: Arrows / WASD / Mobile D-Pad' },
+      { c: '#ffef3f', t: 'FIGHT CRIT:    [Z] Center bar -> GRAZED! +20% stolen TP!' },
+      { c: '#2ce8f5', t: 'DASH / SPRINT: [X]/[Shift] i-frame dash (or sprint in Hall)' },
+      { c: '#ffef3f', t: 'OVERDRIVE:     Press [C] at 80% TP -> DevianArt shockwave!' },
+      { c: '#94a3b8', t: 'PAUSE BATTLE:  [P] or [Esc] to take a break from Fan Game #4827' },
+      { c: '#2ce8f5', t: 'BLUE/ORANGE:   Blue = stay still! Orange = move (standard AU!)' },
+      { c: '#4ade80', t: 'GREEN/YELLOW:  Shield spears / Hold [Z] for Big Shot cliché' },
+      { c: '#e879f9', t: 'PURPLE RAILS:  Yes, we shoved Muffet\'s 3 web rails in here too' },
+      { c: '#c084fc', t: 'SECRET PH 5:   Forced Gaster cameo in West Room -> Phase 5!' }
     ];
 
     rows.forEach((r, idx) => {
@@ -1364,6 +1487,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       }
     };
 
+    bindJump('btnSkipFanGame', () => game.openSkipManifesto());
     bindJump('btnJumpOverworld', () => game.startFullGame(false));
     bindJump('btnJumpP1', () => game.jumpToBattlePhase(1));
     bindJump('btnJumpP2', () => game.jumpToBattlePhase(2));
@@ -1502,12 +1626,12 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     const nameReaction = document.getElementById('nameReaction');
 
     const NAME_REACTIONS = {
-      FRISK: 'Hard mode ready. Stay determined!',
-      CHARA: 'The true name resonates...',
-      SANS: 'nope. get your own name, pal.',
-      GASTER: 'DARKER, YET DARKER...',
-      PAPYRUS: 'I APPROVE OF THIS NAME!! NYEH HEH HEH!',
-      KRIS: 'A light shines in the dark.'
+      FRISK: 'Original protagonist! Just play the original game, kid.',
+      CHARA: 'Every edgy Undertale fan game uses this name...',
+      SANS: 'nope. there are already 9,999 sans fan games.',
+      GASTER: 'mandatory mysterious lore cameo unlocked.',
+      PAPYRUS: 'EVEN I THINK THERE ARE TOO MANY SANS AUs!!',
+      KRIS: 'wrong game, we just stole your TP bar.'
     };
 
     const applyPlayerName = () => {
@@ -1701,19 +1825,24 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       }
       let activeId = null;
       let pillText = game.mode;
-      if (game.mode === 'OVERWORLD') {
+      if (game.mode === 'TITLE') {
+        pillText = 'AU #4827';
+      } else if (game.mode === 'SKIP_MANIFESTO') {
+        activeId = 'btnSkipFanGame';
+        pillText = 'SKIPPED!';
+      } else if (game.mode === 'OVERWORLD') {
         activeId = 'btnJumpOverworld';
-        pillText = 'HALL';
+        pillText = 'HALLWAY';
       } else if (game.mode === 'ATTACK_SELECT') {
         activeId = 'btnAttackSelect';
-        pillText = 'PRACTICE';
+        pillText = 'CLICHES';
       } else if (game.mode === 'BATTLE') {
         if (game.battle.bossRushMode) {
           activeId = 'btnBossRush';
           pillText = `RUSH ${game.battle.turnIndex + 1}/${ATTACK_META.length}`;
         } else if (game.battle.endlessMode) {
           activeId = 'btnEndless';
-          pillText = `ENDLESS W${game.battle.endlessWave}`;
+          pillText = `RECYCLE W${game.battle.endlessWave}`;
         } else if (game.battle.practiceAttackIndex !== null) {
           activeId = 'btnAttackSelect';
           pillText = `ATK #${game.battle.practiceAttackIndex + 1}`;
@@ -1724,20 +1853,22 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       }
       if (hudPill) hudPill.textContent = pillText;
       if (typeof document !== 'undefined') {
-        if (game.mode === 'BATTLE') {
+        if (game.mode === 'SKIP_MANIFESTO') {
+          document.title = 'NOT ANOTHER FAN GAME — GO PLAY THE ORIGINAL';
+        } else if (game.mode === 'BATTLE') {
           if (game.battle.state === 'CLIMAX_SLEEP') {
-            document.title = 'UNDERTALE: LAST NIGHT — PUSH THE BOX';
+            document.title = 'NOT ANOTHER FAN GAME — JUST SKIP IT ALREADY';
           } else if (game.battle.phase >= 5) {
-            document.title = 'UNDERTALE: LAST NIGHT — DARKER YET DARKER';
+            document.title = 'NOT ANOTHER FAN GAME — DEVIANTART PHASE 5';
           } else if (game.battle.phase === 4) {
-            document.title = 'UNDERTALE: LAST NIGHT — HE SEES YOU';
+            document.title = 'NOT ANOTHER FAN GAME — MANDATORY GASTER CAMEO';
           } else if (game.battle.phase === 3) {
-            document.title = 'UNDERTALE: LAST NIGHT — DONT BLINK';
+            document.title = 'NOT ANOTHER FAN GAME — EDGY SCAR PHASE';
           } else {
-            document.title = 'UNDERTALE: LAST NIGHT';
+            document.title = 'NOT ANOTHER FAN GAME — AU #4,827';
           }
         } else {
-          document.title = 'UNDERTALE: LAST NIGHT';
+          document.title = 'NOT ANOTHER FAN GAME — Play the Original. Skip the Rest.';
         }
       }
       for (const id of modeButtons) {

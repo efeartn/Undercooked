@@ -1443,8 +1443,8 @@ const VOID_PAD = [
 
 const TRACKS = {
   title: {
-    title: 'MIDNIGHT OVERTURE',
-    subtitle: 'Title Theme · Grand Piano & Strings',
+    title: 'ANOTHER FAN GAME MENU',
+    subtitle: 'Title Theme · Melancholic Piano (Skip Recommended)',
     bpm: 104,
     length: TITLE_LEAD.length,
     lead: TITLE_LEAD,
@@ -1457,8 +1457,8 @@ const TRACKS = {
     drums: null
   },
   overworld: {
-    title: 'TWILIGHT JUDGMENT HALL',
-    subtitle: 'Overworld · Cathedral Piano & Strings',
+    title: 'THE 10,000TH HALLWAY',
+    subtitle: 'Overworld · Empty Cathedral Before Another Sans Fight',
     bpm: 96,
     length: OVERWORLD_LEAD.length,
     lead: OVERWORLD_LEAD,
@@ -1471,8 +1471,8 @@ const TRACKS = {
     drums: null
   },
   echo_sanctum: {
-    title: 'ECHOES OF WATERFALL',
-    subtitle: 'Secret Room · FM Celesta & Piano',
+    title: 'MANDATORY SECRET ROOM',
+    subtitle: 'Celesta & Piano · Required AU Lore Vault',
     bpm: 92,
     length: ECHO_LEAD.length,
     lead: ECHO_LEAD,
@@ -1487,8 +1487,8 @@ const TRACKS = {
     drums: null
   },
   phase1: {
-    title: 'JUDGMENT OVERDRIVE',
-    subtitle: 'Phase 1 · Rock Guitar, Harpsichord & Strings',
+    title: 'MEGALOVANIA CLONE #4,827',
+    subtitle: 'Phase 1 · Guitar & Harpsichord (Of Course)',
     bpm: 138,
     length: P1_LEAD.length,
     lead: P1_LEAD,
@@ -1503,8 +1503,8 @@ const TRACKS = {
     drums: ['C', 'H', 'K', 'H', 'S', 'H', 'K', 'H', 'K', 'K', 'S', 'H', 'K', 'O', 'S', 'H']
   },
   phase2: {
-    title: 'CRIMSON VELOCITY',
-    subtitle: 'Phase 2 · Overdrive Guitar & Dark Brass',
+    title: 'OBLIGATORY PHASE 2 REMIX',
+    subtitle: 'Phase 2 · Louder Guitar & Brass (Sweat PNG Mode)',
     bpm: 150,
     length: P2_LEAD.length,
     lead: P2_LEAD,
@@ -1521,8 +1521,8 @@ const TRACKS = {
     drums: ['C', 'H', 'K', 'K', 'S', 'H', 'K', 'O', 'K', 'H', 'S', 'K', 'K', 'O', 'S', 'S']
   },
   phase3: {
-    title: 'SHATTERED DAWN',
-    subtitle: 'Phase 3 · Lead Guitar & Symphonic Organ',
+    title: 'UNNECESSARY SCAR PHASE',
+    subtitle: 'Phase 3 · Edgy Synth Organ & Shred Guitar',
     bpm: 158,
     length: P3_LEAD.length,
     lead: P3_LEAD,
@@ -1537,8 +1537,8 @@ const TRACKS = {
     drums: ['C', 'K', 'K', 'H', 'S', 'H', 'K', 'O', 'K', 'K', 'S', 'S', 'K', 'O', 'S', 'S']
   },
   phase4: {
-    title: 'VOID ANOMALY // 666',
-    subtitle: 'Phase 4 · Pipe Organ, Guitar & Baroque Keys',
+    title: 'RANDOM GASTER THEME // 666',
+    subtitle: 'Phase 4 · Forced Lore Cameo Pipe Organ',
     bpm: 168,
     length: P4_LEAD.length,
     lead: P4_LEAD,
@@ -1555,8 +1555,8 @@ const TRACKS = {
     drums: ['C', 'K', 'K', 'K', 'S', 'O', 'K', 'K', 'C', 'K', 'S', 'K', 'K', 'O', 'S', 'S']
   },
   phase5: {
-    title: 'DARKER YET DARKER // UNBOUND',
-    subtitle: 'Phase 5 · Full Symphonic Metal Requiem',
+    title: 'DEVIANTART 176 BPM FINALE',
+    subtitle: 'Phase 5 · Maximum Fan-Game Overkill Metal',
     bpm: 176,
     length: P5_LEAD.length,
     lead: P5_LEAD,
@@ -1573,8 +1573,8 @@ const TRACKS = {
     drums: ['C', 'K', 'K', 'K', 'S', 'K', 'K', 'O', 'C', 'K', 'S', 'K', 'K', 'O', 'S', 'S']
   },
   victory: {
-    title: 'FIRST LIGHT OF DAWN',
-    subtitle: 'Victory · Acoustic Piano & Warm Strings',
+    title: 'NOW GO PLAY THE ORIGINAL',
+    subtitle: 'Skip Screen / Clear · Peaceful Piano (Skip the Other 9,999)',
     bpm: 116,
     length: VICTORY_LEAD.length,
     lead: VICTORY_LEAD,
@@ -1587,8 +1587,8 @@ const TRACKS = {
     drums: ['K', null, 'H', null, 'S', null, 'H', null]
   },
   gameover: {
-    title: 'SHATTERED DETERMINATION',
-    subtitle: 'Game Over · Solo Felt Piano & Strings',
+    title: 'DIED IN AN UNDERTALE AU',
+    subtitle: 'Game Over · Just Go Replay 2015 Undertale Instead',
     bpm: 74,
     length: GAMEOVER_LEAD.length,
     lead: GAMEOVER_LEAD,

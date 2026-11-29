@@ -125,16 +125,16 @@ export const ARMORS = {
 };
 
 export const DEFAULT_INVENTORY = () => [
-  { name: 'B.Scotch Pie', heal: 99, kind: 'heal', tag: 'HEAL', desc: 'All HP restored. Still warm from Toriel.' },
-  { name: 'Instant Noodles', heal: 90, kind: 'heal', tag: 'HEAL', desc: 'They are better dry. Restored 90 HP.' },
-  { name: 'Face Steak', heal: 60, kind: 'heal', tag: 'HEAL', desc: 'Huge steak in the shape of Mettaton.' },
-  { name: 'L. Hero', heal: 40, kind: 'heal', tag: 'HEAL', desc: 'Legendary Hero sandwich! Attack UP!' },
-  { name: 'L. Hero', heal: 40, kind: 'heal', tag: 'HEAL', desc: 'Legendary Hero sandwich! Attack UP!' },
-  { name: 'Snowman Piece', heal: 45, kind: 'heal', tag: 'HEAL', desc: 'You ate the Snowman Piece. Cold & sweet.' },
-  { name: 'Soul Dagger', heal: 0, kind: 'attack', effect: 'dagger', tag: 'ATK', color: '#2ce8f5', desc: 'Spectral blade cuts Sans (-22% next turn) +18 TP.' },
-  { name: 'Star Bomb', heal: 0, kind: 'attack', effect: 'bomb', tag: 'ATK', color: '#ffef3f', desc: 'Arms 4-hit Star Nova aura next turn +25 TP.' },
-  { name: 'Chrono Sand', heal: 0, kind: 'tactical', effect: 'chrono', tag: 'TAC', color: '#c084fc', desc: '0.72x bullet-time next turn & purges all KARMA.' },
-  { name: 'Ketchup', heal: 25, kind: 'tactical', effect: 'ketchup', tag: 'TAC', color: '#ff4c4c', desc: 'Toss to Sans: +25 HP, clears KR, +1 Truce, -12% speed.' }
+  { name: 'B.Scotch Pie', heal: 99, kind: 'heal', tag: 'HEAL', desc: 'Mandatory Pie borrowed from the real Undertale.' },
+  { name: 'Instant Noodles', heal: 90, kind: 'heal', tag: 'HEAL', desc: 'Tastes like 10,000 recycled boss scripts. (+90 HP)' },
+  { name: 'Face Steak', heal: 60, kind: 'heal', tag: 'HEAL', desc: 'Another canon healing item copied into an AU.' },
+  { name: 'L. Hero', heal: 40, kind: 'heal', tag: 'HEAL', desc: 'Sandwich for fighting Phases 1 through 5.' },
+  { name: 'L. Hero', heal: 40, kind: 'heal', tag: 'HEAL', desc: 'Mandatory second Hero sandwich for Hardcore clickbait.' },
+  { name: 'Snowman Piece', heal: 45, kind: 'heal', tag: 'HEAL', desc: 'Cold tribute to when everyone just played the original.' },
+  { name: 'Soul Dagger', heal: 0, kind: 'attack', effect: 'dagger', tag: 'ATK', color: '#2ce8f5', desc: 'Edgy OC blade cuts next turn -22% & steals +18% TP.' },
+  { name: 'Star Bomb', heal: 0, kind: 'attack', effect: 'bomb', tag: 'ATK', color: '#ffef3f', desc: 'Anime Star Nova barrier breaks 4 bones (+25% TP).' },
+  { name: 'Chrono Sand', heal: 0, kind: 'tactical', effect: 'chrono', tag: 'TAC', color: '#c084fc', desc: 'Slow-mo hourglass crutch (0.72x speed & clears KR).' },
+  { name: 'Ketchup', heal: 25, kind: 'tactical', effect: 'ketchup', tag: 'TAC', color: '#ff4c4c', desc: 'Bribe Sans to skip fan-game cliches (+1 Skip, +25 HP).' }
 ];
 
 const SAVE_STORAGE_KEY = 'undertale_last_night_save_v1';
@@ -685,19 +685,19 @@ export class OverworldEngine {
         this.startDialogue([
           {
             speaker: 'narrator',
-            text: '* The chill of the last night fades beneath golden light.\n* Your HP was fully restored.',
+            text: '* Seeing the 10,000th Undertale fan game makes you crave the original.\n* Your HP was restored anyway.',
             voice: 'narrator'
           },
           {
             speaker: 'narrator',
-            text: '* The Twilight Antechamber — File Ready.\n  Save your progress?',
+            text: '* Undertale AU #4,827 — Cliche Prep Room.\n  Save this parody file?',
             voice: 'narrator',
             choices: ['Save', 'Return'],
             onChoice: (idx) => {
               if (idx === 0) {
                 this.writeSaveData();
                 audio.save();
-                this.startDialogue(['* File saved.']);
+                this.startDialogue(['* File saved. (Still totally okay to skip to the original!)']);
               }
             }
           }
@@ -736,21 +736,21 @@ export class OverworldEngine {
       if (Math.hypot(px - 96, py - 320) < 56) {
         audio.menuSelect();
         this.startDialogue([
-          '* An ancient inscription reads:\n* "Beyond these pillars stands the final judge of the Last Night."',
-          '* As you trace the carved stone, a familiar voice echoes from memory...',
+          '* The plaque reads:\n* "Notice how EVERY game gets 10,000 fan games—especially Undertale?"',
+          '* Even carved stone characters are tired of AU tropes...',
           {
             speaker: 'papyrus',
             portrait: 'papyrus',
             voice: 'narrator',
-            text: '* "NYEH HEH HEH! EVEN IN THE DARKEST NIGHT, I BELIEVE ANYONE CAN BE A GOOD PERSON... IF THEY JUST TRY!"'
+            text: '* "NYEH HEH HEH! EVEN I PREFER PLAYING THE ORIGINAL UNDERTALE INSTEAD OF SANS PHASE 47!!"'
           },
           {
             speaker: 'gaster',
             portrait: 'gaster',
             voice: 'gaster',
-            text: '* "...ENTRY SEVENTEEN. TIMELINE READINGS NEGATIVE.\n  WATCH YOUR STEP IN PHASE FOUR, CHILD."'
+            text: '* "...ENTRY SEVENTEEN. STOP SHOVING ME INTO EVERY FAN GAME FOR CLICKBAIT."'
           },
-          '* The echoes fade. Press [C] to review your STAT perks or swap gear at the east pedestal.'
+          '* You agree wholeheartedly: play the original and skip the rest.'
         ]);
         return;
       }
@@ -782,8 +782,8 @@ export class OverworldEngine {
       if (Math.hypot(px - 210, py - 328) < 52) {
         audio.echoFlower();
         this.startDialogue([
-          '* You lean in toward the glowing Echo Flower...',
-          '* "...two timelines left... the skeleton guards the hall, while a shadow pulls the strings from above..."'
+          '* The glowing Echo Flower sighs deeply...',
+          '* "...ten thousand Sans boss fights on the internet... please, just play the original Undertale..."'
         ]);
         return;
       }
@@ -792,8 +792,8 @@ export class OverworldEngine {
       if (Math.hypot(px - 320, py - 324) < 52) {
         audio.echoFlower();
         this.startDialogue([
-          '* The Echo Flower shimmers with violet pollen...',
-          '* "...hold [X] or [Shift] during attacks to DASH through impossible patterns with i-frames..."'
+          '* The Echo Flower repeats a developer confession...',
+          '* "...every game gets a fan game now. press Skip AU up top anytime if you only play the originals..."'
         ]);
         return;
       }
@@ -802,8 +802,8 @@ export class OverworldEngine {
       if (Math.hypot(px - 435, py - 328) < 52) {
         audio.echoFlower();
         this.startDialogue([
-          '* The flower whispers in fractured static...',
-          '* "...take the Void Key behind the grey door to shatter Phase 4\'s ending and challenge PHASE 5..."'
+          '* The flower whispers through distorted static...',
+          '* "...grab the Void Key behind the grey door if you REALLY want to suffer through a DeviantArt Phase 5..."'
         ]);
         return;
       }
@@ -831,15 +831,15 @@ export class OverworldEngine {
               speaker: 'gaster',
               portrait: 'gaster',
               voice: 'gaster',
-              text: '* "VERY... VERY INTERESTING. YOU FOUND MY SILENT CORRIDOR OUTSIDE THE LOOP."'
+              text: '* "VERY... VERY TIRED OF BEING THE SECRET PHASE 5 VILLAIN IN EVERY SINGLE UNDERTALE FAN GAME."'
             },
             {
               speaker: 'gaster',
               portrait: 'gaster',
               voice: 'gaster',
-              text: '* "TAKE THIS VOID KEY. REACH PHASE FOUR IN STORY MODE—AND WITNESS WHAT WAITS IN PHASE FIVE."'
+              text: '* "TAKE THIS VOID KEY ANYWAY. OR BE SMART AND SKIP STRAIGHT BACK TO THE ORIGINAL 2015 GAME."'
             },
-            '* Obtained [VOID KEY], +250G, and unlocked the [Void Mono] SOUL Aura!'
+            '* Obtained [VOID KEY], +250G, and [Void Mono] (pure AU parody flair)!'
           ]);
         } else {
           this.startDialogue([
@@ -847,7 +847,7 @@ export class OverworldEngine {
               speaker: 'gaster',
               portrait: 'gaster',
               voice: 'gaster',
-              text: '* "THE VOID KEY RESONATES IN YOUR POCKET. WALK BACK TO THE CORRIDOR... I WILL BE WATCHING."'
+              text: '* "YES, YES, DARKER YET DARKER. YOU ALREADY KNOW THE SCRIPT BY HEART."'
             }
           ]);
         }
@@ -866,9 +866,9 @@ export class OverworldEngine {
               ? 'NO-MERCY FINALE'
               : 'COMPLETED';
         this.startDialogue([
-          `* You gaze out across the brightening sky over Mt. Ebott.`,
-          `* Route Cleared: ${endingLabel}${this.lastRank ? `  |  Rank: ${this.lastRank}` : ''}.`,
-          `* Thank you for playing UNDERTALE: LAST NIGHT.`
+          `* You gaze out across the original Undertale horizon.`,
+          `* AU #4,827 Verdict: Play the original, skip the other 9,999${this.lastRank ? ` (Rank ${this.lastRank})` : ''}.`,
+          `* Thanks for laughing through NOT ANOTHER FAN GAME.`
         ]);
       }
     }
@@ -879,10 +879,10 @@ export class OverworldEngine {
     this.player.dir = 'right';
     this.startDialogue(
       [
-        { speaker: 'sans', portrait: 'sans', voice: 'sans', text: "* heya. looks like you made it all the way to the last night." },
-        { speaker: 'sans', portrait: 'sans_hollow', voice: 'sans', text: "* this corridor's seen a whole lot of timelines come and go..." },
-        { speaker: 'sans', portrait: 'sans_tired', voice: 'sans', text: "* i promised myself i wouldn't let this one end in silence." },
-        { speaker: 'sans', portrait: 'sans_wink', voice: 'sans', text: "* so let's skip the warm-up.\n  ready to see what dawn costs?" }
+        { speaker: 'sans', portrait: 'sans', voice: 'sans', text: "* heya. oh great, another player stuck in the 10,000th undertale fan game." },
+        { speaker: 'sans', portrait: 'sans_hollow', voice: 'sans', text: "* everyone makes a fan game of EVERY game—especially ours, for some reason." },
+        { speaker: 'sans', portrait: 'sans_tired', voice: 'sans', text: "* five phases? flaming eye? stolen mechanics? yeah, i skip those too." },
+        { speaker: 'sans', portrait: 'sans_wink', voice: 'sans', text: "* play the original and skip the other 9,999.\n  still wanna dodge 24 cliches anyway? let's go." }
       ],
       () => {
         audio.encounterAlert();
@@ -1051,9 +1051,9 @@ export class OverworldEngine {
             speaker: 'gaster',
             portrait: 'gaster',
             voice: 'gaster',
-            text: '* ...A FRACTURED VOICE ECHOES THROUGH THE RECEIVER.\n* "IT IS RUDE TO TALK ABOUT SOMEONE WHO IS LISTENING."'
+            text: '* ...A STATIC VOICE SAYS THROUGH THE PHONE:\n* "STOP CALLING MYSTERY NUMBERS IN FAN GAMES. GO PLAY THE REAL UNDERTALE."'
           },
-          '* The line dissolves back into quiet static.'
+          '* Honestly, fair point.'
         ]);
       }
     }
@@ -1179,7 +1179,7 @@ export class OverworldEngine {
     ctx.fillRect(14, 14, 295, 28);
     ctx.fillStyle = '#b4a8d4';
     ctx.font = '12px "Press Start 2P", monospace';
-    ctx.fillText('TWILIGHT ANTECHAMBER', 24, 33);
+    ctx.fillText('CLICHE PREP ROOM #4,827', 24, 33);
   }
 
   _renderEchoSanctum(ctx) {
@@ -1227,10 +1227,10 @@ export class OverworldEngine {
     }
 
     ctx.fillStyle = 'rgba(0,0,0,0.68)';
-    ctx.fillRect(14, 14, 290, 28);
+    ctx.fillRect(14, 14, 315, 28);
     ctx.fillStyle = '#38bdf8';
     ctx.font = '12px "Press Start 2P", monospace';
-    ctx.fillText('ECHO FLOWER SANCTUM', 24, 33);
+    ctx.fillText('OBLIGATORY SECRET ROOM', 24, 33);
   }
 
   _renderVoidVault(ctx) {
@@ -1263,10 +1263,10 @@ export class OverworldEngine {
     this._drawPlayerSprite(ctx, this.player.x, this.player.y);
 
     ctx.fillStyle = 'rgba(0,0,0,0.72)';
-    ctx.fillRect(14, 14, 275, 28);
+    ctx.fillRect(14, 14, 295, 28);
     ctx.fillStyle = '#e879f9';
     ctx.font = '12px "Press Start 2P", monospace';
-    ctx.fillText('ENTRY SEVENTEEN // VOID', 24, 33);
+    ctx.fillText('FORCED GASTER CAMEO', 24, 33);
   }
 
   _renderCorridor(ctx, camX) {
@@ -1295,10 +1295,10 @@ export class OverworldEngine {
 
     // Room Title
     ctx.fillStyle = 'rgba(0,0,0,0.65)';
-    ctx.fillRect(14, 14, 240, 28);
+    ctx.fillRect(14, 14, 290, 28);
     ctx.fillStyle = '#ffd978';
     ctx.font = '12px "Press Start 2P", monospace';
-    ctx.fillText('THE LAST CORRIDOR', 24, 33);
+    ctx.fillText('THE 10,000TH HALLWAY', 24, 33);
   }
 
   _renderDawnBalcony(ctx) {
@@ -1343,10 +1343,10 @@ export class OverworldEngine {
     this._drawPlayerSprite(ctx, this.player.x, this.player.y);
 
     ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(14, 14, 210, 28);
+    ctx.fillRect(14, 14, 310, 28);
     ctx.fillStyle = '#ffd59a';
     ctx.font = '12px "Press Start 2P", monospace';
-    ctx.fillText('DAWN BALCONY', 24, 33);
+    ctx.fillText('PLAY THE ORIGINAL VISTA', 24, 33);
   }
 
   _renderInteractionHint(ctx, camX) {
