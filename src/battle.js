@@ -27,6 +27,19 @@ const ENDLESS_BOARD_STORAGE_KEY = 'undertale_last_night_endless_board_v1';
 const NOHIT_STORAGE_KEY = 'undertale_last_night_nohit_v1';
 const RESETS_STORAGE_KEY = 'undertale_last_night_resets_v1';
 const DIFFICULTY_STORAGE_KEY = 'undertale_last_night_difficulty_v1';
+const BINGO_STORAGE_KEY = 'undertale_nafg_bingo_v1';
+
+export const AU_BINGO_DEFS = [
+  { id: 'yellow_hall', label: 'Yellow Hallway' },
+  { id: 'flaming_eye', label: 'Flaming Blue Eye' },
+  { id: 'phase_two', label: 'Unnecessary Phase 2' },
+  { id: 'undyne_shield', label: 'Stolen Undyne Shield' },
+  { id: 'mettaton_gun', label: 'Stolen Mettaton Gun' },
+  { id: 'edgy_scar', label: 'Edgy Chest Scar' },
+  { id: 'gaster_cameo', label: 'Random Gaster Cameo' },
+  { id: 'muffet_webs', label: 'Stolen Muffet Webs' },
+  { id: 'deltarune_tp', label: 'Stolen Deltarune TP' }
+];
 
 export const DIFFICULTIES = {
   normal: {
@@ -78,7 +91,8 @@ export const ACHIEVEMENT_DEFS = [
   { id: 'Nightmare Sovereign', title: 'Nightmare Sovereign', desc: 'Finish NIGHTMARE difficulty without quitting back to the original.' },
   { id: 'Perfect Striker', title: 'Perfect Striker', desc: 'Hit center CRIT on the FIGHT bar so Sans sweats slightly harder.' },
   { id: 'Dawnbreaker', title: 'Dawnbreaker', desc: 'Pop an 80% TP anime shockwave inside an Undertale hallway.' },
-  { id: 'True Original Fan', title: 'True Original Fan', desc: 'Skipped this fan game to play the original instead. Wise choice.' }
+  { id: 'True Original Fan', title: 'True Original Fan', desc: 'Skipped this fan game to play the original instead. Wise choice.' },
+  { id: 'AU Bingo Master', title: 'AU Bingo Master', desc: 'Complete a 3-in-a-row Fan-Game Cliche Bingo line!' }
 ];
 
 const FLAVOR_TEXTS = {
@@ -150,6 +164,7 @@ export class BattleEngine {
     this.difficulty = this._loadDifficulty();
 
     this.unlockedAchievements = this._loadAchievements();
+    this.bingoChecked = this._loadBingo();
     this.achievementQueue = [];
     this.endlessBestWave = this._loadEndlessBest();
     this.endlessLeaderboard = this._loadEndlessLeaderboard();
@@ -250,6 +265,43 @@ export class BattleEngine {
       localStorage.setItem(ACHIEVEMENTS_STORAGE_KEY, JSON.stringify([...this.unlockedAchievements]));
     } catch {
       // Ignore storage quota errors
+    }
+  }
+
+  _loadBingo() {
+    if (typeof localStorage === 'undefined') return new Set();
+    try {
+      const raw = localStorage.getItem(BINGO_STORAGE_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? new Set(arr) : new Set();
+    } catch {
+      return new Set();
+    }
+  }
+
+  _saveBingo() {
+    if (typeof localStorage === 'undefined') return;
+    try {
+      localStorage.setItem(BINGO_STORAGE_KEY, JSON.stringify([...this.bingoChecked]));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  markBingo(id) {
+    if (!id || !AU_BINGO_DEFS.some((d) => d.id === id)) return;
+    if (!this.bingoChecked.has(id)) {
+      this.bingoChecked.add(id);
+      this._saveBingo();
+    }
+    const ids = AU_BINGO_DEFS.map((d) => d.id);
+    const lines = [
+      [0, 1, 2], [3, 4, 5], [6, 7, 8],
+      [0, 3, 6], [1, 4, 7], [2, 5, 8],
+      [0, 4, 8], [2, 4, 6]
+    ];
+    if (lines.some((ln) => ln.every((i) => this.bingoChecked.has(ids[i])))) {
+      this.unlockAchievement('AU Bingo Master');
     }
   }
 
@@ -402,6 +454,12 @@ export class BattleEngine {
     this.introTimer = 0;
 
     this.phase = startPhase;
+    if (startPhase >= 2) {
+      this.markBingo('phase_two');
+      this.markBingo('flaming_eye');
+    }
+    if (startPhase >= 3) this.markBingo('edgy_scar');
+    if (startPhase >= 4) this.markBingo('gaster_cameo');
     this._pendingTurnAdvance = 1;
     this.trucePoints = 0;
     this.hitsTaken = 0;
@@ -667,6 +725,9 @@ export class BattleEngine {
         color: ringColors[mode] || '#ffffff'
       };
     }
+    if (mode === 'green') this.markBingo('undyne_shield');
+    else if (mode === 'yellow') this.markBingo('mettaton_gun');
+    else if (mode === 'purple') this.markBingo('muffet_webs');
     if (mode === 'blue') {
       let g = gravity;
       if (this.modifiers?.invertedGravity) {
@@ -772,6 +833,7 @@ export class BattleEngine {
   }
 
   _triggerSoulOverdrive() {
+    this.markBingo('deltarune_tp');
     this.tp = Math.max(0, this.tp - 80);
     const sx = this.soul.x;
     const sy = this.soul.y;
@@ -1392,6 +1454,7 @@ export class BattleEngine {
           return;
         }
         this.tp -= 40;
+        this.markBingo('deltarune_tp');
         this.usedTpSpellThisTurn = true;
         const beforeHp = this.stats.hp;
         this.stats.hp = Math.min(this.stats.maxHp, this.stats.hp + 22);
@@ -1425,6 +1488,7 @@ export class BattleEngine {
           return;
         }
         this.tp -= 60;
+        this.markBingo('deltarune_tp');
         this.usedTpSpellThisTurn = true;
         this.shieldBarrier = true;
         audio.shieldBlock();
@@ -1704,6 +1768,12 @@ export class BattleEngine {
     this.phase = this._phaseForTurnIndex(this.turnIndex);
 
     if (this.phase !== prevPhase) {
+      if (this.phase >= 2) {
+        this.markBingo('phase_two');
+        this.markBingo('flaming_eye');
+      }
+      if (this.phase >= 3) this.markBingo('edgy_scar');
+      if (this.phase >= 4) this.markBingo('gaster_cameo');
       if (prevPhase === 1 && this.phase >= 2) {
         this.unlockAchievement('Phase 1 Cleared');
       }
@@ -3418,6 +3488,17 @@ export class BattleEngine {
     const bh = 118;
 
     ctx.save();
+    // Parody speaker tag badge above speech bubble
+    const spkLabel = this.phase >= 5 ? 'GASTER · CAMEO #999' : 'SANS · AU #4,827';
+    ctx.fillStyle = this.phase >= 5 ? '#1b1030' : '#101424';
+    ctx.fillRect(bx + 4, by - 17, 152, 16);
+    ctx.strokeStyle = this.phase >= 5 ? '#e879f9' : '#2ce8f5';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(bx + 4, by - 17, 152, 16);
+    ctx.fillStyle = this.phase >= 5 ? '#e879f9' : '#2ce8f5';
+    ctx.font = '8px "Press Start 2P", monospace';
+    ctx.fillText(spkLabel, bx + 10, by - 5);
+
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
     ctx.roundRect(bx, by, bw, bh, 10);

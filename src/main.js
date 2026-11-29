@@ -2,11 +2,22 @@
 
 import { ATTACK_META } from './attacks.js';
 import { TRACK_CATALOG, audio } from './audio.js';
-import { ACHIEVEMENT_DEFS, BattleEngine, DIFFICULTIES } from './battle.js';
+import { AU_BINGO_DEFS, ACHIEVEMENT_DEFS, BattleEngine, DIFFICULTIES } from './battle.js';
 import { OverworldEngine } from './overworld.js';
 import { CHAR_OUTFITS, SOUL_SKINS, drawFriskOverworld, drawSansBattle, drawSoul } from './sprites.js';
 
 const MODIFIERS_STORAGE_KEY = 'undertale_last_night_modifiers_v1';
+
+const AU_SUBTITLES = [
+  'NOT ANOTHER FAN GAME (AU #4,827)',
+  'UNDERTALE: LAST BREATH PHASE 99 (SATIRE)',
+  'DUSTTALE MEETS UNDERFELL AT 3 AM',
+  'HARDMODE SANS + RANDOM GASTER CAMEO',
+  'STOLEN DELTARUNE TP BAR EDITION',
+  'CLICKBAIT THUMBNAIL SIMULATOR #2026',
+  'JUST PLAY THE 2015 ORIGINAL EDITION',
+  '5 UNNECESSARY PHASES FOR ZERO REASON'
+];
 
 class InputManager {
   constructor() {
@@ -161,6 +172,8 @@ export class UndertaleLastNightGame {
 
     this.mode = 'TITLE'; // TITLE | SKIP_MANIFESTO | CONTROLS_LORE | ATTACK_SELECT | OVERWORLD | BATTLE
     this.titleIndex = 0;
+    this.auSubtitleIdx = 0;
+    this._auSubRect = null;
     this.skipChoiceIdx = 0;
     this._skipRects = [];
     this.attackSelectIndex = 0;
@@ -179,7 +192,8 @@ export class UndertaleLastNightGame {
 
     this.overworld = new OverworldEngine({
       onTriggerBattle: () => this.startBattleFromOverworld(),
-      onReturnTitle: () => this.returnToTitle()
+      onReturnTitle: () => this.returnToTitle(),
+      onBingo: (id) => this.battle.markBingo(id)
     });
 
     this.battle = new BattleEngine({
@@ -197,7 +211,7 @@ export class UndertaleLastNightGame {
     this.logoImg = null;
     if (typeof Image !== 'undefined') {
       this.logoImg = new Image();
-      this.logoImg.src = 'assets/logo.png';
+      this.logoImg.src = 'assets/logo.png?v=nafg';
     }
     this.stars = Array.from({ length: 42 }, (_, i) => ({
       x: (i * 97) % 640,
@@ -255,7 +269,8 @@ export class UndertaleLastNightGame {
         : new Set(['classic', 'void_prism', 'golden_dawn']);
       this.overworld = new OverworldEngine({
         onTriggerBattle: () => this.startBattleFromOverworld(),
-        onReturnTitle: () => this.returnToTitle()
+        onReturnTitle: () => this.returnToTitle(),
+        onBingo: (id) => this.battle.markBingo(id)
       });
       this.overworld.stats.name = keepName;
       this.overworld.charOutfit = keepOutfit;
@@ -263,7 +278,7 @@ export class UndertaleLastNightGame {
       this.overworld.unlockedSkins = keepUnlockedSkins;
       this.overworld.enterRoom('antechamber', 120, 362);
       this.overworld.startDialogue([
-        '* Welcome to UNDERTALE AU #4,827 (nobody asked for this).',
+        '* Welcome to UNDERTALE: NAFG (Not Another Fan Game #4,827).',
         '* Yes, they made a fan game of EVERY game—especially Undertale.',
         '* Walk east for the 10,000th sans hallway, or press [Skip AU] up top!'
       ]);
@@ -376,6 +391,12 @@ export class UndertaleLastNightGame {
     this.mode = 'ATTACK_SELECT';
   }
 
+  rerollAuSubtitle() {
+    this.auSubtitleIdx = (this.auSubtitleIdx + 1) % AU_SUBTITLES.length;
+    audio.menuMove();
+    return AU_SUBTITLES[this.auSubtitleIdx];
+  }
+
   openSkipManifesto() {
     audio.ensureContext();
     audio.setTempoMult?.(1.0);
@@ -471,6 +492,11 @@ export class UndertaleLastNightGame {
 
   handleCanvasClick(x, y) {
     if (this.mode === 'TITLE') {
+      const sr = this._auSubRect;
+      if (sr && x >= sr.x && x <= sr.x + sr.w && y >= sr.y && y <= sr.y + sr.h) {
+        this.rerollAuSubtitle();
+        return;
+      }
       for (const r of this._titleRects) {
         if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) {
           this.titleIndex = r.idx;
@@ -541,6 +567,8 @@ export class UndertaleLastNightGame {
       } else if (this.input.justPressed('ArrowDown') || this.input.justPressed('KeyS')) {
         this.titleIndex = (this.titleIndex + 1) % opts.length;
         audio.menuMove();
+      } else if (this.input.justPressed('KeyR')) {
+        this.rerollAuSubtitle();
       } else if (this.input.justPressed('KeyZ') || this.input.justPressed('Enter')) {
         audio.menuSelect();
         opts[this.titleIndex]?.action();
@@ -681,12 +709,14 @@ export class UndertaleLastNightGame {
     ctx.save();
     ctx.textAlign = 'center';
     ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 23px "Press Start 2P", monospace';
-    ctx.fillText('NOT ANOTHER FAN GAME', 320, 54);
+    ctx.font = 'bold 26px "Press Start 2P", monospace';
+    ctx.fillText('UNDERTALE: NAFG', 320, 54);
 
+    const subText = AU_SUBTITLES[this.auSubtitleIdx] || AU_SUBTITLES[0];
+    this._auSubRect = { x: 40, y: 62, w: 560, h: 24 };
     ctx.fillStyle = '#ffef3f';
-    ctx.font = 'bold 12px "Press Start 2P", monospace';
-    ctx.fillText('UNDERTALE AU #4,827 (OF 10,000+)', 320, 80);
+    ctx.font = 'bold 11px "Press Start 2P", monospace';
+    ctx.fillText(`${subText}  [R]`, 320, 80);
 
     ctx.fillStyle = '#2ce8f5';
     ctx.fillRect(96, 92, 448, 2);
@@ -769,12 +799,19 @@ export class UndertaleLastNightGame {
     ctx.lineWidth = 4;
     ctx.strokeRect(42, 38, 556, 404);
 
-    drawSoul(ctx, 320, 74, 'red', { scale: 1.35, dashReady: true });
+    if (this.logoImg && this.logoImg.complete && this.logoImg.naturalWidth > 0) {
+      ctx.save();
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(this.logoImg, 294, 48, 52, 52);
+      ctx.restore();
+    } else {
+      drawSoul(ctx, 320, 74, 'red', { scale: 1.35, dashReady: true });
+    }
 
     ctx.textAlign = 'center';
     ctx.fillStyle = '#ffef3f';
     ctx.font = '18px "Press Start 2P", monospace';
-    ctx.fillText('YOU SKIPPED THE FAN GAME!', 320, 118);
+    ctx.fillText('YOU SKIPPED THE FAN GAME!', 320, 122);
 
     ctx.fillStyle = '#2ce8f5';
     ctx.font = '10px "Press Start 2P", monospace';
@@ -1755,17 +1792,29 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       }
     });
 
-    // Trophies / Achievements Modal
+    // Trophies, AU Bingo & Achievements Modal
     const achModal = document.getElementById('achievementsModal');
     const achGrid = document.getElementById('achGrid');
+    const bingoGrid = document.getElementById('bingoGrid');
     const achSummary = document.getElementById('achSummary');
     const achCountEl = document.getElementById('achCount');
 
     const renderAchievementsModal = () => {
       if (!achGrid || !achSummary) return;
       const unlocked = game.battle.unlockedAchievements;
+      const bingo = game.battle.bingoChecked || new Set();
       const noHitCount = game.battle.noHitAttacks.size;
-      achSummary.textContent = `Unlocked ${unlocked.size}/${ACHIEVEMENT_DEFS.length} Trophies  •  No-Hit Cleared: ${noHitCount}/${ATTACK_META.length} Attacks  •  Endless Best: Wave ${game.battle.endlessBestWave}`;
+      achSummary.textContent = `Trophies: ${unlocked.size}/${ACHIEVEMENT_DEFS.length}  •  AU Bingo: ${bingo.size}/${AU_BINGO_DEFS.length}  •  No-Hit: ${noHitCount}/${ATTACK_META.length}  •  Endless: W${game.battle.endlessBestWave}`;
+      if (bingoGrid) {
+        bingoGrid.innerHTML = '';
+        for (const b of AU_BINGO_DEFS) {
+          const hit = bingo.has(b.id);
+          const cell = document.createElement('div');
+          cell.className = `bingo-cell${hit ? ' checked' : ''}`;
+          cell.textContent = `${hit ? '☑ ' : '☐ '}${b.label}`;
+          bingoGrid.appendChild(cell);
+        }
+      }
       achGrid.innerHTML = '';
       for (const def of ACHIEVEMENT_DEFS) {
         const isUnlocked = unlocked.has(def.id);
@@ -1854,21 +1903,21 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       if (hudPill) hudPill.textContent = pillText;
       if (typeof document !== 'undefined') {
         if (game.mode === 'SKIP_MANIFESTO') {
-          document.title = 'NOT ANOTHER FAN GAME — GO PLAY THE ORIGINAL';
+          document.title = 'UNDERTALE: NAFG — GO PLAY THE ORIGINAL';
         } else if (game.mode === 'BATTLE') {
           if (game.battle.state === 'CLIMAX_SLEEP') {
-            document.title = 'NOT ANOTHER FAN GAME — JUST SKIP IT ALREADY';
+            document.title = 'UNDERTALE: NAFG — JUST SKIP IT ALREADY';
           } else if (game.battle.phase >= 5) {
-            document.title = 'NOT ANOTHER FAN GAME — DEVIANTART PHASE 5';
+            document.title = 'UNDERTALE: NAFG — DEVIANTART PHASE 5';
           } else if (game.battle.phase === 4) {
-            document.title = 'NOT ANOTHER FAN GAME — MANDATORY GASTER CAMEO';
+            document.title = 'UNDERTALE: NAFG — MANDATORY GASTER CAMEO';
           } else if (game.battle.phase === 3) {
-            document.title = 'NOT ANOTHER FAN GAME — EDGY SCAR PHASE';
+            document.title = 'UNDERTALE: NAFG — EDGY SCAR PHASE';
           } else {
-            document.title = 'NOT ANOTHER FAN GAME — AU #4,827';
+            document.title = 'UNDERTALE: NAFG — AU #4,827';
           }
         } else {
-          document.title = 'NOT ANOTHER FAN GAME — Play the Original. Skip the Rest.';
+          document.title = 'UNDERTALE: NAFG — Not Another Fan Game';
         }
       }
       for (const id of modeButtons) {

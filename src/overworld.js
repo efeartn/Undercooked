@@ -143,6 +143,7 @@ export class OverworldEngine {
   constructor(callbacks = {}) {
     this.onTriggerBattle = callbacks.onTriggerBattle || (() => {});
     this.onReturnTitle = callbacks.onReturnTitle || (() => {});
+    this.onBingo = callbacks.onBingo || (() => {});
 
     this.time = 0;
     this.roomId = 'antechamber';
@@ -288,12 +289,14 @@ export class OverworldEngine {
     } else if (roomId === 'void_vault') {
       this.player.x = spawnX ?? 555;
       this.player.y = spawnY ?? 360;
+      this.onBingo('gaster_cameo');
       audio.playBGM('phase4');
     } else if (roomId === 'corridor') {
       this.player.x = spawnX ?? 64;
       this.player.y = spawnY ?? 365;
       this.encounterTriggered = false;
       this.sansVisibleInCorridor = !this.battleCleared;
+      this.onBingo('yellow_hall');
       audio.playBGM(this.battleCleared ? 'victory' : 'overworld');
     } else if (roomId === 'throne_approach') {
       this.player.x = spawnX ?? 90;
@@ -868,7 +871,7 @@ export class OverworldEngine {
         this.startDialogue([
           `* You gaze out across the original Undertale horizon.`,
           `* AU #4,827 Verdict: Play the original, skip the other 9,999${this.lastRank ? ` (Rank ${this.lastRank})` : ''}.`,
-          `* Thanks for laughing through NOT ANOTHER FAN GAME.`
+          `* Thanks for laughing through UNDERTALE: NAFG.`
         ]);
       }
     }

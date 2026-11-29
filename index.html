@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>NOT ANOTHER FAN GAME — Play the Original. Skip the Rest.</title>
-  <meta name="description" content="A playable, self-aware Undertale fan-game satire roasting the 10,000+ fan games out there: 5 absurd Sans/Gaster phases, studio synth OST, or one click to skip this AU and play the original.">
+  <title>UNDERTALE: NAFG — Not Another Fan Game</title>
+  <meta name="description" content="UNDERTALE: NAFG (Not Another Fan Game) — self-aware Undertale satire roasting the 10,000+ fan games. Play the original. Skip the rest.">
   <meta name="theme-color" content="#050508">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
@@ -12,12 +12,12 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="NOT ANOTHER FAN GAME — Undertale AU #4,827">
-  <meta property="og:description" content="Everyone makes a fan game of EVERY game—especially Undertale. Play the original and skip the other 9,999 (or survive our playable 5-phase parody).">
+  <meta property="og:title" content="UNDERTALE: NAFG — Not Another Fan Game">
+  <meta property="og:description" content="Everyone makes a fan game of EVERY game—especially Undertale. Play the original and skip the other 9,999 (or beat AU Cliché Bingo).">
   <meta property="og:url" content="https://efeartn.github.io/UndertaleLastNight/">
   <meta property="og:image" content="https://efeartn.github.io/UndertaleLastNight/assets/og-preview.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="NOT ANOTHER FAN GAME">
+  <meta name="twitter:title" content="UNDERTALE: NAFG — Not Another Fan Game">
   <meta property="twitter:image" content="https://efeartn.github.io/UndertaleLastNight/assets/og-preview.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,8 +28,8 @@
   <div id="app">
     <header class="hud-bar" aria-label="Game controls">
       <div class="hud-brand">
-        <img src="assets/logo.png" alt="NOT ANOTHER FAN GAME Logo" class="brand-logo" width="24" height="24">
-        <span class="brand-title">NOT ANOTHER FAN GAME</span>
+        <img src="assets/logo.png?v=nafg" alt="UNDERTALE: NAFG Logo" class="brand-logo" width="24" height="24">
+        <span class="brand-title">UNDERTALE: NAFG</span>
         <span id="hudModePill" class="mode-pill">AU #4827</span>
       </div>
       <div class="hud-actions">
@@ -60,7 +60,7 @@
         <button id="btnSkipFanGame" class="hud-btn hud-btn-sm skip-btn" type="button" title="Skip This Fan Game &amp; Play the Original">⏭ Skip AU</button>
         <button id="btnJukebox" class="hud-btn hud-btn-sm" type="button" title="Open Sound Test &amp; Live Visualizer">🎵 Jukebox</button>
         <button id="btnModifiers" class="hud-btn hud-btn-sm" type="button" title="Name, Outfits, Modifiers, SOUL Skins &amp; Leaderboard">⚡ Mods</button>
-        <button id="btnAchievements" class="hud-btn" type="button" title="View Unnecessary Trophies">🏆 Trophies (<span id="achCount">0/17</span>)</button>
+        <button id="btnAchievements" class="hud-btn" type="button" title="View AU Cliche Bingo &amp; Trophies">🏆 Trophies (<span id="achCount">0/18</span>)</button>
         <button id="btnFullscreen" class="hud-btn" type="button" title="Fullscreen">⛶</button>
       </div>
       <div class="mobile-header-actions" aria-label="Mobile quick controls">
@@ -219,10 +219,13 @@
   <div id="achievementsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="achModalTitle">
     <div class="modal-box">
       <div class="modal-header">
-        <h2 id="achModalTitle">★ HALL OF UNNECESSARY TROPHIES</h2>
+        <h2 id="achModalTitle">★ AU CLICHE BINGO &amp; TROPHIES</h2>
         <button id="btnCloseAchievements" class="hud-btn hud-btn-sm" type="button" aria-label="Close">✕</button>
       </div>
       <div id="achSummary" class="ach-summary"></div>
+      <div class="mod-section-title">FAN-GAME CLICHE BINGO (3x3)</div>
+      <div id="bingoGrid" class="bingo-grid"></div>
+      <div class="mod-section-title">UNNECESSARY TROPHIES (18)</div>
       <div id="achGrid" class="ach-grid"></div>
     </div>
   </div>

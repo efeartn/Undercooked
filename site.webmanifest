@@ -1,7 +1,7 @@
 {
-  "name": "NOT ANOTHER FAN GAME",
-  "short_name": "Skip AU",
-  "description": "Self-aware Undertale fan-game satire: Everyone makes a fan game of every game. Play the original and skip the other 9,999.",
+  "name": "UNDERTALE: NAFG",
+  "short_name": "UT: NAFG",
+  "description": "UNDERTALE: NAFG (Not Another Fan Game) — Everyone makes a fan game of every game. Play the original and skip the other 9,999.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#050508",
