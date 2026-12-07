@@ -11,7 +11,7 @@
 **Yet another 5-phase Undertale AU boss fight—self-aware enough to tell you the 2015 original is still better.**
 
 Play directly in your browser (PC, Touchscreen School PC, or Mobile):
-**[https://efeartn.github.io/UndertaleLastNight/](https://efeartn.github.io/UndertaleLastNight/)**
+**[https://efeartn.github.io/Undercooked/](https://efeartn.github.io/Undercooked/)**
 
 </div>
 
