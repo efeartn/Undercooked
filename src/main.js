@@ -1,22 +1,23 @@
-// UNDERTALE: LAST NIGHT — Main Game Loop, Unified Input, Title Screen, UI & Mouse Orchestration
+// UNDERCOOKED — Minimalist Undertale Parody Game Loop, Input, Menus & Touch Orchestration
 
 import { ATTACK_META } from './attacks.js';
 import { TRACK_CATALOG, audio } from './audio.js';
 import { AU_BINGO_DEFS, ACHIEVEMENT_DEFS, BattleEngine, DIFFICULTIES } from './battle.js';
-import { OverworldEngine } from './overworld.js';
-import { CHAR_OUTFITS, SOUL_SKINS, drawFriskOverworld, drawSansBattle, drawSoul } from './sprites.js';
+import { ARMORS, WEAPONS } from './equipment.js';
+import { SOUL_SKINS, drawSansBattle, drawSoul } from './sprites.js';
 
-const MODIFIERS_STORAGE_KEY = 'undertale_last_night_modifiers_v1';
+const MODIFIERS_STORAGE_KEY = 'undercooked_modifiers_v1';
+const PROFILE_STORAGE_KEY = 'undercooked_profile_v1';
 
 const AU_SUBTITLES = [
-  'NOT ANOTHER FAN GAME (AU #4,827)',
-  'UNDERTALE: LAST BREATH PHASE 99 (SATIRE)',
-  'DUSTTALE MEETS UNDERFELL AT 3 AM',
-  'HARDMODE SANS + RANDOM GASTER CAMEO',
-  'STOLEN DELTARUNE TP BAR EDITION',
-  'CLICKBAIT THUMBNAIL SIMULATOR #2026',
-  'JUST PLAY THE 2015 ORIGINAL EDITION',
-  '5 UNNECESSARY PHASES FOR ZERO REASON'
+  'NOBODY ASKED FOR AU #4,827',
+  "PLEASE DON'T OPEN FIVE MORE PHASES",
+  'THE 2015 ORIGINAL WAS RIGHT THERE',
+  'WE LEFT IT ON THE STOVE TOO LONG',
+  'EVEN THE BONES ARE GETTING SEASICK',
+  'NOW WITH 180 DEGREES OF REGRET',
+  'ZERO TP BARS WERE HARMED THIS BUILD',
+  'WHO INVITED MYSTERY MAN TO PHASE FIVE'
 ];
 
 class InputManager {
@@ -164,14 +165,15 @@ class InputManager {
   }
 }
 
-export class UndertaleLastNightGame {
+export class UndercookedGame {
   constructor(canvas) {
     this.canvas = canvas;
     this.ctx = canvas ? canvas.getContext('2d') : null;
     this.input = new InputManager();
 
-    this.mode = 'TITLE'; // TITLE | SKIP_MANIFESTO | CONTROLS_LORE | ATTACK_SELECT | OVERWORLD | BATTLE
+    this.mode = 'TITLE'; // TITLE | MODES_MENU | SKIP_MANIFESTO | CONTROLS_LORE | ATTACK_SELECT | BATTLE
     this.titleIndex = 0;
+    this.modesIndex = 0;
     this.auSubtitleIdx = 0;
     this._auSubRect = null;
     this.skipChoiceIdx = 0;
@@ -180,55 +182,80 @@ export class UndertaleLastNightGame {
     this.attackSelectPage = 0;
     this.customSpeedMult = 1.0;
     this.time = 0;
-    this.hasSave = false;
-    this.crtEnabled = false;
     this.assistEnabled = false;
+    this.touchPcEnabled = false;
 
     this._titleRects = [];
+    this._modesRects = [];
     this._attackCardRects = [];
     this._attackBarButtons = [];
     this._attackPageButtons = [];
     this._onHudSync = null;
 
-    this.overworld = new OverworldEngine({
-      onTriggerBattle: () => this.startBattleFromOverworld(),
-      onReturnTitle: () => this.returnToTitle(),
-      onBingo: (id) => this.battle.markBingo(id)
-    });
+    this.profile = this._loadProfile();
+    this.modifiers = this._loadModifiers();
 
     this.battle = new BattleEngine({
-      onVictory: (res) => this.handleBattleVictory(res),
-      onExitToOverworld: () => {
-        this.mode = 'OVERWORLD';
-        this.overworld.enterRoom('antechamber', 320, 380);
-      },
+      onVictory: () => this.returnToTitle(),
       onReturnTitle: () => this.returnToTitle(),
       onOpenAttackSelect: () => this.openAttackSelect()
     });
-
-    this.hasSave = this.overworld.loadSaveData();
-    this.modifiers = this._loadModifiers();
-    this.logoImg = null;
-    if (typeof Image !== 'undefined') {
-      this.logoImg = new Image();
-      this.logoImg.src = 'assets/logo.png?v=nafg';
-    }
-    this.stars = Array.from({ length: 42 }, (_, i) => ({
-      x: (i * 97) % 640,
-      y: (i * 59) % 240,
-      r: (i % 3) + 1,
-      spd: 4 + (i % 5) * 3,
-      phase: i * 0.4
-    }));
+    this._applyProfileToBattle();
 
     this.lastTime = 0;
+  }
+
+  _loadProfile() {
+    const base = {
+      name: 'FRISK',
+      weapon: 'Real Knife',
+      armor: 'The Locket',
+      soulSkin: 'classic'
+    };
+    if (typeof localStorage === 'undefined') return base;
+    try {
+      const raw =
+        localStorage.getItem(PROFILE_STORAGE_KEY) ||
+        localStorage.getItem('undercooked_save_v1') ||
+        localStorage.getItem('undertale_last_night_save_v1');
+      if (!raw) return base;
+      const d = JSON.parse(raw);
+      return {
+        name: typeof d?.name === 'string' && d.name.trim() ? d.name.trim().slice(0, 10) : base.name,
+        weapon: d?.weapon && WEAPONS[d.weapon] ? d.weapon : base.weapon,
+        armor: d?.armor && ARMORS[d.armor] ? d.armor : base.armor,
+        soulSkin: d?.soulSkin && SOUL_SKINS[d.soulSkin] ? d.soulSkin : base.soulSkin
+      };
+    } catch {
+      return base;
+    }
+  }
+
+  saveProfile() {
+    this._applyProfileToBattle();
+    if (typeof localStorage === 'undefined') return;
+    try {
+      localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(this.profile));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  _applyProfileToBattle() {
+    if (!this.battle) return;
+    this.battle.stats.name = this.profile.name;
+    this.battle.weaponName = this.profile.weapon;
+    this.battle.armorName = this.profile.armor;
+    this.battle.soulSkin = this.profile.soulSkin;
   }
 
   _loadModifiers() {
     const base = { ironman: false, hyperSpeed: false, invertedGravity: false, mirrorBox: false };
     if (typeof localStorage === 'undefined') return base;
     try {
-      const raw = localStorage.getItem(MODIFIERS_STORAGE_KEY);
+      const raw =
+        localStorage.getItem(MODIFIERS_STORAGE_KEY) ||
+        localStorage.getItem('undertale_last_night_modifiers_v1');
       const parsed = raw ? JSON.parse(raw) : {};
       return { ...base, ...(parsed && typeof parsed === 'object' ? parsed : {}) };
     } catch {
@@ -247,77 +274,30 @@ export class UndertaleLastNightGame {
 
   returnToTitle() {
     this.mode = 'TITLE';
-    this.hasSave = this.overworld.loadSaveData();
     audio.setTempoMult?.(1.0);
     if (audio.ctx && audio.ctx.state === 'running') {
       audio.playBGM('title');
     } else {
       audio.stopBGM();
     }
+    this._onHudSync?.();
   }
 
-  startFullGame(useSave = false) {
-    audio.ensureContext();
-    if (useSave && this.overworld.loadSaveData()) {
-      this.overworld.enterRoom(this.overworld.roomId || 'antechamber', 320, 380);
-    } else {
-      const keepName = this.overworld?.stats?.name || 'FRISK';
-      const keepOutfit = this.overworld?.charOutfit || 'frisk';
-      const keepSkin = this.overworld?.soulSkin || 'classic';
-      const keepUnlockedSkins = this.overworld?.unlockedSkins
-        ? new Set(this.overworld.unlockedSkins)
-        : new Set(['classic', 'void_prism', 'golden_dawn']);
-      this.overworld = new OverworldEngine({
-        onTriggerBattle: () => this.startBattleFromOverworld(),
-        onReturnTitle: () => this.returnToTitle(),
-        onBingo: (id) => this.battle.markBingo(id)
-      });
-      this.overworld.stats.name = keepName;
-      this.overworld.charOutfit = keepOutfit;
-      this.overworld.soulSkin = keepSkin;
-      this.overworld.unlockedSkins = keepUnlockedSkins;
-      this.overworld.enterRoom('antechamber', 120, 362);
-      this.overworld.startDialogue([
-        '* Welcome to UNDERTALE: NAFG (Not Another Fan Game #4,827).',
-        '* Yes, they made a fan game of EVERY game—especially Undertale.',
-        '* Walk east for the 10,000th sans hallway, or press [Skip AU] up top!'
-      ]);
-    }
-    this.mode = 'OVERWORLD';
-  }
-
-  startBattleFromOverworld() {
-    this.mode = 'BATTLE';
-    this.battle.assistMode = this.assistEnabled;
-    this.battle.resetBattle({
-      phase: 1,
-      name: this.overworld.stats.name,
-      hp: this.overworld.stats.hp,
-      maxHp: this.overworld.stats.maxHp,
-      inventory: this.overworld.inventory,
-      weapon: this.overworld.stats.weapon,
-      armor: this.overworld.stats.armor,
-      soulSkin: this.overworld.soulSkin,
-      hasVoidKey: this.overworld.hasVoidKey,
-      modifiers: this.modifiers,
-      customSpeedMult: this.customSpeedMult
-    });
-  }
-
-  jumpToBattlePhase(phase) {
+  jumpToBattlePhase(phase = 1) {
     audio.ensureContext();
     this.mode = 'BATTLE';
     this.battle.assistMode = this.assistEnabled;
     this.battle.resetBattle({
       phase,
-      name: this.overworld.stats.name,
-      weapon: this.overworld.stats.weapon,
-      armor: this.overworld.stats.armor,
-      soulSkin: this.overworld.soulSkin,
-      hasVoidKey: this.overworld.hasVoidKey || phase >= 5,
+      name: this.profile.name,
+      weapon: this.profile.weapon,
+      armor: this.profile.armor,
+      soulSkin: this.profile.soulSkin,
+      hasVoidKey: true,
       modifiers: this.modifiers,
       customSpeedMult: this.customSpeedMult
     });
+    this._onHudSync?.();
   }
 
   startAttackPractice(index) {
@@ -326,13 +306,15 @@ export class UndertaleLastNightGame {
     this.battle.assistMode = this.assistEnabled;
     this.battle.resetBattle({
       practiceAttackIndex: index,
-      name: this.overworld.stats.name,
-      weapon: this.overworld.stats.weapon,
-      armor: this.overworld.stats.armor,
-      soulSkin: this.overworld.soulSkin,
+      name: this.profile.name,
+      weapon: this.profile.weapon,
+      armor: this.profile.armor,
+      soulSkin: this.profile.soulSkin,
+      hasVoidKey: true,
       modifiers: this.modifiers,
       customSpeedMult: this.customSpeedMult
     });
+    this._onHudSync?.();
   }
 
   startEndlessBattle() {
@@ -342,13 +324,15 @@ export class UndertaleLastNightGame {
     this.battle.resetBattle({
       endless: true,
       phase: 4,
-      name: this.overworld.stats.name,
-      weapon: this.overworld.stats.weapon,
-      armor: this.overworld.stats.armor,
-      soulSkin: this.overworld.soulSkin,
+      name: this.profile.name,
+      weapon: this.profile.weapon,
+      armor: this.profile.armor,
+      soulSkin: this.profile.soulSkin,
+      hasVoidKey: true,
       modifiers: this.modifiers,
       customSpeedMult: this.customSpeedMult
     });
+    this._onHudSync?.();
   }
 
   startBossRush() {
@@ -358,13 +342,15 @@ export class UndertaleLastNightGame {
     this.battle.resetBattle({
       bossRush: true,
       phase: 1,
-      name: this.overworld.stats.name,
-      weapon: this.overworld.stats.weapon,
-      armor: this.overworld.stats.armor,
-      soulSkin: this.overworld.soulSkin,
+      name: this.profile.name,
+      weapon: this.profile.weapon,
+      armor: this.profile.armor,
+      soulSkin: this.profile.soulSkin,
+      hasVoidKey: true,
       modifiers: this.modifiers,
       customSpeedMult: this.customSpeedMult
     });
+    this._onHudSync?.();
   }
 
   cycleSpeedMultiplier() {
@@ -389,6 +375,14 @@ export class UndertaleLastNightGame {
     audio.stopBGM();
     this.attackSelectPage = Math.floor((this.attackSelectIndex || 0) / 12);
     this.mode = 'ATTACK_SELECT';
+    this._onHudSync?.();
+  }
+
+  openModesMenu() {
+    audio.ensureContext();
+    this.modesIndex = 0;
+    this.mode = 'MODES_MENU';
+    this._onHudSync?.();
   }
 
   rerollAuSubtitle() {
@@ -409,47 +403,27 @@ export class UndertaleLastNightGame {
     this._onHudSync?.();
   }
 
-  handleBattleVictory(res) {
-    this.overworld.battleCleared = true;
-    this.overworld.lastEnding = res.ending;
-    this.overworld.lastRank = res.rank;
-    this.overworld.stats.hp = this.overworld.stats.maxHp;
-    this.overworld.stats.gold += res.ending === 'void_unbound' ? 200 : 120;
-    this.overworld.writeSaveData();
-    this.hasSave = true;
-
-    this.mode = 'OVERWORLD';
-    this.overworld.enterRoom('throne_approach', 130, 365);
-    this.overworld.startDialogue([
-      res.ending === 'void_unbound'
-        ? '* DeviantArt Phase 5 Boss defeated! Please stop making 5-phase fan games.'
-        : res.ending === 'truce'
-          ? '* Sans agrees to skip the remaining 9,999 Undertale fan games with you.'
-          : '* Congrats, you beat AU #4,827. Now go replay the original Undertale!',
-      '* Walk up to the balcony railing and press [Z] for your final verdict.'
-    ]);
+  getTitleOptions() {
+    return [
+      { label: 'PLAY', action: () => this.jumpToBattlePhase(1) },
+      { label: 'PRACTICE', action: () => this.openAttackSelect() },
+      { label: 'MODES', action: () => this.openModesMenu() },
+      { label: 'SKIP GAME', action: () => this.openSkipManifesto() }
+    ];
   }
 
-  getTitleOptions() {
-    const opts = [
-      { label: '★ SKIP FAN GAME (Play Original)', action: () => this.openSkipManifesto() }
+  getModesMenuOptions() {
+    return [
+      { label: 'Phase 1: Warm-Up', action: () => this.jumpToBattlePhase(1) },
+      { label: 'Phase 2: Waving Bone Tide', action: () => this.jumpToBattlePhase(2) },
+      { label: 'Phase 3: Burners & Slash', action: () => this.jumpToBattlePhase(3) },
+      { label: 'Phase 4: Upside-Down Logic', action: () => this.jumpToBattlePhase(4) },
+      { label: 'Phase 5: Mystery Man', action: () => this.jumpToBattlePhase(5) },
+      { label: `Boss Rush (${ATTACK_META.length} Attacks)`, action: () => this.startBossRush() },
+      { label: 'Endless Leftovers Mode', action: () => this.startEndlessBattle() },
+      { label: 'Controls & Kitchen Notes', action: () => { this.mode = 'CONTROLS_LORE'; this._onHudSync?.(); } },
+      { label: 'Back to Title', action: () => this.returnToTitle() }
     ];
-    if (this.hasSave) {
-      opts.push({ label: 'Continue Overused Save File', action: () => this.startFullGame(true) });
-    }
-    opts.push(
-      { label: 'Play Parody Hallway (AU Story)', action: () => this.startFullGame(false) },
-      { label: 'Phase 1: Yet Another Sans Fight', action: () => this.jumpToBattlePhase(1) },
-      { label: 'Phase 2: Obligatory Second Wind', action: () => this.jumpToBattlePhase(2) },
-      { label: 'Phase 3: Edgy Chest Scar Phase', action: () => this.jumpToBattlePhase(3) },
-      { label: 'Phase 4: Random Gaster Cameo', action: () => this.jumpToBattlePhase(4) },
-      { label: 'Phase 5: DeviantArt Final Form', action: () => this.jumpToBattlePhase(5) },
-      { label: `24-Attack Overkill Boss Rush`, action: () => this.startBossRush() },
-      { label: 'Endless AU Recycling Mode', action: () => this.startEndlessBattle() },
-      { label: `Attack Practice (${ATTACK_META.length} Cliches)`, action: () => this.openAttackSelect() },
-      { label: 'Controls & Fan-Game Cliches', action: () => { this.mode = 'CONTROLS_LORE'; } }
-    );
-    return opts;
   }
 
   handleCanvasHover(x, y) {
@@ -458,6 +432,16 @@ export class UndertaleLastNightGame {
         if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) {
           if (this.titleIndex !== r.idx) {
             this.titleIndex = r.idx;
+            audio.menuMove();
+          }
+          return;
+        }
+      }
+    } else if (this.mode === 'MODES_MENU') {
+      for (const r of this._modesRects) {
+        if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) {
+          if (this.modesIndex !== r.idx) {
+            this.modesIndex = r.idx;
             audio.menuMove();
           }
           return;
@@ -483,8 +467,6 @@ export class UndertaleLastNightGame {
           return;
         }
       }
-    } else if (this.mode === 'OVERWORLD') {
-      this.overworld.handlePointerMove?.(x, y);
     } else if (this.mode === 'BATTLE') {
       this.battle.handlePointerMove?.(x, y);
     }
@@ -506,12 +488,21 @@ export class UndertaleLastNightGame {
           return;
         }
       }
+    } else if (this.mode === 'MODES_MENU') {
+      for (const r of this._modesRects) {
+        if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) {
+          this.modesIndex = r.idx;
+          audio.menuSelect();
+          this.getModesMenuOptions()[r.idx]?.action();
+          return;
+        }
+      }
     } else if (this.mode === 'SKIP_MANIFESTO') {
       for (const r of this._skipRects) {
         if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) {
           this.skipChoiceIdx = r.idx;
           audio.menuSelect();
-          if (r.idx === 0) this.startFullGame(false);
+          if (r.idx === 0) this.jumpToBattlePhase(1);
           else this.returnToTitle();
           return;
         }
@@ -541,8 +532,6 @@ export class UndertaleLastNightGame {
     } else if (this.mode === 'CONTROLS_LORE') {
       audio.menuMove();
       this.mode = 'TITLE';
-    } else if (this.mode === 'OVERWORLD') {
-      this.overworld.handlePointerDown?.(x, y, this.input);
     } else if (this.mode === 'BATTLE') {
       this.battle.usedMouseThisBattle = true;
       this.battle.handlePointerDown?.(x, y, this.input);
@@ -553,25 +542,36 @@ export class UndertaleLastNightGame {
     this.time += dt;
     this.input.pollGamepad();
 
-    for (const st of this.stars) {
-      st.y += st.spd * dt;
-      if (st.y > 240) st.y = -4;
-    }
-
     if (this.mode === 'TITLE') {
       const opts = this.getTitleOptions();
-      if (this.titleIndex >= opts.length) this.titleIndex = opts.length - 1;
-      if (this.input.justPressed('ArrowUp') || this.input.justPressed('KeyW')) {
-        this.titleIndex = (this.titleIndex - 1 + opts.length) % opts.length;
+      if (this.input.justPressed('ArrowLeft') || this.input.justPressed('KeyA') ||
+          this.input.justPressed('ArrowRight') || this.input.justPressed('KeyD')) {
+        this.titleIndex = this.titleIndex ^ 1;
         audio.menuMove();
-      } else if (this.input.justPressed('ArrowDown') || this.input.justPressed('KeyS')) {
-        this.titleIndex = (this.titleIndex + 1) % opts.length;
+      } else if (this.input.justPressed('ArrowUp') || this.input.justPressed('KeyW') ||
+                 this.input.justPressed('ArrowDown') || this.input.justPressed('KeyS')) {
+        this.titleIndex = this.titleIndex ^ 2;
         audio.menuMove();
       } else if (this.input.justPressed('KeyR')) {
         this.rerollAuSubtitle();
       } else if (this.input.justPressed('KeyZ') || this.input.justPressed('Enter')) {
         audio.menuSelect();
         opts[this.titleIndex]?.action();
+      }
+    } else if (this.mode === 'MODES_MENU') {
+      const opts = this.getModesMenuOptions();
+      if (this.input.justPressed('ArrowUp') || this.input.justPressed('KeyW')) {
+        this.modesIndex = (this.modesIndex - 1 + opts.length) % opts.length;
+        audio.menuMove();
+      } else if (this.input.justPressed('ArrowDown') || this.input.justPressed('KeyS')) {
+        this.modesIndex = (this.modesIndex + 1) % opts.length;
+        audio.menuMove();
+      } else if (this.input.justPressed('KeyZ') || this.input.justPressed('Enter')) {
+        audio.menuSelect();
+        opts[this.modesIndex]?.action();
+      } else if (this.input.justPressed('KeyX') || this.input.justPressed('Escape')) {
+        audio.menuMove();
+        this.returnToTitle();
       }
     } else if (this.mode === 'SKIP_MANIFESTO') {
       if (
@@ -584,7 +584,7 @@ export class UndertaleLastNightGame {
         audio.menuMove();
       } else if (this.input.justPressed('KeyZ') || this.input.justPressed('Enter')) {
         audio.menuSelect();
-        if (this.skipChoiceIdx === 0) this.startFullGame(false);
+        if (this.skipChoiceIdx === 0) this.jumpToBattlePhase(1);
         else this.returnToTitle();
       } else if (this.input.justPressed('KeyX') || this.input.justPressed('Escape')) {
         audio.menuMove();
@@ -600,10 +600,8 @@ export class UndertaleLastNightGame {
         this.input.justPressed('Escape')
       ) {
         audio.menuMove();
-        this.mode = 'TITLE';
+        this.returnToTitle();
       }
-    } else if (this.mode === 'OVERWORLD') {
-      this.overworld.update(dt, this.input);
     } else if (this.mode === 'BATTLE') {
       this.battle.assistMode = this.assistEnabled;
       this.battle.update(dt, this.input);
@@ -638,17 +636,15 @@ export class UndertaleLastNightGame {
       audio.menuMove();
     } else if (this.input.justPressed('ArrowDown') || this.input.justPressed('KeyS')) {
       let next = this.attackSelectIndex + 2;
-      if (next >= count) {
-        next = this.attackSelectIndex % 2;
-      }
+      if (next >= count) next = this.attackSelectIndex % 2;
       this.attackSelectIndex = next;
       this.attackSelectPage = Math.floor(this.attackSelectIndex / PER_PAGE);
       audio.menuMove();
-    } else if (this.input.justPressed('PageUp') || this.input.justPressed('KeyQ')) {
+    } else if (this.input.justPressed('KeyQ')) {
       this.attackSelectPage = (this.attackSelectPage - 1 + pageCount) % pageCount;
       this.attackSelectIndex = Math.min(count - 1, this.attackSelectPage * PER_PAGE);
       audio.menuMove();
-    } else if (this.input.justPressed('PageDown') || this.input.justPressed('KeyE')) {
+    } else if (this.input.justPressed('KeyE')) {
       this.attackSelectPage = (this.attackSelectPage + 1) % pageCount;
       this.attackSelectIndex = Math.min(count - 1, this.attackSelectPage * PER_PAGE);
       audio.menuMove();
@@ -659,7 +655,7 @@ export class UndertaleLastNightGame {
       this.startAttackPractice(this.attackSelectIndex);
     } else if (this.input.justPressed('KeyX') || this.input.justPressed('Escape')) {
       audio.menuMove();
-      this.mode = 'TITLE';
+      this.returnToTitle();
     }
   }
 
@@ -670,14 +666,14 @@ export class UndertaleLastNightGame {
 
     if (this.mode === 'TITLE') {
       this._renderTitle(ctx);
+    } else if (this.mode === 'MODES_MENU') {
+      this._renderModesMenu(ctx);
     } else if (this.mode === 'SKIP_MANIFESTO') {
       this._renderSkipManifesto(ctx);
     } else if (this.mode === 'ATTACK_SELECT') {
       this._renderAttackSelect(ctx);
     } else if (this.mode === 'CONTROLS_LORE') {
       this._renderControlsGuide(ctx);
-    } else if (this.mode === 'OVERWORLD') {
-      this.overworld.render(ctx);
     } else if (this.mode === 'BATTLE') {
       this.battle.render(ctx);
     }
@@ -693,144 +689,132 @@ export class UndertaleLastNightGame {
   }
 
   _renderTitle(ctx) {
-    const grad = ctx.createLinearGradient(0, 0, 0, 480);
-    grad.addColorStop(0, '#07060f');
-    grad.addColorStop(0.55, '#130e24');
-    grad.addColorStop(1, '#040407');
-    ctx.fillStyle = grad;
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, 640, 480);
-
-    for (const s of this.stars) {
-      const alpha = 0.25 + 0.35 * Math.sin(this.time * 2 + s.phase);
-      ctx.fillStyle = `rgba(255, 224, 130, ${alpha})`;
-      ctx.fillRect(Math.round(s.x), Math.round(s.y), s.r, s.r);
-    }
 
     ctx.save();
     ctx.textAlign = 'center';
+    ctx.font = 'bold 28px "Press Start 2P", monospace';
     ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 26px "Press Start 2P", monospace';
-    ctx.fillText('UNDERTALE: NAFG', 320, 54);
+    ctx.fillText('UNDERCOOKED', 320, 62);
 
     const subText = AU_SUBTITLES[this.auSubtitleIdx] || AU_SUBTITLES[0];
-    this._auSubRect = { x: 40, y: 62, w: 560, h: 24 };
+    this._auSubRect = { x: 48, y: 74, w: 544, h: 24 };
     ctx.fillStyle = '#ffef3f';
-    ctx.font = 'bold 11px "Press Start 2P", monospace';
-    ctx.fillText(`${subText}  [R]`, 320, 80);
+    ctx.font = 'bold 10px "Press Start 2P", monospace';
+    ctx.fillText(`${subText}  [R]`, 320, 92);
 
-    ctx.fillStyle = '#2ce8f5';
-    ctx.fillRect(96, 92, 448, 2);
-
-    ctx.fillStyle = '#9be8ff';
-    ctx.font = '16px "VT323", "Courier New", monospace';
-    ctx.fillText('"Play the original. Skip the other 9,999 fan games."', 320, 111);
-
-    if (this.logoImg && this.logoImg.complete && this.logoImg.naturalWidth > 0) {
-      const bob = Math.sin(this.time * 2.4) * 3;
-      ctx.save();
-      ctx.imageSmoothingEnabled = true;
-      ctx.drawImage(this.logoImg, 62, Math.round(126 + bob), 92, 92);
-      ctx.restore();
-    }
-
-    drawSansBattle(ctx, 126, 360, {
+    // Classic 1-bit Undertale monochrome Sans standing on pure black
+    drawSansBattle(ctx, 320, 286, {
       time: this.time,
-      expression: 'blueEye',
+      expression: 'normal',
       pose: 'pockets',
-      phase: 2
+      phase: 1
     });
 
-    drawFriskOverworld(ctx, 58, 432, 'right', 0, 1.75, {
-      outfit: this.overworld.charOutfit,
-      time: this.time,
-      weapon: this.overworld.stats.weapon,
-      armor: this.overworld.stats.armor
-    });
-
+    // Clean 4-option classic Undertale 2x2 Menu
     const opts = this.getTitleOptions();
-    const boxX = 200;
-    const boxY = 124;
-    const boxW = 416;
-    const boxH = 318;
-
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.88)';
-    ctx.fillRect(boxX, boxY, boxW, boxH);
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 3;
-    ctx.strokeRect(boxX, boxY, boxW, boxH);
-
+    const coords = [
+      { x: 196, y: 356 },
+      { x: 444, y: 356 },
+      { x: 196, y: 398 },
+      { x: 444, y: 398 }
+    ];
     this._titleRects = [];
-    const rowStep = Math.min(27, Math.floor((boxH - 18) / opts.length));
+    ctx.font = '14px "Press Start 2P", monospace';
     ctx.textAlign = 'left';
-    ctx.font = '10px "Press Start 2P", monospace';
     opts.forEach((opt, idx) => {
-      const oy = boxY + 23 + idx * rowStep;
-      this._titleRects.push({ idx, x: boxX + 8, y: oy - 15, w: boxW - 16, h: rowStep });
+      const pos = coords[idx];
+      const w = ctx.measureText(opt.label).width;
+      const textLeft = Math.round(pos.x - w / 2);
+      this._titleRects.push({ idx, x: textLeft - 34, y: pos.y - 20, w: w + 48, h: 32 });
       if (idx === this.titleIndex) {
-        ctx.fillStyle = idx === 0 ? 'rgba(74, 222, 128, 0.14)' : 'rgba(255, 239, 63, 0.08)';
-        ctx.fillRect(boxX + 8, oy - 14, boxW - 16, rowStep - 3);
-        drawSoul(ctx, boxX + 20, oy - 5, 'red', { scale: 0.85 });
-        ctx.fillStyle = idx === 0 ? '#4ade80' : '#ffef3f';
+        drawSoul(ctx, textLeft - 20, pos.y - 5, 'red', { scale: 0.9 });
+        ctx.fillStyle = '#ffef3f';
       } else {
-        ctx.fillStyle = idx === 0 ? '#86efac' : '#ffffff';
+        ctx.fillStyle = '#ffffff';
       }
-      ctx.fillText(this._fitText(ctx, opt.label, boxW - 48), boxX + 38, oy);
+      ctx.fillText(opt.label, textLeft, pos.y);
     });
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#9e9eb8';
+    ctx.fillStyle = '#94a3b8';
     ctx.font = '9px "Press Start 2P", monospace';
-    ctx.fillText('Pick #1 to Skip This Fan Game  |  [Z] / Click  |  [M]: Mute', 320, 462);
+    ctx.fillText('[Z] / Click: Select   •   [R] Subtitle   •   [M] Mute', 320, 452);
+    ctx.restore();
+  }
+
+  _renderModesMenu(ctx) {
+    ctx.fillStyle = '#000000';
+    ctx.fillRect(0, 0, 640, 480);
+
+    ctx.save();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(72, 36, 496, 408);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffef3f';
+    ctx.font = '15px "Press Start 2P", monospace';
+    ctx.fillText('MODES & PHASES', 320, 74);
+
+    const opts = this.getModesMenuOptions();
+    this._modesRects = [];
+    ctx.textAlign = 'left';
+    ctx.font = '11px "Press Start 2P", monospace';
+    opts.forEach((opt, idx) => {
+      const oy = 116 + idx * 32;
+      this._modesRects.push({ idx, x: 96, y: oy - 18, w: 448, h: 28 });
+      if (idx === this.modesIndex) {
+        drawSoul(ctx, 126, oy - 5, 'red', { scale: 0.9 });
+        ctx.fillStyle = '#ffef3f';
+      } else {
+        ctx.fillStyle = '#ffffff';
+      }
+      ctx.fillText(this._fitText(ctx, opt.label, 396), 148, oy);
+    });
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '9px "Press Start 2P", monospace';
+    ctx.fillText('[Z] Confirm   •   [X / Esc] Back to Title', 320, 424);
     ctx.restore();
   }
 
   _renderSkipManifesto(ctx) {
-    ctx.fillStyle = '#06060d';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, 640, 480);
 
-    for (const s of this.stars) {
-      const alpha = 0.25 + 0.35 * Math.sin(this.time * 2 + s.phase);
-      ctx.fillStyle = `rgba(255, 224, 130, ${alpha})`;
-      ctx.fillRect(Math.round(s.x), Math.round(s.y), s.r, s.r);
-    }
-
     ctx.save();
-    ctx.strokeStyle = '#ffef3f';
+    ctx.strokeStyle = '#ffffff';
     ctx.lineWidth = 4;
-    ctx.strokeRect(42, 38, 556, 404);
+    ctx.strokeRect(44, 42, 552, 396);
 
-    if (this.logoImg && this.logoImg.complete && this.logoImg.naturalWidth > 0) {
-      ctx.save();
-      ctx.imageSmoothingEnabled = true;
-      ctx.drawImage(this.logoImg, 294, 48, 52, 52);
-      ctx.restore();
-    } else {
-      drawSoul(ctx, 320, 74, 'red', { scale: 1.35, dashReady: true });
-    }
+    drawSoul(ctx, 320, 78, 'red', { scale: 1.25 });
 
     ctx.textAlign = 'center';
     ctx.fillStyle = '#ffef3f';
-    ctx.font = '18px "Press Start 2P", monospace';
-    ctx.fillText('YOU SKIPPED THE FAN GAME!', 320, 122);
+    ctx.font = '17px "Press Start 2P", monospace';
+    ctx.fillText('YOU SKIPPED OUT EARLY!', 320, 124);
 
     ctx.fillStyle = '#2ce8f5';
     ctx.font = '10px "Press Start 2P", monospace';
-    ctx.fillText('★ TROPHY UNLOCKED: True Original Fan', 320, 146);
+    ctx.fillText('★ TROPHY UNLOCKED: True Original Fan', 320, 150);
 
     const lines = [
-      'They make a fan game of EVERY single game—',
-      'especially Undertale, where there are thousands of them.',
+      'Every indie hit spawns ten thousand fan games—',
+      'usually featuring the same hallway and glowing eye.',
       '',
-      'Another hallway. Another glowing blue eye.',
-      '5 phases, bullet-time, and a random Gaster cameo...',
+      'You took one look at five extra phases,',
+      'waving bone oceans, and an upside-down screen,',
+      'and went back to play 2015 Undertale instead.',
       '',
-      'You did the smartest thing possible:',
-      'Play the original masterpiece. Skip the other 9,999.'
+      'Honestly? Sans respects the time management.'
     ];
     ctx.font = '20px "VT323", "Courier New", monospace';
     lines.forEach((ln, i) => {
-      ctx.fillStyle = i >= 6 ? '#4ade80' : '#f1f5f9';
-      ctx.fillText(ln, 320, 184 + i * 22);
+      ctx.fillStyle = i >= 6 ? '#4ade80' : '#f8fafc';
+      ctx.fillText(ln, 320, 190 + i * 22);
     });
 
     const choices = [
@@ -873,7 +857,7 @@ export class UndertaleLastNightGame {
   }
 
   _renderAttackSelect(ctx) {
-    ctx.fillStyle = '#06060d';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, 640, 480);
 
     const PER_PAGE = 12;
@@ -938,7 +922,7 @@ export class UndertaleLastNightGame {
     ];
 
     for (const pb of this._attackPageButtons) {
-      ctx.fillStyle = '#0f101d';
+      ctx.fillStyle = '#000000';
       ctx.fillRect(pb.x, pb.y, pb.w, pb.h);
       ctx.strokeStyle = pb.color;
       ctx.lineWidth = 1.5;
@@ -950,7 +934,7 @@ export class UndertaleLastNightGame {
     }
 
     const phaseColors = {
-      1: '#cbd5e1',
+      1: '#ffffff',
       2: '#2ce8f5',
       3: '#fb923c',
       4: '#c084fc',
@@ -986,16 +970,16 @@ export class UndertaleLastNightGame {
 
       this._attackCardRects.push({ idx, x, y, w: cardW, h: cardH });
 
-      ctx.fillStyle = selected ? '#18182a' : '#0d0d16';
+      ctx.fillStyle = '#000000';
       ctx.fillRect(x, y, cardW, cardH);
-      ctx.strokeStyle = selected ? '#ffef3f' : noHitCleared ? '#854d0e' : '#303048';
+      ctx.strokeStyle = selected ? '#ffef3f' : noHitCleared ? '#854d0e' : '#52525b';
       ctx.lineWidth = selected ? 2 : 1;
       ctx.strokeRect(x, y, cardW, cardH);
 
       if (selected) {
         drawSoul(ctx, x + 12, y + 19, 'red', { scale: 0.65 });
       } else {
-        ctx.fillStyle = noHitCleared ? '#facc15' : '#334155';
+        ctx.fillStyle = noHitCleared ? '#facc15' : '#52525b';
         ctx.font = '10px "Press Start 2P", monospace';
         ctx.textAlign = 'center';
         ctx.fillText(noHitCleared ? '★' : '·', x + 12, y + 23);
@@ -1005,51 +989,26 @@ export class UndertaleLastNightGame {
       const modeKey = String(item.soulMode || 'red').toLowerCase();
       const sColor = soulColors[modeKey] || '#e879f9';
 
-      // Attack index & title measured safely so it never overlaps right-side badges
       ctx.textAlign = 'left';
-      ctx.fillStyle = selected ? '#ffef3f' : '#f1f5f9';
-      ctx.font = '16px "VT323", "Courier New", monospace';
-      const label = `#${item.index + 1} ${item.title}`;
-      const maxTitleW = cardW - 124;
-      const shownTitle = this._fitText(ctx, label, maxTitleW);
-      ctx.fillText(shownTitle, x + 23, y + 19);
+      ctx.fillStyle = selected ? '#ffef3f' : '#ffffff';
+      ctx.font = '9px "Press Start 2P", monospace';
+      ctx.fillText(this._fitText(ctx, `${idx + 1}. ${item.title}`, cardW - 90), x + 24, y + 16);
 
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '12px "VT323", "Courier New", monospace';
-      ctx.fillText(this._fitText(ctx, item.desc || '', cardW - 32), x + 23, y + 33);
-
-      // Difficulty badge
-      ctx.fillStyle = 'rgba(255, 239, 63, 0.08)';
-      ctx.fillRect(x + cardW - 97, y + 5, 25, 16);
-      ctx.strokeStyle = '#854d0e';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(x + cardW - 97, y + 5, 25, 16);
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#facc15';
-      ctx.font = '7px "Press Start 2P", monospace';
-      ctx.fillText(`${item.stars || 3}★`, x + cardW - 84.5, y + 16);
-
-      // Phase badge
-      ctx.fillStyle = 'rgba(255,255,255,0.08)';
-      ctx.fillRect(x + cardW - 69, y + 5, 25, 16);
-      ctx.strokeStyle = pColor;
-      ctx.strokeRect(x + cardW - 69, y + 5, 25, 16);
       ctx.fillStyle = pColor;
-      ctx.font = '8px "Press Start 2P", monospace';
-      ctx.fillText(`P${item.phase}`, x + cardW - 56.5, y + 16);
+      ctx.font = '7px "Press Start 2P", monospace';
+      ctx.fillText(`PH${item.phase}`, x + 24, y + 30);
 
-      // SOUL mode badge
-      ctx.fillStyle = 'rgba(0,0,0,0.45)';
-      ctx.fillRect(x + cardW - 41, y + 5, 34, 16);
-      ctx.strokeStyle = sColor;
-      ctx.strokeRect(x + cardW - 41, y + 5, 34, 16);
       ctx.fillStyle = sColor;
-      ctx.fillText(modeKey.slice(0, 3).toUpperCase(), x + cardW - 24, y + 16);
+      ctx.fillText(String(item.soulMode || 'RED').toUpperCase(), x + 64, y + 30);
+
+      const stars = Math.min(5, Math.max(1, item.stars || 3));
+      ctx.textAlign = 'right';
+      ctx.fillStyle = noHitCleared ? '#facc15' : '#94a3b8';
+      ctx.fillText('★'.repeat(stars), x + cardW - 8, y + 23);
     });
 
-    // Selected Attack Detail Box
     const sel = ATTACK_META[this.attackSelectIndex];
-    ctx.fillStyle = '#0a0a12';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(24, 348, 592, 76);
     ctx.strokeStyle = '#ffffff';
     ctx.lineWidth = 2;
@@ -1079,7 +1038,6 @@ export class UndertaleLastNightGame {
       });
     }
 
-    // Bottom Interactive Action Bar
     const barBtns = [
       {
         x: 24,
@@ -1123,7 +1081,7 @@ export class UndertaleLastNightGame {
         label: '[X] TITLE',
         action: () => {
           audio.menuMove();
-          this.mode = 'TITLE';
+          this.returnToTitle();
         }
       }
     ];
@@ -1131,7 +1089,7 @@ export class UndertaleLastNightGame {
     ctx.font = '9px "Press Start 2P", monospace';
     ctx.textAlign = 'center';
     for (const b of barBtns) {
-      ctx.fillStyle = '#11111d';
+      ctx.fillStyle = '#000000';
       ctx.fillRect(b.x, b.y, b.w, b.h);
       ctx.strokeStyle = b.color;
       ctx.lineWidth = 1.5;
@@ -1144,7 +1102,7 @@ export class UndertaleLastNightGame {
   }
 
   _renderControlsGuide(ctx) {
-    ctx.fillStyle = '#06060b';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, 640, 480);
 
     ctx.save();
@@ -1155,21 +1113,21 @@ export class UndertaleLastNightGame {
     ctx.textAlign = 'center';
     ctx.fillStyle = '#ffef3f';
     ctx.font = '15px "Press Start 2P", monospace';
-    ctx.fillText('FAN-GAME CLICHES & CONTROLS', 320, 62);
+    ctx.fillText('CONTROLS & KITCHEN NOTES', 320, 62);
 
     ctx.textAlign = 'left';
     ctx.font = '9px "Press Start 2P", monospace';
     const rows = [
-      { c: '#4ade80', t: 'GOLDEN RULE:   Play the original Undertale. Skip 9,999 AUs!' },
-      { c: '#ffffff', t: 'MOVE / SHIELD: Arrows / WASD / Mobile D-Pad' },
-      { c: '#ffef3f', t: 'FIGHT CRIT:    [Z] Center bar -> GRAZED! +20% stolen TP!' },
-      { c: '#2ce8f5', t: 'DASH / SPRINT: [X]/[Shift] i-frame dash (or sprint in Hall)' },
-      { c: '#ffef3f', t: 'OVERDRIVE:     Press [C] at 80% TP -> DevianArt shockwave!' },
-      { c: '#94a3b8', t: 'PAUSE BATTLE:  [P] or [Esc] to take a break from Fan Game #4827' },
-      { c: '#2ce8f5', t: 'BLUE/ORANGE:   Blue = stay still! Orange = move (standard AU!)' },
-      { c: '#4ade80', t: 'GREEN/YELLOW:  Shield spears / Hold [Z] for Big Shot cliché' },
-      { c: '#e879f9', t: 'PURPLE RAILS:  Yes, we shoved Muffet\'s 3 web rails in here too' },
-      { c: '#c084fc', t: 'SECRET PH 5:   Forced Gaster cameo in West Room -> Phase 5!' }
+      { c: '#4ade80', t: 'RULE ZERO:     The 2015 original is better. Still, have fun!' },
+      { c: '#ffffff', t: 'MOVE / SHIELD: Arrows / WASD / D-Pad / Stick / Arena Drag' },
+      { c: '#ffef3f', t: 'FIGHT & ITEMS: Center [Z] bar = CRIT. 5 Item Attacks!' },
+      { c: '#2ce8f5', t: 'DASH / GRAZE:  [X]/[Shift] i-frame dash (-0.12s per graze)' },
+      { c: '#38bdf8', t: 'SCREEN FLIP:   At 180 deg upside-down, steering inverts too!' },
+      { c: '#94a3b8', t: 'PAUSE / MUTE:  [P] or [Esc] to pause  |  [M] toggle audio' },
+      { c: '#2ce8f5', t: 'BLUE / ORANGE: Blue = stand still! Orange = keep moving!' },
+      { c: '#4ade80', t: 'GREEN/YELLOW:  Face spears to block / Hold [Z] for Big Shots' },
+      { c: '#e879f9', t: 'PURPLE RAILS:  Hop between 3 glowing rails ([Up]/[Down])' },
+      { c: '#c084fc', t: 'TOUCH PC MODE: Click [Touch PC] top-right for side docks' }
     ];
 
     rows.forEach((r, idx) => {
@@ -1178,7 +1136,7 @@ export class UndertaleLastNightGame {
     });
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#9090a8';
+    ctx.fillStyle = '#94a3b8';
     ctx.font = '11px "Press Start 2P", monospace';
     ctx.fillText('Press [Z], [X], or Click to Return to Title', 320, 430);
     ctx.restore();
@@ -1208,9 +1166,9 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
   window.addEventListener('DOMContentLoaded', () => {
     const canvas = document.getElementById('gameCanvas');
     if (!canvas) return;
-    const game = new UndertaleLastNightGame(canvas);
+    const game = new UndercookedGame(canvas);
 
-    // Expose safe debug hook for verification
+    window.__UNDERCOOKED__ = game;
     window.__UNDERTALE_LAST_NIGHT__ = game;
 
     const toCanvasCoords = (ev) => {
@@ -1221,16 +1179,15 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       };
     };
 
-    // Keyboard bindings
     const preventKeys = new Set([
       'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'
     ]);
 
+    const btnMute = document.getElementById('btnMute');
+    const btnDrawerMute = document.getElementById('btnDrawerMute');
     const syncMuteButtons = () => {
-      const btnMute = document.getElementById('btnMute');
-      const btnMobileMute = document.getElementById('btnMobileMute');
-      if (btnMute) btnMute.textContent = audio.muted ? '🔇 Muted' : '🔊 Audio';
-      if (btnMobileMute) btnMobileMute.textContent = audio.muted ? '🔇' : '🔊';
+      if (btnMute) btnMute.textContent = audio.muted ? '🔇' : '🔊';
+      if (btnDrawerMute) btnDrawerMute.textContent = audio.muted ? '🔇 Audio: OFF' : '🔊 Audio: ON';
     };
 
     const ensureTitleMusic = () => {
@@ -1242,7 +1199,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
 
     window.addEventListener('keydown', (e) => {
       if (e.code === 'Escape') {
-        for (const mid of ['achievementsModal', 'jukeboxModal', 'modifiersModal', 'mobileDrawer']) {
+        for (const mid of ['achievementsModal', 'jukeboxModal', 'modifiersModal', 'gameDrawer']) {
           const modal = document.getElementById(mid);
           if (modal && !modal.classList.contains('hidden')) {
             modal.classList.add('hidden');
@@ -1266,8 +1223,74 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       game.input.release(e.code);
     });
 
-    // Mouse Hover & Click on Canvas Menus & Battle UI
+    // Touchscreen School PC Mode Toggle + Desktop Touch Auto-Detection
+    const TOUCH_PC_KEY = 'undercooked_touch_pc_v1';
+    const btnTouchPc = document.getElementById('btnTouchPc');
+    const btnDrawerTouchPc = document.getElementById('btnDrawerTouchPc');
+    const isDesktopViewport = () =>
+      typeof window !== 'undefined' && window.innerWidth >= 781 && window.innerHeight >= 541;
+    let touchPcEnabled = false;
+    let explicitTouchPcPref = null;
+    try {
+      const savedTouchPc = localStorage.getItem(TOUCH_PC_KEY);
+      if (savedTouchPc === '1' || savedTouchPc === '0') {
+        explicitTouchPcPref = savedTouchPc;
+        touchPcEnabled = savedTouchPc === '1';
+      }
+    } catch {}
+    game.touchPcEnabled = touchPcEnabled;
+
+    const applyTouchPcMode = (persist = false) => {
+      game.touchPcEnabled = touchPcEnabled;
+      document.body.classList.toggle('touch-pc-mode', touchPcEnabled);
+      if (btnTouchPc) {
+        btnTouchPc.classList.toggle('active', touchPcEnabled);
+        btnTouchPc.textContent = touchPcEnabled ? '👆 Touch PC: ON' : '👆 Touch PC';
+      }
+      if (btnDrawerTouchPc) {
+        btnDrawerTouchPc.classList.toggle('active', touchPcEnabled);
+        btnDrawerTouchPc.textContent = touchPcEnabled ? '👆 Touch PC: ON' : '👆 Touch PC: OFF';
+      }
+      if (persist) {
+        try {
+          localStorage.setItem(TOUCH_PC_KEY, touchPcEnabled ? '1' : '0');
+          explicitTouchPcPref = touchPcEnabled ? '1' : '0';
+        } catch {}
+      }
+    };
+    applyTouchPcMode(false);
+
+    const toggleTouchPcMode = (btn) => {
+      touchPcEnabled = !touchPcEnabled;
+      applyTouchPcMode(true);
+      btn?.blur();
+      canvas.focus();
+    };
+    btnTouchPc?.addEventListener('click', () => toggleTouchPcMode(btnTouchPc));
+    btnDrawerTouchPc?.addEventListener('click', () => {
+      toggleTouchPcMode(btnDrawerTouchPc);
+      document.getElementById('gameDrawer')?.classList.add('hidden');
+    });
+
+    const enableAutoTouchPc = () => {
+      if (touchPcEnabled || explicitTouchPcPref === '0' || !isDesktopViewport()) return;
+      touchPcEnabled = true;
+      applyTouchPcMode(false);
+    };
+    window.addEventListener(
+      'pointerdown',
+      (ev) => {
+        if (ev.pointerType === 'touch') enableAutoTouchPc();
+      },
+      { passive: true }
+    );
+
+    // Mouse Hover, Menu Click & Direct Arena SOUL Touch/Pointer Drag
+    let canvasDragPointerId = null;
+    let canvasDragLastTime = 0;
+
     canvas.addEventListener('mousemove', (e) => {
+      if (canvasDragPointerId !== null) return;
       const pt = toCanvasCoords(e);
       game.handleCanvasHover(pt.x, pt.y);
     });
@@ -1275,11 +1298,44 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     canvas.addEventListener('pointerdown', (e) => {
       ensureTitleMusic();
       canvas.focus();
+      if (e.pointerType === 'touch') enableAutoTouchPc();
       const pt = toCanvasCoords(e);
+      if (game.mode === 'BATTLE' && game.battle.state === 'DEFEND_ATTACK' && !game.battle.paused) {
+        if (game.battle.handleTouchDragStart?.(pt.x, pt.y)) {
+          canvasDragPointerId = e.pointerId;
+          canvasDragLastTime = performance.now();
+          canvas.setPointerCapture?.(e.pointerId);
+          return;
+        }
+      }
       game.handleCanvasClick(pt.x, pt.y);
     });
 
-    // Multi-Touch Pointer-ID Virtual Pad bindings (supports move + shoot/dash simultaneously)
+    canvas.addEventListener('pointermove', (e) => {
+      const pt = toCanvasCoords(e);
+      if (canvasDragPointerId === e.pointerId && game.mode === 'BATTLE') {
+        const now = performance.now();
+        const dt = Math.min(0.05, Math.max(0.004, (now - canvasDragLastTime) / 1000));
+        canvasDragLastTime = now;
+        game.battle.handleTouchDragMove?.(pt.x, pt.y, dt);
+        return;
+      }
+      if (canvasDragPointerId === null) {
+        game.handleCanvasHover(pt.x, pt.y);
+      }
+    });
+
+    const endCanvasDrag = (e) => {
+      if (canvasDragPointerId === e.pointerId) {
+        canvasDragPointerId = null;
+        game.battle.handleTouchDragEnd?.();
+      }
+    };
+    canvas.addEventListener('pointerup', endCanvasDrag);
+    canvas.addEventListener('pointercancel', endCanvasDrag);
+    canvas.addEventListener('lostpointercapture', endCanvasDrag);
+
+    // Multi-Touch Pointer-ID Virtual Pad bindings
     document.querySelectorAll('[data-key]').forEach((btn) => {
       const code = btn.getAttribute('data-key');
       const down = (ev) => {
@@ -1300,18 +1356,20 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       btn.addEventListener('lostpointercapture', up);
     });
 
-    // Precision Slide-Touch Cross D-Pad (default) & Full-Grip Floating Analog Stick Toggle
-    const PAD_MODE_KEY = 'undertale_last_night_pad_mode_v2';
+    // Precision Cross D-Pad / Floating Analog Stick / Direct Arena Drag Cycle
+    const PAD_MODE_KEY = 'undercooked_pad_mode_v3';
     const crossDpadEl = document.getElementById('crossDpad');
     const floatStickZone = document.getElementById('floatStickZone');
     const floatStickRing = document.getElementById('floatStickRing');
     const floatStickNub = document.getElementById('floatStickNub');
+    const dragSoulHint = document.getElementById('dragSoulHint');
     const btnPadSwap = document.getElementById('btnPadSwap');
     const btnDrawerPadSwap = document.getElementById('btnDrawerPadSwap');
     let padMode = 'dpad';
     try {
-      const savedPad = localStorage.getItem(PAD_MODE_KEY);
-      if (savedPad === 'dpad' || savedPad === 'stick') padMode = savedPad;
+      const savedPad =
+        localStorage.getItem(PAD_MODE_KEY) || localStorage.getItem('undertale_last_night_pad_mode_v2');
+      if (savedPad === 'dpad' || savedPad === 'stick' || savedPad === 'drag') padMode = savedPad;
     } catch {}
 
     const clearDpadHighlights = () => {
@@ -1330,11 +1388,22 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     };
 
     const applyPadMode = () => {
+      const useDpad = padMode === 'dpad';
       const useStick = padMode === 'stick';
-      if (crossDpadEl) crossDpadEl.classList.toggle('hidden', useStick);
+      const useDrag = padMode === 'drag';
+      if (crossDpadEl) crossDpadEl.classList.toggle('hidden', !useDpad);
       if (floatStickZone) floatStickZone.classList.toggle('hidden', !useStick);
-      if (btnPadSwap) btnPadSwap.textContent = useStick ? '🕹 Stick' : '✚ D-Pad';
-      if (btnDrawerPadSwap) btnDrawerPadSwap.textContent = useStick ? 'Pad: Floating Stick' : 'Pad: Precision D-Pad';
+      if (dragSoulHint) dragSoulHint.classList.toggle('hidden', !useDrag);
+      if (btnPadSwap) {
+        btnPadSwap.textContent = useDpad ? '✚ D-Pad' : useStick ? '🕹 Stick' : '👆 Drag';
+      }
+      if (btnDrawerPadSwap) {
+        btnDrawerPadSwap.textContent = useDpad
+          ? 'Pad: Precision D-Pad'
+          : useStick
+            ? 'Pad: Floating Stick'
+            : 'Pad: Direct Drag';
+      }
       try {
         localStorage.setItem(PAD_MODE_KEY, padMode);
       } catch {}
@@ -1342,7 +1411,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     applyPadMode();
 
     const togglePadMode = () => {
-      padMode = padMode === 'dpad' ? 'stick' : 'dpad';
+      padMode = padMode === 'dpad' ? 'stick' : padMode === 'stick' ? 'drag' : 'dpad';
       clearDpadHighlights();
       recenterFloatStick();
       game.input.setAnalogVector(0, 0, { sourceId: 'crossdpad' });
@@ -1445,9 +1514,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       floatStickZone.addEventListener('lostpointercapture', resetFloatStick);
     }
 
-    // Top HUD controls & Volume Slider (Desktop + Mobile sync)
-    const btnMute = document.getElementById('btnMute');
-    const btnMobileMute = document.getElementById('btnMobileMute');
+    // Minimal HUD & Slide-Out Game Drawer
     const handleMuteToggle = (btn) => {
       ensureTitleMusic();
       audio.toggleMute();
@@ -1456,112 +1523,69 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       canvas.focus();
     };
     btnMute?.addEventListener('click', () => handleMuteToggle(btnMute));
-    btnMobileMute?.addEventListener('click', () => handleMuteToggle(btnMobileMute));
+    btnDrawerMute?.addEventListener('click', () => handleMuteToggle(btnDrawerMute));
 
     const rngVolume = document.getElementById('rngVolume');
-    const rngMobileVolume = document.getElementById('rngMobileVolume');
-    const syncVolume = (val) => {
+    rngVolume?.addEventListener('input', () => {
       audio.ensureContext();
-      const v = Number(val) / 100;
+      const v = Number(rngVolume.value) / 100;
       audio.setVolume(v);
-      if (rngVolume) rngVolume.value = String(val);
-      if (rngMobileVolume) rngMobileVolume.value = String(val);
       if (audio.muted && v > 0) {
         audio.setMuted(false);
         syncMuteButtons();
       }
-    };
-    rngVolume?.addEventListener('input', () => syncVolume(rngVolume.value));
-    rngMobileVolume?.addEventListener('input', () => syncVolume(rngMobileVolume.value));
-
-    const btnCRT = document.getElementById('btnCRT');
-    const crtOverlay = document.getElementById('crtOverlay');
-    if (btnCRT && crtOverlay) {
-      btnCRT.addEventListener('click', () => {
-        game.crtEnabled = !game.crtEnabled;
-        crtOverlay.classList.toggle('hidden', !game.crtEnabled);
-        btnCRT.classList.toggle('active', game.crtEnabled);
-        btnCRT.textContent = game.crtEnabled ? '📺 CRT: ON' : '📺 CRT';
-        btnCRT.blur();
-        canvas.focus();
-      });
-    }
-
-    const btnAssist = document.getElementById('btnAssist');
-    if (btnAssist) {
-      btnAssist.addEventListener('click', () => {
-        game.assistEnabled = !game.assistEnabled;
-        btnAssist.classList.toggle('warn-active', game.assistEnabled);
-        btnAssist.textContent = game.assistEnabled ? '🛡 Assist: ON' : '🛡 Assist';
-        btnAssist.blur();
-        canvas.focus();
-      });
-    }
-
-    const btnDifficulty = document.getElementById('btnDifficulty');
-    const btnMobileDiff = document.getElementById('btnMobileDiff');
-    const btnDrawerDiff = document.getElementById('btnDrawerDiff');
-    const handleDiffCycle = (el) => {
-      game.cycleDifficulty();
-      el?.blur();
-      canvas.focus();
-    };
-    btnDifficulty?.addEventListener('click', () => handleDiffCycle(btnDifficulty));
-    btnMobileDiff?.addEventListener('click', () => handleDiffCycle(btnMobileDiff));
-    btnDrawerDiff?.addEventListener('click', () => {
-      game.cycleDifficulty();
-      btnDrawerDiff.blur();
     });
 
-    const bindJump = (id, fn) => {
+    const btnDifficulty = document.getElementById('btnDifficulty');
+    btnDifficulty?.addEventListener('click', () => {
+      game.cycleDifficulty();
+      btnDifficulty.blur();
+      canvas.focus();
+    });
+
+    const btnAssist = document.getElementById('btnAssist');
+    btnAssist?.addEventListener('click', () => {
+      game.assistEnabled = !game.assistEnabled;
+      btnAssist.classList.toggle('warn-active', game.assistEnabled);
+      btnAssist.textContent = game.assistEnabled ? '🛡 Assist: ON' : '🛡 Assist';
+      btnAssist.blur();
+    });
+
+    const gameDrawer = document.getElementById('gameDrawer');
+    const btnMenu = document.getElementById('btnMenu');
+    const btnCloseDrawer = document.getElementById('btnCloseDrawer');
+    const closeDrawerFocus = () => {
+      gameDrawer?.classList.add('hidden');
+      canvas.focus();
+    };
+    btnMenu?.addEventListener('click', () => {
+      gameDrawer?.classList.remove('hidden');
+      btnMenu.blur();
+    });
+    btnCloseDrawer?.addEventListener('click', closeDrawerFocus);
+    gameDrawer?.addEventListener('click', (e) => {
+      if (e.target === gameDrawer) closeDrawerFocus();
+    });
+
+    const bindDrawerJump = (id, fn) => {
       const el = document.getElementById(id);
       if (el) {
         el.addEventListener('click', () => {
+          closeDrawerFocus();
           fn();
           el.blur();
-          canvas.focus();
         });
       }
     };
-
-    bindJump('btnSkipFanGame', () => game.openSkipManifesto());
-    bindJump('btnJumpOverworld', () => game.startFullGame(false));
-    bindJump('btnJumpP1', () => game.jumpToBattlePhase(1));
-    bindJump('btnJumpP2', () => game.jumpToBattlePhase(2));
-    bindJump('btnJumpP3', () => game.jumpToBattlePhase(3));
-    bindJump('btnJumpP4', () => game.jumpToBattlePhase(4));
-    bindJump('btnJumpP5', () => game.jumpToBattlePhase(5));
-    bindJump('btnAttackSelect', () => game.openAttackSelect());
-    bindJump('btnBossRush', () => game.startBossRush());
-    bindJump('btnEndless', () => game.startEndlessBattle());
-
-    // Mobile Command Drawer
-    const mobileDrawer = document.getElementById('mobileDrawer');
-    const btnMobileMenu = document.getElementById('btnMobileMenu');
-    const btnCloseDrawer = document.getElementById('btnCloseDrawer');
-    if (mobileDrawer) {
-      btnMobileMenu?.addEventListener('click', () => {
-        mobileDrawer.classList.remove('hidden');
-        btnMobileMenu.blur();
-      });
-      btnCloseDrawer?.addEventListener('click', () => {
-        mobileDrawer.classList.add('hidden');
-        canvas.focus();
-      });
-      mobileDrawer.addEventListener('click', (e) => {
-        if (e.target === mobileDrawer) {
-          mobileDrawer.classList.add('hidden');
-          canvas.focus();
-        }
-      });
-      mobileDrawer.querySelectorAll('[data-drawer-trigger]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const targetId = btn.getAttribute('data-drawer-trigger');
-          mobileDrawer.classList.add('hidden');
-          document.getElementById(targetId)?.click();
-        });
-      });
-    }
+    bindDrawerJump('btnDrawerPlay', () => game.jumpToBattlePhase(1));
+    bindDrawerJump('btnDrawerSkip', () => game.openSkipManifesto());
+    bindDrawerJump('btnDrawerP2', () => game.jumpToBattlePhase(2));
+    bindDrawerJump('btnDrawerP3', () => game.jumpToBattlePhase(3));
+    bindDrawerJump('btnDrawerP4', () => game.jumpToBattlePhase(4));
+    bindDrawerJump('btnDrawerP5', () => game.jumpToBattlePhase(5));
+    bindDrawerJump('btnDrawerAttacks', () => game.openAttackSelect());
+    bindDrawerJump('btnDrawerRush', () => game.startBossRush());
+    bindDrawerJump('btnDrawerEndless', () => game.startEndlessBattle());
 
     // Jukebox Sound Test Modal & Live FFT Visualizer
     const jbModal = document.getElementById('jukeboxModal');
@@ -1609,25 +1633,24 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
         const vctx = jbViz.getContext('2d');
         const bins = new Uint8Array(32);
         audio.getVisualizerData?.(bins);
-        vctx.fillStyle = '#05050b';
+        vctx.fillStyle = '#000000';
         vctx.fillRect(0, 0, jbViz.width, jbViz.height);
         const bw = Math.floor(jbViz.width / bins.length) - 2;
         for (let i = 0; i < bins.length; i++) {
           const val = bins[i] / 255;
           const bh = Math.max(4, Math.round(val * (jbViz.height - 12)));
-          vctx.fillStyle = val > 0.65 ? '#e879f9' : val > 0.35 ? '#2ce8f5' : '#38bdf8';
+          vctx.fillStyle = val > 0.65 ? '#ffef3f' : val > 0.35 ? '#2ce8f5' : '#ffffff';
           vctx.fillRect(i * (bw + 2) + 4, jbViz.height - bh - 4, bw, bh);
         }
       }
-      jbRafId = requestAnimationFrame(drawJukeboxViz);
+      jbRafId = window.requestAnimationFrame(drawJukeboxViz);
     };
 
     btnJukebox?.addEventListener('click', () => {
-      audio.ensureContext();
+      closeDrawerFocus();
       renderJukeboxGrid();
-      if (jbModal) jbModal.classList.remove('hidden');
-      if (!jbRafId) drawJukeboxViz();
-      btnJukebox.blur();
+      jbModal?.classList.remove('hidden');
+      if (!jbRafId) jbRafId = window.requestAnimationFrame(drawJukeboxViz);
     });
     btnCloseJukebox?.addEventListener('click', () => {
       jbModal?.classList.add('hidden');
@@ -1641,7 +1664,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     });
     btnJukeboxStop?.addEventListener('click', () => {
       audio.stopBGM();
-      if (jbNow) jbNow.textContent = 'BGM stopped. Pick a track below.';
+      if (jbNow) jbNow.textContent = 'BGM stopped. Click any track to play.';
       renderJukeboxGrid();
     });
     rngTempo?.addEventListener('input', () => {
@@ -1650,12 +1673,13 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       if (lblTempo) lblTempo.textContent = `${m.toFixed(2)}x`;
     });
 
-    // Challenge Modifiers, Human Name, Outfits, SOUL Skins & Endless Leaderboard Modal
+    // Loadout, Human Name, Challenge Modifiers, SOUL Skins & Endless Leaderboard Modal
     const modModal = document.getElementById('modifiersModal');
     const btnModifiers = document.getElementById('btnModifiers');
     const btnCloseModifiers = document.getElementById('btnCloseModifiers');
+    const weaponsGrid = document.getElementById('weaponsGrid');
+    const armorsGrid = document.getElementById('armorsGrid');
     const modGrid = document.getElementById('modifiersGrid');
-    const outfitsGrid = document.getElementById('outfitsGrid');
     const skinsGrid = document.getElementById('skinsGrid');
     const lbList = document.getElementById('leaderboardList');
     const inpPlayerName = document.getElementById('inpPlayerName');
@@ -1663,21 +1687,20 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     const nameReaction = document.getElementById('nameReaction');
 
     const NAME_REACTIONS = {
-      FRISK: 'Original protagonist! Just play the original game, kid.',
-      CHARA: 'Every edgy Undertale fan game uses this name...',
-      SANS: 'nope. there are already 9,999 sans fan games.',
-      GASTER: 'mandatory mysterious lore cameo unlocked.',
-      PAPYRUS: 'EVEN I THINK THERE ARE TOO MANY SANS AUs!!',
-      KRIS: 'wrong game, we just stole your TP bar.'
+      FRISK: 'Original protagonist! Just play the 2015 game sometime, kid.',
+      CHARA: 'Every fan game with 5 phases starts right here.',
+      SANS: 'nope. the stove is already full.',
+      GASTER: 'mandatory cameo unlocked without context.',
+      PAPYRUS: 'EVEN I CAN TELL THAT THIS NEEDS LESS GARLIC!',
+      KRIS: 'wrong game. we left the TP bar at home.'
     };
 
     const applyPlayerName = () => {
       if (!inpPlayerName) return;
       const clean = inpPlayerName.value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 10) || 'FRISK';
       inpPlayerName.value = clean;
-      game.overworld.stats.name = clean;
-      game.battle.stats.name = clean;
-      game.overworld.writeSaveData();
+      game.profile.name = clean;
+      game.saveProfile();
       audio.save();
       if (nameReaction) {
         nameReaction.textContent = NAME_REACTIONS[clean] || `Named "${clean}"!`;
@@ -1690,26 +1713,43 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
 
     const renderModifiersModal = () => {
       if (inpPlayerName) {
-        inpPlayerName.value = game.overworld.stats.name || 'FRISK';
+        inpPlayerName.value = game.profile.name || 'FRISK';
         if (nameReaction) {
           nameReaction.textContent = NAME_REACTIONS[inpPlayerName.value] || '';
         }
       }
-      if (outfitsGrid) {
-        outfitsGrid.innerHTML = '';
-        for (const o of Object.values(CHAR_OUTFITS)) {
-          const selected = game.overworld.charOutfit === o.id;
+      if (weaponsGrid) {
+        weaponsGrid.innerHTML = '';
+        for (const w of Object.values(WEAPONS)) {
+          const selected = game.profile.weapon === w.name;
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = `skin-card${selected ? ' selected' : ''}`;
-          btn.innerHTML = `<div class="skin-title" style="color:${o.badgeColor}">${selected ? '★ ' : ''}${o.name}</div><div class="skin-desc">${o.desc}</div>`;
+          btn.innerHTML = `<div class="skin-title">${selected ? '★ ' : ''}${w.name}</div><div class="skin-desc">${w.shortPerk}</div>`;
           btn.addEventListener('click', () => {
-            game.overworld.charOutfit = o.id;
-            game.overworld.writeSaveData();
+            game.profile.weapon = w.name;
+            game.saveProfile();
             audio.menuSelect();
             renderModifiersModal();
           });
-          outfitsGrid.appendChild(btn);
+          weaponsGrid.appendChild(btn);
+        }
+      }
+      if (armorsGrid) {
+        armorsGrid.innerHTML = '';
+        for (const a of Object.values(ARMORS)) {
+          const selected = game.profile.armor === a.name;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `skin-card${selected ? ' selected' : ''}`;
+          btn.innerHTML = `<div class="skin-title">${selected ? '★ ' : ''}${a.name}</div><div class="skin-desc">${a.shortPerk}</div>`;
+          btn.addEventListener('click', () => {
+            game.profile.armor = a.name;
+            game.saveProfile();
+            audio.menuSelect();
+            renderModifiersModal();
+          });
+          armorsGrid.appendChild(btn);
         }
       }
       if (modGrid) {
@@ -1738,16 +1778,14 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       if (skinsGrid) {
         skinsGrid.innerHTML = '';
         for (const sk of Object.values(SOUL_SKINS)) {
-          const selected = game.overworld.soulSkin === sk.id;
+          const selected = game.profile.soulSkin === sk.id;
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = `skin-card${selected ? ' selected' : ''}`;
           btn.innerHTML = `<div class="skin-title" style="color:${sk.trim || '#ffef3f'}">${selected ? '♥ ' : ''}${sk.name}</div><div class="skin-desc">${sk.desc}</div>`;
           btn.addEventListener('click', () => {
-            game.overworld.soulSkin = sk.id;
-            game.overworld.unlockedSkins.add(sk.id);
-            game.battle.soulSkin = sk.id;
-            game.overworld.writeSaveData();
+            game.profile.soulSkin = sk.id;
+            game.saveProfile();
             audio.save();
             renderModifiersModal();
           });
@@ -1763,7 +1801,6 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
           board.forEach((entry, i) => {
             const row = document.createElement('div');
             row.className = 'lb-row';
-            row.textContent = '';
             const l = document.createElement('span');
             l.textContent = `#${i + 1}  Wave ${entry.wave}  (Rank ${entry.rank})`;
             const r = document.createElement('span');
@@ -1777,9 +1814,9 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     };
 
     btnModifiers?.addEventListener('click', () => {
+      closeDrawerFocus();
       renderModifiersModal();
       modModal?.classList.remove('hidden');
-      btnModifiers.blur();
     });
     btnCloseModifiers?.addEventListener('click', () => {
       modModal?.classList.add('hidden');
@@ -1792,19 +1829,21 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       }
     });
 
-    // Trophies, AU Bingo & Achievements Modal
+    // Trophies & Cliché Bingo Modal
     const achModal = document.getElementById('achievementsModal');
     const achGrid = document.getElementById('achGrid');
     const bingoGrid = document.getElementById('bingoGrid');
     const achSummary = document.getElementById('achSummary');
     const achCountEl = document.getElementById('achCount');
+    const btnAchievements = document.getElementById('btnAchievements');
+    const btnCloseAchievements = document.getElementById('btnCloseAchievements');
 
     const renderAchievementsModal = () => {
       if (!achGrid || !achSummary) return;
       const unlocked = game.battle.unlockedAchievements;
       const bingo = game.battle.bingoChecked || new Set();
       const noHitCount = game.battle.noHitAttacks.size;
-      achSummary.textContent = `Trophies: ${unlocked.size}/${ACHIEVEMENT_DEFS.length}  •  AU Bingo: ${bingo.size}/${AU_BINGO_DEFS.length}  •  No-Hit: ${noHitCount}/${ATTACK_META.length}  •  Endless: W${game.battle.endlessBestWave}`;
+      achSummary.textContent = `Trophies: ${unlocked.size}/${ACHIEVEMENT_DEFS.length}  •  Bingo: ${bingo.size}/${AU_BINGO_DEFS.length}  •  No-Hit: ${noHitCount}/${ATTACK_META.length}  •  Endless: W${game.battle.endlessBestWave}`;
       if (bingoGrid) {
         bingoGrid.innerHTML = '';
         for (const b of AU_BINGO_DEFS) {
@@ -1832,127 +1871,88 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       }
     };
 
-    const btnAchievements = document.getElementById('btnAchievements');
-    const btnCloseAchievements = document.getElementById('btnCloseAchievements');
-    if (btnAchievements && achModal) {
-      btnAchievements.addEventListener('click', () => {
-        renderAchievementsModal();
-        achModal.classList.remove('hidden');
-        btnAchievements.blur();
-      });
-    }
-    if (btnCloseAchievements && achModal) {
-      btnCloseAchievements.addEventListener('click', () => {
+    btnAchievements?.addEventListener('click', () => {
+      closeDrawerFocus();
+      renderAchievementsModal();
+      achModal?.classList.remove('hidden');
+    });
+    btnCloseAchievements?.addEventListener('click', () => {
+      achModal?.classList.add('hidden');
+      canvas.focus();
+    });
+    achModal?.addEventListener('click', (e) => {
+      if (e.target === achModal) {
         achModal.classList.add('hidden');
         canvas.focus();
-      });
-    }
-    if (achModal) {
-      achModal.addEventListener('click', (e) => {
-        if (e.target === achModal) {
-          achModal.classList.add('hidden');
-          canvas.focus();
-        }
-      });
-    }
+      }
+    });
 
     const hudPill = document.getElementById('hudModePill');
-    const modeButtons = [
-      'btnJumpOverworld',
-      'btnJumpP1',
-      'btnJumpP2',
-      'btnJumpP3',
-      'btnJumpP4',
-      'btnJumpP5',
-      'btnAttackSelect',
-      'btnBossRush',
-      'btnEndless'
-    ];
     game._onHudSync = () => {
       if (achCountEl) {
         achCountEl.textContent = `${game.battle.unlockedAchievements.size}/${ACHIEVEMENT_DEFS.length}`;
       }
-      let activeId = null;
-      let pillText = game.mode;
-      if (game.mode === 'TITLE') {
-        pillText = 'AU #4827';
+      let pillText = 'TITLE';
+      if (game.mode === 'MODES_MENU') {
+        pillText = 'MODES';
       } else if (game.mode === 'SKIP_MANIFESTO') {
-        activeId = 'btnSkipFanGame';
         pillText = 'SKIPPED!';
-      } else if (game.mode === 'OVERWORLD') {
-        activeId = 'btnJumpOverworld';
-        pillText = 'HALLWAY';
       } else if (game.mode === 'ATTACK_SELECT') {
-        activeId = 'btnAttackSelect';
-        pillText = 'CLICHES';
+        pillText = 'PRACTICE';
       } else if (game.mode === 'BATTLE') {
         if (game.battle.bossRushMode) {
-          activeId = 'btnBossRush';
           pillText = `RUSH ${game.battle.turnIndex + 1}/${ATTACK_META.length}`;
         } else if (game.battle.endlessMode) {
-          activeId = 'btnEndless';
-          pillText = `RECYCLE W${game.battle.endlessWave}`;
+          pillText = `ENDLESS W${game.battle.endlessWave}`;
         } else if (game.battle.practiceAttackIndex !== null) {
-          activeId = 'btnAttackSelect';
           pillText = `ATK #${game.battle.practiceAttackIndex + 1}`;
         } else {
-          activeId = `btnJumpP${game.battle.phase}`;
           pillText = `PHASE ${game.battle.phase}`;
         }
       }
       if (hudPill) hudPill.textContent = pillText;
       if (typeof document !== 'undefined') {
         if (game.mode === 'SKIP_MANIFESTO') {
-          document.title = 'UNDERTALE: NAFG — GO PLAY THE ORIGINAL';
+          document.title = 'UNDERCOOKED — Smart Choice';
         } else if (game.mode === 'BATTLE') {
           if (game.battle.state === 'CLIMAX_SLEEP') {
-            document.title = 'UNDERTALE: NAFG — JUST SKIP IT ALREADY';
+            document.title = 'UNDERCOOKED — Turn Off The Burner';
           } else if (game.battle.phase >= 5) {
-            document.title = 'UNDERTALE: NAFG — DEVIANTART PHASE 5';
-          } else if (game.battle.phase === 4) {
-            document.title = 'UNDERTALE: NAFG — MANDATORY GASTER CAMEO';
+            document.title = 'UNDERCOOKED — Phase 5';
           } else if (game.battle.phase === 3) {
-            document.title = 'UNDERTALE: NAFG — EDGY SCAR PHASE';
+            document.title = 'UNDERCOOKED — Phase 3';
           } else {
-            document.title = 'UNDERTALE: NAFG — AU #4,827';
+            document.title = `UNDERCOOKED — Phase ${game.battle.phase}`;
           }
         } else {
-          document.title = 'UNDERTALE: NAFG — Not Another Fan Game';
+          document.title = 'UNDERCOOKED — An Undertale Fan-Game Parody';
         }
-      }
-      for (const id of modeButtons) {
-        const el = document.getElementById(id);
-        if (el) el.classList.toggle('active-mode', id === activeId);
       }
 
       const diffId = game.battle.difficulty || 'hard';
       const diffSpec = DIFFICULTIES[diffId] || DIFFICULTIES.hard;
-      const syncDiffEl = (el, shortMode = false) => {
-        if (!el) return;
-        el.classList.remove('diff-normal', 'diff-hard', 'diff-nightmare');
-        el.classList.add(`diff-${diffId}`);
-        el.textContent = shortMode ? `🔥 ${diffSpec.shortLabel}` : `🔥 Diff: ${diffSpec.label}`;
-      };
-      syncDiffEl(btnDifficulty, false);
-      syncDiffEl(btnMobileDiff, true);
-      syncDiffEl(btnDrawerDiff, false);
+      if (btnDifficulty) {
+        btnDifficulty.classList.remove('diff-normal', 'diff-hard', 'diff-nightmare');
+        btnDifficulty.classList.add(`diff-${diffId}`);
+        btnDifficulty.textContent = `🔥 ${diffSpec.shortLabel}`;
+      }
     };
 
     const btnFullscreen = document.getElementById('btnFullscreen');
     const shell = document.getElementById('canvasShell');
-    if (btnFullscreen && shell) {
-      btnFullscreen.addEventListener('click', () => {
-        if (!document.fullscreenElement) {
-          shell.requestFullscreen?.().catch(() => {});
-        } else {
-          document.exitFullscreen?.().catch(() => {});
-        }
-        btnFullscreen.blur();
-        canvas.focus();
-      });
-    }
+    btnFullscreen?.addEventListener('click', () => {
+      closeDrawerFocus();
+      if (!document.fullscreenElement) {
+        shell?.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
 
+    syncMuteButtons();
     game._onHudSync();
     game.startLoop();
   });
 }
+
+export { UndercookedGame as UndertaleLastNightGame };

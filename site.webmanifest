@@ -1,7 +1,7 @@
 {
-  "name": "UNDERTALE: NAFG",
-  "short_name": "UT: NAFG",
-  "description": "UNDERTALE: NAFG (Not Another Fan Game) — Everyone makes a fan game of every game. Play the original and skip the other 9,999.",
+  "name": "UNDERCOOKED — An Undertale Fan-Game Parody",
+  "short_name": "UNDERCOOKED",
+  "description": "UNDERCOOKED — a self-aware Undertale parody featuring waving bone oceans, 180-degree screen flips, item attacks, and Touchscreen School PC support.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#050508",

@@ -1,4 +1,4 @@
-// Procedural Web Audio Synthesizer & Chiptune Sequencer for UNDERTALE: LAST NIGHT
+// Procedural Web Audio Synthesizer & Chiptune Sequencer for UNDERCOOKED
 
 const NOTE_FREQ = {};
 (function buildNoteTable() {
@@ -524,6 +524,18 @@ class SoundEngine {
     [587.33, 739.99, 880, 1174.66, 1479.98].forEach((n, idx) => {
       this._tone(n, n * 1.01, 0.14, 'triangle', 0.13, 'sfx', 0.02 + idx * 0.032);
     });
+  }
+
+  screenFlip() {
+    this._tone(580, 195, 0.26, 'triangle', 0.2, 'sfx', 0);
+    this._tone(290, 95, 0.28, 'sine', 0.16, 'sfx', 0.02);
+    this._noise(0.22, 1200, 'bandpass', 0.18, 'sfx', 0);
+  }
+
+  panClang() {
+    this._tone(1120, 680, 0.09, 'square', 0.2, 'sfx', 0);
+    this._tone(1680, 1540, 0.22, 'triangle', 0.16, 'sfx', 0.01);
+    this._noise(0.08, 3600, 'highpass', 0.14, 'sfx', 0);
   }
 
   setTempoMult(mult) {
@@ -1443,8 +1455,8 @@ const VOID_PAD = [
 
 const TRACKS = {
   title: {
-    title: 'ANOTHER FAN GAME MENU',
-    subtitle: 'Title Theme · Melancholic Piano (Skip Recommended)',
+    title: 'FIVE MORE MINUTES',
+    subtitle: 'Title Theme · Quiet Piano Before Someone Starts Cooking',
     bpm: 104,
     length: TITLE_LEAD.length,
     lead: TITLE_LEAD,
@@ -1457,8 +1469,8 @@ const TRACKS = {
     drums: null
   },
   overworld: {
-    title: 'THE 10,000TH HALLWAY',
-    subtitle: 'Overworld · Empty Cathedral Before Another Sans Fight',
+    title: 'LONG YELLOW HALLWAY',
+    subtitle: 'Overworld · Architectural Choice Made Every Five Minutes',
     bpm: 96,
     length: OVERWORLD_LEAD.length,
     lead: OVERWORLD_LEAD,
@@ -1471,8 +1483,8 @@ const TRACKS = {
     drums: null
   },
   echo_sanctum: {
-    title: 'MANDATORY SECRET ROOM',
-    subtitle: 'Celesta & Piano · Required AU Lore Vault',
+    title: 'CUT CONTENT ROOM',
+    subtitle: 'Celesta & Piano · Spare Room Where Lore Usually Lives',
     bpm: 92,
     length: ECHO_LEAD.length,
     lead: ECHO_LEAD,
@@ -1487,8 +1499,8 @@ const TRACKS = {
     drums: null
   },
   phase1: {
-    title: 'MEGALOVANIA CLONE #4,827',
-    subtitle: 'Phase 1 · Guitar & Harpsichord (Of Course)',
+    title: 'SIMMERING',
+    subtitle: 'Phase 1 · Classic Bone Groove With Questionable Restraint',
     bpm: 138,
     length: P1_LEAD.length,
     lead: P1_LEAD,
@@ -1503,8 +1515,8 @@ const TRACKS = {
     drums: ['C', 'H', 'K', 'H', 'S', 'H', 'K', 'H', 'K', 'K', 'S', 'H', 'K', 'O', 'S', 'H']
   },
   phase2: {
-    title: 'OBLIGATORY PHASE 2 REMIX',
-    subtitle: 'Phase 2 · Louder Guitar & Brass (Sweat PNG Mode)',
+    title: 'BOILING OVER',
+    subtitle: 'Phase 2 · Guitar & Brass (Now Someone Dropped The Screen)',
     bpm: 150,
     length: P2_LEAD.length,
     lead: P2_LEAD,
@@ -1521,8 +1533,8 @@ const TRACKS = {
     drums: ['C', 'H', 'K', 'K', 'S', 'H', 'K', 'O', 'K', 'H', 'S', 'K', 'K', 'O', 'S', 'S']
   },
   phase3: {
-    title: 'UNNECESSARY SCAR PHASE',
-    subtitle: 'Phase 3 · Edgy Synth Organ & Shred Guitar',
+    title: 'SCORCHED',
+    subtitle: 'Phase 3 · Synth Organ Turned Up Past Reasonable Levels',
     bpm: 158,
     length: P3_LEAD.length,
     lead: P3_LEAD,
@@ -1537,8 +1549,8 @@ const TRACKS = {
     drums: ['C', 'K', 'K', 'H', 'S', 'H', 'K', 'O', 'K', 'K', 'S', 'S', 'K', 'O', 'S', 'S']
   },
   phase4: {
-    title: 'RANDOM GASTER THEME // 666',
-    subtitle: 'Phase 4 · Forced Lore Cameo Pipe Organ',
+    title: 'KITCHEN SINK',
+    subtitle: 'Phase 4 · Pipe Organ & Uninvited Guest Spot',
     bpm: 168,
     length: P4_LEAD.length,
     lead: P4_LEAD,
@@ -1555,8 +1567,8 @@ const TRACKS = {
     drums: ['C', 'K', 'K', 'K', 'S', 'O', 'K', 'K', 'C', 'K', 'S', 'K', 'K', 'O', 'S', 'S']
   },
   phase5: {
-    title: 'DEVIANTART 176 BPM FINALE',
-    subtitle: 'Phase 5 · Maximum Fan-Game Overkill Metal',
+    title: 'OVERCOOKED',
+    subtitle: 'Phase 5 · Everything Left In The Fridge On High Heat',
     bpm: 176,
     length: P5_LEAD.length,
     lead: P5_LEAD,
@@ -1573,8 +1585,8 @@ const TRACKS = {
     drums: ['C', 'K', 'K', 'K', 'S', 'K', 'K', 'O', 'C', 'K', 'S', 'K', 'K', 'O', 'S', 'S']
   },
   victory: {
-    title: 'NOW GO PLAY THE ORIGINAL',
-    subtitle: 'Skip Screen / Clear · Peaceful Piano (Skip the Other 9,999)',
+    title: 'ORIGINAL RECIPE',
+    subtitle: 'Clear / Skip · Peaceful Piano In Praise Of Stopping On Time',
     bpm: 116,
     length: VICTORY_LEAD.length,
     lead: VICTORY_LEAD,
@@ -1587,8 +1599,8 @@ const TRACKS = {
     drums: ['K', null, 'H', null, 'S', null, 'H', null]
   },
   gameover: {
-    title: 'DIED IN AN UNDERTALE AU',
-    subtitle: 'Game Over · Just Go Replay 2015 Undertale Instead',
+    title: 'LEFT IT ON THE STOVE',
+    subtitle: 'Game Over · At Least The Original Game Saves Properly',
     bpm: 74,
     length: GAMEOVER_LEAD.length,
     lead: GAMEOVER_LEAD,

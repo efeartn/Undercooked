@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>UNDERTALE: NAFG — Not Another Fan Game</title>
-  <meta name="description" content="UNDERTALE: NAFG (Not Another Fan Game) — self-aware Undertale satire roasting the 10,000+ fan games. Play the original. Skip the rest.">
-  <meta name="theme-color" content="#050508">
+  <title>UNDERCOOKED — An Undertale Fan-Game Parody</title>
+  <meta name="description" content="UNDERCOOKED — classic 1-bit Undertale parody with waving bone oceans, 180-degree screen flips, item attacks, and Touchscreen School PC support.">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="UNDERTALE: NAFG — Not Another Fan Game">
-  <meta property="og:description" content="Everyone makes a fan game of EVERY game—especially Undertale. Play the original and skip the other 9,999 (or beat AU Cliché Bingo).">
+  <meta property="og:title" content="UNDERCOOKED — An Undertale Fan-Game Parody">
+  <meta property="og:description" content="Nobody asked for AU #4,827—especially when the 2015 original is right there. Survive waving bones, 180-degree flips, and item attacks.">
   <meta property="og:url" content="https://efeartn.github.io/UndertaleLastNight/">
   <meta property="og:image" content="https://efeartn.github.io/UndertaleLastNight/assets/og-preview.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="UNDERTALE: NAFG — Not Another Fan Game">
+  <meta name="twitter:title" content="UNDERCOOKED — An Undertale Fan-Game Parody">
   <meta property="twitter:image" content="https://efeartn.github.io/UndertaleLastNight/assets/og-preview.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,66 +28,34 @@
   <div id="app">
     <header class="hud-bar" aria-label="Game controls">
       <div class="hud-brand">
-        <img src="assets/logo.png?v=nafg" alt="UNDERTALE: NAFG Logo" class="brand-logo" width="24" height="24">
-        <span class="brand-title">UNDERTALE: NAFG</span>
-        <span id="hudModePill" class="mode-pill">AU #4827</span>
+        <img src="assets/logo.png?v=undercooked" alt="UNDERCOOKED Logo" class="brand-logo" width="22" height="22">
+        <span class="brand-title">UNDERCOOKED</span>
+        <span id="hudModePill" class="mode-pill">TITLE</span>
       </div>
       <div class="hud-actions">
-        <div class="audio-group" aria-label="Audio settings">
-          <button id="btnMute" class="hud-btn" type="button" title="Toggle Audio (M)">🔊 Audio</button>
-          <label class="vol-wrap" title="Master Volume">
-            <span>VOL</span>
-            <input id="rngVolume" type="range" min="0" max="100" value="72" aria-label="Master Volume">
-          </label>
-        </div>
-        <button id="btnCRT" class="hud-btn" type="button" title="Toggle CRT Scanlines">📺 CRT</button>
-        <button id="btnAssist" class="hud-btn" type="button" title="Practice Assist (No Death)">🛡 Assist</button>
-        <button id="btnDifficulty" class="hud-btn diff-hard" type="button" title="Cycle Difficulty (Normal / Hard / Nightmare)">🔥 Diff: HARD</button>
-
-        <div class="phase-jump-group" aria-label="Quick Phase Jump & Modes">
-          <span class="hud-label">Play:</span>
-          <button id="btnJumpOverworld" class="hud-btn hud-btn-sm" type="button" title="Start Overworld Story">Hall</button>
-          <button id="btnJumpP1" class="hud-btn hud-btn-sm" type="button" title="Jump to Phase 1">P1</button>
-          <button id="btnJumpP2" class="hud-btn hud-btn-sm" type="button" title="Jump to Phase 2">P2</button>
-          <button id="btnJumpP3" class="hud-btn hud-btn-sm" type="button" title="Jump to Phase 3">P3</button>
-          <button id="btnJumpP4" class="hud-btn hud-btn-sm" type="button" title="Jump to Phase 4 (Void Fracture)">P4</button>
-          <button id="btnJumpP5" class="hud-btn hud-btn-sm" type="button" title="Jump to Secret Phase 5 (Gaster Unbound)">P5</button>
-          <button id="btnAttackSelect" class="hud-btn hud-btn-sm" type="button" title="Browse & Practice All 24 Attacks">🎯 Attacks</button>
-          <button id="btnBossRush" class="hud-btn hud-btn-sm" type="button" title="Fight All 24 Attacks Back-to-Back">🔥 Rush</button>
-          <button id="btnEndless" class="hud-btn hud-btn-sm" type="button" title="Endless Survival Mode (Phases 2-5)">∞ Endless</button>
-        </div>
-
-        <button id="btnSkipFanGame" class="hud-btn hud-btn-sm skip-btn" type="button" title="Skip This Fan Game &amp; Play the Original">⏭ Skip AU</button>
-        <button id="btnJukebox" class="hud-btn hud-btn-sm" type="button" title="Open Sound Test &amp; Live Visualizer">🎵 Jukebox</button>
-        <button id="btnModifiers" class="hud-btn hud-btn-sm" type="button" title="Name, Outfits, Modifiers, SOUL Skins &amp; Leaderboard">⚡ Mods</button>
-        <button id="btnAchievements" class="hud-btn" type="button" title="View AU Cliche Bingo &amp; Trophies">🏆 Trophies (<span id="achCount">0/18</span>)</button>
-        <button id="btnFullscreen" class="hud-btn" type="button" title="Fullscreen">⛶</button>
-      </div>
-      <div class="mobile-header-actions" aria-label="Mobile quick controls">
-        <button id="btnMobileDiff" class="hud-btn hud-btn-sm diff-hard" type="button" aria-label="Cycle Difficulty">🔥 HARD</button>
-        <button id="btnMobileMute" class="hud-btn hud-btn-sm" type="button" aria-label="Toggle Audio">🔊</button>
-        <button id="btnMobileMenu" class="hud-btn hud-btn-sm" type="button" aria-label="Open Game Menu">☰ Menu</button>
+        <button id="btnMute" class="hud-btn hud-btn-sm" type="button" title="Toggle Audio (M)">🔊</button>
+        <button id="btnDifficulty" class="hud-btn hud-btn-sm diff-hard" type="button" title="Cycle Difficulty">🔥 HARD</button>
+        <button id="btnTouchPc" class="hud-btn hud-btn-sm desktop-only" type="button" title="Toggle Touchscreen School PC Side-Docks &amp; Drag">👆 Touch PC</button>
+        <button id="btnMenu" class="hud-btn hud-btn-sm" type="button" title="Open Game Menu">☰ Menu</button>
       </div>
     </header>
 
     <main class="stage-wrap">
       <div id="canvasShell" class="canvas-shell">
         <canvas id="gameCanvas" width="640" height="480" tabindex="0"></canvas>
-        <div id="crtOverlay" class="crt-overlay hidden" aria-hidden="true"></div>
       </div>
 
       <div class="controls-strip">
-        <span><strong>Move:</strong> Arrows/WASD</span>
-        <span><strong>Confirm/Shot:</strong> Z/Enter</span>
-        <span><strong>Dash/Sprint:</strong> X/Shift</span>
-        <span><strong>Menu/Ult (80% TP):</strong> C</span>
-        <span><strong>Pause:</strong> P/Esc</span>
+        <span><strong>Arrows/WASD:</strong> Move</span>
+        <span><strong>Z/Enter:</strong> Confirm / Shot</span>
+        <span><strong>X/Shift:</strong> Dash / Back</span>
+        <span><strong>P/Esc:</strong> Pause</span>
       </div>
 
-      <!-- Handheld Game Boy (Portrait) / Switch Side-Grip (Landscape) Touch Deck -->
-      <div class="touch-controls" aria-label="Handheld touch controls">
+      <!-- Handheld Game Boy (Portrait) / Switch Side-Grip / Touchscreen School PC Deck -->
+      <div class="touch-controls" aria-label="Touch and handheld controls">
         <div class="deck-left">
-          <button id="btnPadSwap" class="pad-swap-btn" type="button" title="Switch Precision D-Pad / Floating Stick">✚ D-Pad</button>
+          <button id="btnPadSwap" class="pad-swap-btn" type="button" title="Cycle Precision D-Pad / Floating Stick / Arena Drag">✚ D-Pad</button>
           <div id="crossDpad" class="cross-dpad" role="group" aria-label="Precision Cross D-Pad">
             <div class="cross-arm cross-v" aria-hidden="true"></div>
             <div class="cross-arm cross-h" aria-hidden="true"></div>
@@ -102,6 +70,10 @@
               <div id="floatStickNub" class="float-stick-nub"></div>
             </div>
             <span class="float-stick-hint">DRAG ANYWHERE</span>
+          </div>
+          <div id="dragSoulHint" class="drag-soul-hint hidden" aria-live="polite">
+            <strong>👆 DIRECT DRAG</strong>
+            <span>Touch &amp; drag directly on the battle box to move SOUL.</span>
           </div>
         </div>
         <div class="deck-center" aria-label="Game Boy Select and Start">
@@ -124,49 +96,47 @@
     </main>
   </div>
 
-  <!-- Mobile Slide-Out Command Drawer -->
-  <div id="mobileDrawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="Mobile game menu">
+  <!-- Minimal Slide-Out Game Drawer -->
+  <div id="gameDrawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="Game menu">
     <div class="drawer-panel">
       <div class="modal-header">
-        <h2>⚡ HANDHELD MENU</h2>
+        <h2>UNDERCOOKED MENU</h2>
         <button id="btnCloseDrawer" class="hud-btn hud-btn-sm" type="button" aria-label="Close">✕</button>
       </div>
       <div class="drawer-section">
-        <div class="drawer-title">PLAY MODES (AU #4,827)</div>
+        <div class="drawer-title">PLAY &amp; MODES</div>
         <div class="drawer-grid">
-          <button class="hud-btn skip-btn" data-drawer-trigger="btnSkipFanGame" type="button">⏭ Skip Fan Game</button>
-          <button class="hud-btn" data-drawer-trigger="btnJumpOverworld" type="button">🏛 Hallway</button>
-          <button class="hud-btn" data-drawer-trigger="btnJumpP1" type="button">Phase 1</button>
-          <button class="hud-btn" data-drawer-trigger="btnJumpP2" type="button">Phase 2</button>
-          <button class="hud-btn" data-drawer-trigger="btnJumpP3" type="button">Phase 3</button>
-          <button class="hud-btn" data-drawer-trigger="btnJumpP4" type="button">Phase 4</button>
-          <button class="hud-btn" data-drawer-trigger="btnJumpP5" type="button">⚡ Phase 5</button>
-          <button class="hud-btn" data-drawer-trigger="btnAttackSelect" type="button">🎯 Attacks</button>
-          <button class="hud-btn" data-drawer-trigger="btnBossRush" type="button">🔥 Rush</button>
-          <button class="hud-btn" data-drawer-trigger="btnEndless" type="button">∞ Endless</button>
+          <button id="btnDrawerPlay" class="hud-btn" type="button">▶ Play (P1)</button>
+          <button id="btnDrawerSkip" class="hud-btn skip-btn" type="button">⏭ Skip Game</button>
+          <button id="btnDrawerP2" class="hud-btn" type="button">Phase 2</button>
+          <button id="btnDrawerP3" class="hud-btn" type="button">Phase 3</button>
+          <button id="btnDrawerP4" class="hud-btn" type="button">Phase 4</button>
+          <button id="btnDrawerP5" class="hud-btn" type="button">⚡ Phase 5</button>
+          <button id="btnDrawerAttacks" class="hud-btn" type="button">🎯 Attacks (24)</button>
+          <button id="btnDrawerRush" class="hud-btn" type="button">🔥 Boss Rush</button>
+          <button id="btnDrawerEndless" class="hud-btn" type="button">∞ Endless</button>
         </div>
       </div>
       <div class="drawer-section">
-        <div class="drawer-title">FEATURES &amp; VISUALS</div>
+        <div class="drawer-title">LOADOUT &amp; OPTIONS</div>
         <div class="drawer-grid">
-          <button class="hud-btn" data-drawer-trigger="btnJukebox" type="button">🎵 Jukebox</button>
-          <button class="hud-btn" data-drawer-trigger="btnModifiers" type="button">⚡ Mods &amp; Skins</button>
-          <button class="hud-btn" data-drawer-trigger="btnAchievements" type="button">🏆 Trophies</button>
-          <button class="hud-btn" data-drawer-trigger="btnCRT" type="button">📺 CRT</button>
-          <button class="hud-btn" data-drawer-trigger="btnAssist" type="button">🛡 Assist</button>
-          <button id="btnDrawerDiff" class="hud-btn diff-hard" type="button">🔥 Diff: HARD</button>
-          <button class="hud-btn" data-drawer-trigger="btnFullscreen" type="button">⛶ Fullscreen</button>
+          <button id="btnModifiers" class="hud-btn" type="button">⚡ Loadout &amp; Mods</button>
+          <button id="btnJukebox" class="hud-btn" type="button">🎵 Sound Test</button>
+          <button id="btnAchievements" class="hud-btn" type="button">🏆 Trophies (<span id="achCount">0/18</span>)</button>
+          <button id="btnAssist" class="hud-btn" type="button">🛡 Assist</button>
+          <button id="btnDrawerTouchPc" class="hud-btn desktop-only" type="button">👆 Touch PC: OFF</button>
+          <button id="btnFullscreen" class="hud-btn" type="button">⛶ Fullscreen</button>
         </div>
       </div>
       <div class="drawer-section">
-        <div class="drawer-title">TOUCH CONTROLS &amp; AUDIO</div>
+        <div class="drawer-title">TOUCH &amp; AUDIO</div>
         <div class="drawer-row">
           <button id="btnDrawerPadSwap" class="hud-btn" type="button">Pad: Precision D-Pad</button>
-          <button class="hud-btn" data-drawer-trigger="btnMute" type="button">🔊 Audio Mute</button>
+          <button id="btnDrawerMute" class="hud-btn" type="button">🔊 Audio: ON</button>
         </div>
         <label class="vol-wrap drawer-vol">
           <span>VOLUME</span>
-          <input id="rngMobileVolume" type="range" min="0" max="100" value="72" aria-label="Mobile Master Volume">
+          <input id="rngVolume" type="range" min="0" max="100" value="72" aria-label="Master Volume">
         </label>
       </div>
     </div>
@@ -176,10 +146,10 @@
   <div id="jukeboxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="jukeboxModalTitle">
     <div class="modal-box">
       <div class="modal-header">
-        <h2 id="jukeboxModalTitle">🎵 SOUND TEST // MANDATORY FAN-GAME OST (10)</h2>
+        <h2 id="jukeboxModalTitle">🎵 SOUND TEST (10)</h2>
         <button id="btnCloseJukebox" class="hud-btn hud-btn-sm" type="button" aria-label="Close">✕</button>
       </div>
-      <div id="jukeboxNowPlaying" class="ach-summary">Select a track to play live synthesized audio.</div>
+      <div id="jukeboxNowPlaying" class="ach-summary">Select a track to play synthesized audio.</div>
       <canvas id="jukeboxViz" class="jukebox-viz" width="520" height="84"></canvas>
       <div class="jukebox-toolbar">
         <button id="btnJukeboxStop" class="hud-btn hud-btn-sm" type="button">⏹ Stop BGM</button>
@@ -192,25 +162,28 @@
     </div>
   </div>
 
-  <!-- Challenge Modifiers, SOUL Skins & Endless Leaderboard Modal -->
+  <!-- Loadout, Modifiers, SOUL Skins & Endless Leaderboard Modal -->
   <div id="modifiersModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modifiersModalTitle">
     <div class="modal-box">
       <div class="modal-header">
-        <h2 id="modifiersModalTitle">⚡ MODIFIERS, SOUL SKINS &amp; ENDLESS TOP 5</h2>
+        <h2 id="modifiersModalTitle">⚡ LOADOUT, MODIFIERS &amp; TOP 5</h2>
         <button id="btnCloseModifiers" class="hud-btn hud-btn-sm" type="button" aria-label="Close">✕</button>
       </div>
-      <div class="mod-section-title">FALLEN HUMAN NAME &amp; OUTFIT</div>
+      <div class="mod-section-title">FALLEN HUMAN NAME</div>
       <div class="name-row">
         <input id="inpPlayerName" class="name-input" type="text" maxlength="10" placeholder="FRISK" aria-label="Human Name">
         <button id="btnSavePlayerName" class="hud-btn hud-btn-sm" type="button">Apply Name</button>
         <span id="nameReaction" class="name-reaction"></span>
       </div>
-      <div id="outfitsGrid" class="skin-grid"></div>
+      <div class="mod-section-title">WEAPON</div>
+      <div id="weaponsGrid" class="skin-grid"></div>
+      <div class="mod-section-title">ARMOR</div>
+      <div id="armorsGrid" class="skin-grid"></div>
       <div class="mod-section-title">CHALLENGE MODIFIERS</div>
       <div id="modifiersGrid" class="mod-grid"></div>
-      <div class="mod-section-title">SOUL AURA SKINS</div>
+      <div class="mod-section-title">SOUL SKINS</div>
       <div id="skinsGrid" class="skin-grid"></div>
-      <div class="mod-section-title">ENDLESS LEADERBOARD (LOCAL TOP 5)</div>
+      <div class="mod-section-title">ENDLESS LEADERBOARD (TOP 5)</div>
       <div id="leaderboardList" class="leaderboard-list"></div>
     </div>
   </div>
@@ -219,13 +192,13 @@
   <div id="achievementsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="achModalTitle">
     <div class="modal-box">
       <div class="modal-header">
-        <h2 id="achModalTitle">★ AU CLICHE BINGO &amp; TROPHIES</h2>
+        <h2 id="achModalTitle">★ FAN-GAME BINGO &amp; TROPHIES</h2>
         <button id="btnCloseAchievements" class="hud-btn hud-btn-sm" type="button" aria-label="Close">✕</button>
       </div>
       <div id="achSummary" class="ach-summary"></div>
       <div class="mod-section-title">FAN-GAME CLICHE BINGO (3x3)</div>
       <div id="bingoGrid" class="bingo-grid"></div>
-      <div class="mod-section-title">UNNECESSARY TROPHIES (18)</div>
+      <div class="mod-section-title">TROPHIES (18)</div>
       <div id="achGrid" class="ach-grid"></div>
     </div>
   </div>

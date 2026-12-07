@@ -1,8 +1,8 @@
-// Undertale: Last Night — Complete 4-Phase Sans Battle Engine
+// UNDERCOOKED — Complete 5-Phase Battle Engine
 
 import { audio } from './audio.js';
 import { ATTACK_META, ATTACK_NAMES, AttackRunner } from './attacks.js';
-import { ARMORS, DEFAULT_INVENTORY, WEAPONS } from './overworld.js';
+import { ARMORS, DEFAULT_INVENTORY, WEAPONS } from './equipment.js';
 export { ARMORS, WEAPONS };
 import {
   SOUL_SKINS,
@@ -21,24 +21,31 @@ const BUTTON_LABELS = ['FIGHT', 'ACT', 'ITEM', 'MERCY'];
 const BUTTON_XS = [32, 185, 345, 498];
 const BUTTON_Y = 428;
 
-const ACHIEVEMENTS_STORAGE_KEY = 'undertale_last_night_achievements_v1';
-const ENDLESS_BEST_STORAGE_KEY = 'undertale_last_night_endless_best_v1';
-const ENDLESS_BOARD_STORAGE_KEY = 'undertale_last_night_endless_board_v1';
-const NOHIT_STORAGE_KEY = 'undertale_last_night_nohit_v1';
-const RESETS_STORAGE_KEY = 'undertale_last_night_resets_v1';
-const DIFFICULTY_STORAGE_KEY = 'undertale_last_night_difficulty_v1';
-const BINGO_STORAGE_KEY = 'undertale_nafg_bingo_v1';
+const ACHIEVEMENTS_STORAGE_KEY = 'undercooked_achievements_v1';
+const LEGACY_ACHIEVEMENTS_KEY = 'undertale_last_night_achievements_v1';
+const ENDLESS_BEST_STORAGE_KEY = 'undercooked_endless_best_v1';
+const LEGACY_ENDLESS_BEST_KEY = 'undertale_last_night_endless_best_v1';
+const ENDLESS_BOARD_STORAGE_KEY = 'undercooked_endless_board_v1';
+const LEGACY_ENDLESS_BOARD_KEY = 'undertale_last_night_endless_board_v1';
+const NOHIT_STORAGE_KEY = 'undercooked_nohit_v1';
+const LEGACY_NOHIT_KEY = 'undertale_last_night_nohit_v1';
+const RESETS_STORAGE_KEY = 'undercooked_resets_v1';
+const LEGACY_RESETS_KEY = 'undertale_last_night_resets_v1';
+const DIFFICULTY_STORAGE_KEY = 'undercooked_difficulty_v1';
+const LEGACY_DIFFICULTY_KEY = 'undertale_last_night_difficulty_v1';
+const BINGO_STORAGE_KEY = 'undercooked_bingo_v1';
+const LEGACY_BINGO_KEY = 'undertale_nafg_bingo_v1';
 
 export const AU_BINGO_DEFS = [
   { id: 'yellow_hall', label: 'Yellow Hallway' },
-  { id: 'flaming_eye', label: 'Flaming Blue Eye' },
+  { id: 'flaming_eye', label: 'Glowing Blue Eye' },
   { id: 'phase_two', label: 'Unnecessary Phase 2' },
-  { id: 'undyne_shield', label: 'Stolen Undyne Shield' },
-  { id: 'mettaton_gun', label: 'Stolen Mettaton Gun' },
-  { id: 'edgy_scar', label: 'Edgy Chest Scar' },
-  { id: 'gaster_cameo', label: 'Random Gaster Cameo' },
-  { id: 'muffet_webs', label: 'Stolen Muffet Webs' },
-  { id: 'deltarune_tp', label: 'Stolen Deltarune TP' }
+  { id: 'undyne_shield', label: 'Borrowed Undyne Shield' },
+  { id: 'mettaton_gun', label: 'Borrowed Mettaton Gun' },
+  { id: 'edgy_scar', label: 'Dramatic Chest Scar' },
+  { id: 'gaster_cameo', label: 'Uninvited Gaster' },
+  { id: 'muffet_webs', label: 'Borrowed Muffet Webs' },
+  { id: 'upside_down', label: 'Upside-Down Flip' }
 ];
 
 export const DIFFICULTIES = {
@@ -75,87 +82,86 @@ export const DIFFICULTIES = {
 };
 
 export const ACHIEVEMENT_DEFS = [
-  { id: 'First Graze', title: 'First Graze', desc: 'Collect stolen Deltarune TP by grazing recycled bones.' },
-  { id: 'Shield Master', title: 'Shield Master', desc: 'Deflect 4+ spears because every Sans AU borrows Undyne.' },
-  { id: 'Sharpshooter', title: 'Sharpshooter', desc: 'Break 3+ targets with the mandatory Mettaton shooter segment.' },
-  { id: 'Untouchable Turn', title: 'Untouchable Turn', desc: 'No-hit one of the 10,000 Undertale fan-game patterns.' },
-  { id: 'Phase 1 Cleared', title: 'Phase 1 Cleared', desc: 'Reach Phase 2, because no fan game stops at one phase.' },
-  { id: 'Gaster Challenger', title: 'Gaster Challenger', desc: 'Witness the obligatory random W.D. Gaster cameo.' },
-  { id: 'Dawn Savior', title: 'Dawn Savior', desc: 'Survive this parody and go replay the original Undertale.' },
-  { id: 'Master of the Night', title: 'Master of the Night', desc: 'No-Hit 5 patterns or beat the 24-cliche Boss Rush.' },
-  { id: 'Web Dancer', title: 'Web Dancer', desc: 'Clear a borrowed Muffet 3-rail attack without getting hit.' },
-  { id: 'Style Legend', title: 'Style Legend', desc: 'Hit Style Rank S/SS (yes, every fan game adds Devil May Cry ranks).' },
-  { id: 'Void Sovereign', title: 'Void Sovereign', desc: 'Defeat Phase 5 DeviantArt OC W.D. Gaster Unbound.' },
-  { id: 'Ironman Legend', title: 'Ironman Legend', desc: 'Beat a turn at 1-HP Ironman like a YouTube clickbait thumbnail.' },
-  { id: 'Hardcore Survivor', title: 'Hardcore Survivor', desc: 'Clear any run on inflated HARD or NIGHTMARE fan-game difficulty.' },
-  { id: 'Nightmare Sovereign', title: 'Nightmare Sovereign', desc: 'Finish NIGHTMARE difficulty without quitting back to the original.' },
-  { id: 'Perfect Striker', title: 'Perfect Striker', desc: 'Hit center CRIT on the FIGHT bar so Sans sweats slightly harder.' },
-  { id: 'Dawnbreaker', title: 'Dawnbreaker', desc: 'Pop an 80% TP anime shockwave inside an Undertale hallway.' },
-  { id: 'True Original Fan', title: 'True Original Fan', desc: 'Skipped this fan game to play the original instead. Wise choice.' },
-  { id: 'AU Bingo Master', title: 'AU Bingo Master', desc: 'Complete a 3-in-a-row Fan-Game Cliche Bingo line!' }
+  { id: 'Wave Rider', title: 'Wave Rider', desc: 'Surf close past bone hazards to shave Dash cooldown.' },
+  { id: 'Shield Master', title: 'Shield Master', desc: 'Block 4+ spears without dropping the green kettle lid.' },
+  { id: 'Sharpshooter', title: 'Sharpshooter', desc: 'Pop 3+ targets cleanly in Yellow shooter waves.' },
+  { id: 'Untouchable Turn', title: 'Untouchable Turn', desc: 'Survive any single pattern without getting scratched.' },
+  { id: 'Phase 1 Cleared', title: 'Phase 1 Cleared', desc: 'Reach Phase 2, right where someone lost the timer.' },
+  { id: 'Gaster Challenger', title: 'Gaster Challenger', desc: 'Run into the guy nobody invited to this plot.' },
+  { id: 'Dawn Savior', title: 'Dawn Savior', desc: 'Finish the parody and go replay original Undertale.' },
+  { id: 'Master of the Night', title: 'Master of the Night', desc: 'No-Hit 5 patterns or survive all 24 in Boss Rush.' },
+  { id: 'Web Dancer', title: 'Web Dancer', desc: 'Clear a Purple 3-rail pattern without taking a hit.' },
+  { id: 'Style Legend', title: 'Style Legend', desc: 'Reach Style Rank S or SS just for the bragging rights.' },
+  { id: 'Void Sovereign', title: 'Void Sovereign', desc: 'Outlast the burnt-bottom Phase 5 finale.' },
+  { id: 'Ironman Legend', title: 'Ironman Legend', desc: 'Beat a turn at 1 HP in Ironman mode.' },
+  { id: 'Hardcore Survivor', title: 'Hardcore Survivor', desc: 'Finish any run on HARD or NIGHTMARE heat.' },
+  { id: 'Nightmare Sovereign', title: 'Nightmare Sovereign', desc: 'Finish NIGHTMARE difficulty cleanly.' },
+  { id: 'Perfect Striker', title: 'Perfect Striker', desc: 'Land dead-center CRIT on the FIGHT bar.' },
+  { id: 'Topsy-Turvy', title: 'Topsy-Turvy', desc: 'Survive a full 180-degree screen flip cleanly without damage.' },
+  { id: 'True Original Fan', title: 'True Original Fan', desc: 'Hit Skip Game. Honestly, deeply relatable.' },
+  { id: 'AU Bingo Master', title: 'AU Bingo Master', desc: 'Complete any 3-in-a-row Cliche Bingo line.' }
 ];
 
 const FLAVOR_TEXTS = {
   1: [
-    '* You feel like you are playing Undertale Fan Game #4,827.',
-    '* Sans already knows there are 9,999 other versions of this fight.',
-    '* Yellow corridor pillars. Originality level: critically low.',
-    '* Why play 10,000 copies when Toby Fox nailed it the first time?'
+    '* It smells faintly of lukewarm soup and borrowed tilemaps.',
+    '* Sans looks like he would also rather be doing anything else.',
+    '* Yellow hall lighting. Bold, unprecedented architectural direction.',
+    '* Originality gauge sits politely near room temperature.'
   ],
   2: [
-    '* Mandatory Phase 2 triggered! Sweat droplet PNG equipped.',
-    '* The fan-game formula demands faster attacks and louder guitar.',
-    '* Notice how we borrowed Deltarune TP AND Undyne shields?',
-    '* Everyone makes a fan game of EVERY game. Especially Undertale.'
+    '* Phase 2 arrived early and still forgot half the instructions.',
+    '* Someone dropped the camera controls somewhere near Turn 6.',
+    '* The green spear script wandered in looking for Undyne.',
+    '* Even Toby Fox knew when to turn off the burner.'
   ],
   3: [
-    '* Oh look, an edgy glowing diagonal scar just appeared on Sans.',
-    '* Three phases?! Even Toby Fox stopped cleanly at one!',
-    '* You are one click away from skipping straight back to the original.'
+    '* Sans gained a neat dramatic line. He insists it is ketchup.',
+    '* Yellow laser mode loaded in without a single explanation.',
+    '* The battle box is slowly developing opinions of its own.'
   ],
   4: [
-    '* Obligatory Gaster cameo unlocked because Phase 3 was not enough.',
-    '* Floating hands with holes appear to justify a 168 BPM track.',
-    '* How many fan-game timelines can fit inside one 640x480 box?'
+    '* The Void cameo has no dialogue budget left for subtlety.',
+    '* Four different SOUL colors scheduled for the same lunch shift.',
+    '* At least nobody tacked on a crafting system.'
   ],
   5: [
-    '* Phase 5: The DeviantArt OC Final Form nobody ever asked for.',
-    '* Every single Undertale mechanic thrown into one kitchen sink.',
-    '* Survive this last AU cliche and go play the real Undertale.'
+    '* Everything left in the pantry got dumped onto one baking sheet.',
+    '* Five phases deep for a joke about skipping extra phases.',
+    '* Survive this course and go play original 2015 Undertale.'
   ]
 };
 
 const SANS_SPEECH_BY_TURN = [
-  "heya. welcome to undertale fan game #4,827. let's guess—you played the original, loved it, and saw ten thousand of these on youtube.",
-  "rule one of every fan game: copy my opening dialogue, then shove orange bones and a giant warning banner onto turn two.",
-  "oh man, blue soul platforming. nothing screams 'brand new AU' quite like the exact same bone floor from 2016.",
-  "and next up: spin forty gaster blasters in a circle for thumbnails. honestly? i'd skip this and boot up the original.",
-  "four-way gravity slams! because dodging normally wasn't annoying enough for clickbait 'HARDMODE NO-HIT' videos.",
-  "huff... wait, phase TWO?! yep, nobody ends an undertale fan game in one health bar anymore. sweat sprite activated.",
-  "wait—why are you green now? did the dev literally copy undyne's shield just to pad out the phase count?",
-  "spinning bone wheels! because regular bones weren't dramatic enough for the soundtrack composer.",
-  "crimson sawblades?? look pal, if i wanted a buzzsaw festival i'd play super meat boy. you can still hit Skip AU up top.",
-  "blackout cuts mid-attack! peak 2018 fan-game storytelling right here.",
-  "yellow soul blaster breakout! wait—what's mettaton's phone shooty mode doing in the sans hallway?!",
-  "armored diamond walls! every creator thinks 'more glowing polygons = deeper lore'.",
-  "uh oh, the box is tilting now. i think the mystery man from room 269 just wandered into the script.",
-  "huff... puff... okay, surely THREE phases is enough, right? time for my iconic nap attack... *yawn*...",
-  "psyche!! PHASE FOUR! why stop at three when a random gaster cameo gets twice as many views?",
-  "more walls, more lasers, and 168 bpm synth organ! we're checking every single undertale AU bingo square.",
-  "abyssal clockwork! sounds cool until you realize every other fan game names a move like this.",
-  "red, green, yellow, AND blue in one turn? somebody tell the dev to just play the original game instead.",
-  "huff... last void attack... unless you grabbed the mandatory secret key to force a fifth phase...",
-  "...DARKER. YET DARKER. OH BOY, EVEN I HAD TO SHOW UP FOR PHASE FIVE.",
-  "...EVERY UNDERTALE FAN GAME OBLIGATED TO INCLUDE ME SPEAKING IN ALL CAPS.",
-  "...YELLOW, BLUE, AND MUFFET'S PURPLE WEB RAILS?! WE HAVE OFFICIALLY RUN OUT OF ORIGINAL IDEAS.",
-  "...WAIT—WE STOLE DELTARUNE'S TP BAR TOO?! AT THIS POINT JUST REPLAY UNDERTALE 2015.",
-  "...PHASE 5 GRAND CLIMAX! DO YOURSELF A FAVOR AFTER THIS: SKIP THE OTHER 9,999 FAN GAMES."
+  "heya. welcome to undercooked. i would offer a deep premise, but we're still preheating the oven.",
+  "starting simple: waving bone tides. try not to get seasick in a hallway.",
+  "pendulums! nothing says 'carefully balanced boss design' like giant ceiling clocks.",
+  "bouncy crystal shards! i swept these behind the fridge back in 2016.",
+  "four-way gravity plus a shrinking box. yeah, the rent went up halfway through turn five.",
+  "hold onto your keyboard. someone knocked the camera off its tripod.",
+  "wait, did you bring undyne's kettle lid to my fight? alright, suit yourself.",
+  "strong horizontal draft in here. guess whoever coded this forgot to close the window.",
+  "two pendulums AND expanding rings. sure, let's see what happens if we stir them together.",
+  "oops, breaker tripped again. dodge first, pay the electric bill later.",
+  "mettaton lent me his laser phone accessory. no, the warranty doesn't cover hallway fights.",
+  "firing lasers upside down. honestly, this belongs on a resume under 'questionable choices'.",
+  "alright, the box borders are walking around by themselves now. not my department.",
+  "huff... okay, my shift ended twelve minutes ago. waking up for a Phase 4 would be ridiculous...",
+  "huh. woke up anyway. guess someone left the kitchen timer running.",
+  "armored walls plus ricochets! Toby finished his whole game before you reached this sentence.",
+  "gravity slams upside down. notice how original Undertale is looking better by the second?",
+  "four soul colors in eleven seconds. whichever dev did this clearly skipped lunch.",
+  "shrink ray and shockwaves... unless you brought that suspicious key from room 269.",
+  "...MY APPEARANCE HERE WAS CONTRACTUALLY OBLIGATED.",
+  "...HANGING PURPLE WEBS UPSIDE DOWN WAS NOT IN MY JOB DESCRIPTION.",
+  "...A CROSSWIND IN THE VOID?! DO YOU KNOW WHAT THIS DOES TO MY COAT?",
+  "...TWO SCREEN FLIPS IN ONE TURN. AT LEAST WE REMOVED THE TP BAR.",
+  "...STILL UNDERCOOKED! CONGRATULATIONS. PLEASE GO PLAY THE ORIGINAL GAME NOW."
 ];
 
 export class BattleEngine {
   constructor(callbacks = {}) {
     this.onVictory = callbacks.onVictory || (() => {});
-    this.onExitToOverworld = callbacks.onExitToOverworld || (() => {});
     this.onReturnTitle = callbacks.onReturnTitle || (() => {});
     this.onOpenAttackSelect = callbacks.onOpenAttackSelect || callbacks.onReturnTitle || (() => {});
 
@@ -177,7 +183,7 @@ export class BattleEngine {
       mirrorBox: false
     };
     this.soulSkin = 'classic';
-    this.hasVoidKey = false;
+    this.hasVoidKey = true;
 
     this.resetBattle({ skipResetCount: true });
   }
@@ -185,7 +191,7 @@ export class BattleEngine {
   _loadDifficulty() {
     if (typeof localStorage === 'undefined') return 'hard';
     try {
-      const raw = localStorage.getItem(DIFFICULTY_STORAGE_KEY);
+      const raw = localStorage.getItem(DIFFICULTY_STORAGE_KEY) || localStorage.getItem(LEGACY_DIFFICULTY_KEY);
       return raw && DIFFICULTIES[raw] ? raw : 'hard';
     } catch {
       return 'hard';
@@ -211,7 +217,7 @@ export class BattleEngine {
   _loadResetCount() {
     if (typeof localStorage === 'undefined') return 0;
     try {
-      const raw = localStorage.getItem(RESETS_STORAGE_KEY);
+      const raw = localStorage.getItem(RESETS_STORAGE_KEY) || localStorage.getItem(LEGACY_RESETS_KEY);
       const val = raw ? Number(raw) : 0;
       return Number.isFinite(val) && val >= 0 ? val : 0;
     } catch {
@@ -231,7 +237,7 @@ export class BattleEngine {
   _loadNoHitAttacks() {
     if (typeof localStorage === 'undefined') return new Set();
     try {
-      const raw = localStorage.getItem(NOHIT_STORAGE_KEY);
+      const raw = localStorage.getItem(NOHIT_STORAGE_KEY) || localStorage.getItem(LEGACY_NOHIT_KEY);
       const arr = raw ? JSON.parse(raw) : [];
       return Array.isArray(arr) ? new Set(arr.filter((n) => Number.isInteger(n))) : new Set();
     } catch {
@@ -251,7 +257,7 @@ export class BattleEngine {
   _loadAchievements() {
     if (typeof localStorage === 'undefined') return new Set();
     try {
-      const raw = localStorage.getItem(ACHIEVEMENTS_STORAGE_KEY);
+      const raw = localStorage.getItem(ACHIEVEMENTS_STORAGE_KEY) || localStorage.getItem(LEGACY_ACHIEVEMENTS_KEY);
       const arr = raw ? JSON.parse(raw) : [];
       return Array.isArray(arr) ? new Set(arr) : new Set();
     } catch {
@@ -271,7 +277,7 @@ export class BattleEngine {
   _loadBingo() {
     if (typeof localStorage === 'undefined') return new Set();
     try {
-      const raw = localStorage.getItem(BINGO_STORAGE_KEY);
+      const raw = localStorage.getItem(BINGO_STORAGE_KEY) || localStorage.getItem(LEGACY_BINGO_KEY);
       const arr = raw ? JSON.parse(raw) : [];
       return Array.isArray(arr) ? new Set(arr) : new Set();
     } catch {
@@ -308,7 +314,7 @@ export class BattleEngine {
   _loadEndlessBest() {
     if (typeof localStorage === 'undefined') return 1;
     try {
-      const raw = localStorage.getItem(ENDLESS_BEST_STORAGE_KEY);
+      const raw = localStorage.getItem(ENDLESS_BEST_STORAGE_KEY) || localStorage.getItem(LEGACY_ENDLESS_BEST_KEY);
       const val = raw ? Number(raw) : 1;
       return Number.isFinite(val) && val >= 1 ? val : 1;
     } catch {
@@ -328,7 +334,7 @@ export class BattleEngine {
   _loadEndlessLeaderboard() {
     if (typeof localStorage === 'undefined') return [];
     try {
-      const raw = localStorage.getItem(ENDLESS_BOARD_STORAGE_KEY);
+      const raw = localStorage.getItem(ENDLESS_BOARD_STORAGE_KEY) || localStorage.getItem(LEGACY_ENDLESS_BOARD_KEY);
       const arr = raw ? JSON.parse(raw) : [];
       return Array.isArray(arr) ? arr.slice(0, 5) : [];
     } catch {
@@ -495,10 +501,14 @@ export class BattleEngine {
       ? options.inventory.map((it) => ({ ...it }))
       : DEFAULT_INVENTORY();
 
-    // TP & Combat Modifiers
-    this.tp = 0;
+    // Combat Modifiers (TP removed cleanly — Dash & Item Attacks drive offense)
     this.shieldBarrier = false;
-    this.usedTpSpellThisTurn = false;
+    this.breatheCooldown = 0;
+    this.usedBreatheThisTurn = false;
+    this.arenaFlipAngle = 0;
+    this.itemOpeningDelay = 0;
+    this.spawnPanCrumbs = 0;
+    this.touchDrag = { active: false, lastX: 0, lastY: 0 };
     this.voidInterventionPending = false;
     this.totalBlocks = 0;
     this.yellowShotsFired = 0;
@@ -640,7 +650,6 @@ export class BattleEngine {
     this.screenShake = 0;
     this.phaseBannerTimer = 0;
     this.phaseBannerText = '';
-    this.overdriveWave = null;
     this.paused = false;
     this.pauseChoice = 0;
 
@@ -701,6 +710,15 @@ export class BattleEngine {
     this.boxOffsetY = oy;
     this.box.targetX = this.baseBoxCX + ox - this.box.targetW / 2;
     this.box.targetY = this.baseBoxCY + oy - this.box.targetH / 2;
+  }
+
+  setBoxSize(w, h) {
+    const nw = Math.max(118, Math.round(w));
+    const nh = Math.max(106, Math.round(h));
+    this.box.targetW = nw;
+    this.box.targetH = nh;
+    this.box.targetX = this.baseBoxCX + (this.boxOffsetX || 0) - nw / 2;
+    this.box.targetY = this.baseBoxCY + (this.boxOffsetY || 0) - nh / 2;
   }
 
   setSoulMode(mode, gravity = 'down') {
@@ -832,56 +850,6 @@ export class BattleEngine {
     }
   }
 
-  _triggerSoulOverdrive() {
-    this.markBingo('deltarune_tp');
-    this.tp = Math.max(0, this.tp - 80);
-    const sx = this.soul.x;
-    const sy = this.soul.y;
-
-    for (const b of this.runner.bones) {
-      if (b.collected || b.color === 'green') continue;
-      const cx = Math.max(b.x, Math.min(sx, b.x + b.w));
-      const cy = Math.max(b.y, Math.min(sy, b.y + b.h));
-      if (Math.hypot(sx - cx, sy - cy) < 120) {
-        b.collected = true;
-      }
-    }
-    if (this.runner.spears?.length) {
-      for (let i = this.runner.spears.length - 1; i >= 0; i--) {
-        const sp = this.runner.spears[i];
-        if (Math.hypot((sp.x || 0) - sx, (sp.y || 0) - sy) < 120) {
-          this.runner.spears.splice(i, 1);
-        }
-      }
-    }
-    if (this.runner.destructibles?.length) {
-      for (let i = this.runner.destructibles.length - 1; i >= 0; i--) {
-        const d = this.runner.destructibles[i];
-        const cx = Math.max(d.x, Math.min(sx, d.x + d.w));
-        const cy = Math.max(d.y, Math.min(sy, d.y + d.h));
-        if (Math.hypot(sx - cx, sy - cy) < 130) {
-          this.runner.destructibles.splice(i, 1);
-          this.runner.targetsBroken += 1;
-        }
-      }
-    }
-
-    this.stats.kr = 0;
-    this.stats.hp = Math.min(this.stats.maxHp, this.stats.hp + 12);
-    this.invulnTimer = Math.max(this.invulnTimer, 0.55);
-    this.hitstopTimer = 0.05;
-    this.chromaticTimer = 0.25;
-    this.addScreenShake(7);
-    this.styleScore += 300;
-    this._refreshStyleRank();
-    this.overdriveWave = { x: sx, y: sy, timer: 0.45, maxTimer: 0.45 };
-    this._spawnParticles(sx, sy, '#ffef3f', 12, 175);
-    this._spawnParticles(sx, sy, '#2ce8f5', 8, 150);
-    audio.overdriveBurst?.();
-    this.addPopup(sx, sy - 22, 'DAWNBREAK OVERDRIVE!', '#ffef3f');
-    this.unlockAchievement('Dawnbreaker');
-  }
-
   update(dt, input) {
     if (this.state === 'DEFEND_ATTACK') {
       if (this.paused) {
@@ -925,12 +893,6 @@ export class BattleEngine {
       dt = dt * 0.58;
     }
     this.time += dt;
-    if (this.overdriveWave) {
-      this.overdriveWave.timer -= rawDt;
-      if (this.overdriveWave.timer <= 0) {
-        this.overdriveWave = null;
-      }
-    }
 
     if (this.chromaticTimer > 0) {
       this.chromaticTimer = Math.max(0, this.chromaticTimer - rawDt);
@@ -1107,6 +1069,9 @@ export class BattleEngine {
 
   _enterPlayerMenu() {
     this.state = 'PLAYER_MENU';
+    this.arenaFlipAngle = 0;
+    this.touchDrag.active = false;
+    this.usedBreatheThisTurn = false;
     this.boxOffsetX = 0;
     this.boxOffsetY = 0;
     this.box.targetX = 42;
@@ -1124,13 +1089,13 @@ export class BattleEngine {
     if (this.phase >= 2 && !this.sans.sleeping && this.practiceAttackIndex === null && this.turnsTaken % 3 === 2) {
       this.flavorText =
         this.turnsTaken % 2 === 0
-          ? `* Attempt #${Math.max(1, this.resetCount)} in AU #4,827. Still okay to skip to the original!`
-          : '* Gaster is checking how many Undertale fan games exist (count: 10,000+).';
+          ? `* Attempt #${Math.max(1, this.resetCount)}. Still zero plans to add a TP meter.`
+          : '* Gaster checks his pocket watch to see why this battle is five phases long.';
     } else {
       this.flavorText = pool[this.turnsTaken % pool.length];
     }
 
-    // 4th-Wall Button Scrambler in Phase 3 & 4
+    // 4th-Wall Button Scrambler in Phase 3+
     this.buttonOrder = [0, 1, 2, 3];
     if (
       this.phase >= 3 &&
@@ -1148,7 +1113,7 @@ export class BattleEngine {
         [order[0], order[3]] = [order[3], order[0]];
       }
       this.buttonOrder = order;
-      this.addPopup(320, 382, 'AU GIMMICK: BUTTONS SCRAMBLED!', '#c084fc');
+      this.addPopup(320, 382, 'BUTTONS SHUFFLED!', '#c084fc');
       audio.fourthWallGlitch?.();
     }
 
@@ -1311,7 +1276,8 @@ export class BattleEngine {
           this.sans.sweat = true;
           this.sans.hurtShake = 10;
           this.sans.flashAlpha = 0.55;
-          this.tp = Math.min(100, this.tp + 20);
+          this.breatheCooldown = 0;
+          this.soul.dashCooldown = 0;
           this.styleScore += 250;
           this._refreshStyleRank();
           this.itemDurationMult = Math.min(this.itemDurationMult, 0.88);
@@ -1321,7 +1287,7 @@ export class BattleEngine {
           this.fightBar.damageText = 'GRAZED!';
           this.fightBar.showMiss = true;
           this.fightBar.damageTimer = 1.05;
-          this.addPopup(this.sans.x, this.sans.y - 84, 'PERFECT CRIT! +20% TP', '#ffef3f');
+          this.addPopup(this.sans.x, this.sans.y - 84, 'PERFECT CRIT! -12% WAVE', '#ffef3f');
           this.unlockAchievement('Perfect Striker');
         } else {
           this.sans.expression = 'wink';
@@ -1346,7 +1312,7 @@ export class BattleEngine {
         this._pendingTurnAdvance = 1;
         this._syncPhaseFromTurnIndex();
         this._showSansSpeech(
-          '* ...SURPRISE PHASE FIVE! MANDATORY SECRET BOSS UNLOCKED.',
+          '* ...SURPRISE PHASE FIVE. SOMEBODY REALLY SHOULD HAVE TURNED OFF THE STOVE.',
           () => this._startDefendAttack()
         );
       } else if (this.voidInterventionPending) {
@@ -1355,7 +1321,7 @@ export class BattleEngine {
         this._pendingTurnAdvance = 1;
         this._syncPhaseFromTurnIndex();
         this._showSansSpeech(
-          "* ...yep. gaster blocked the ending just to force phase 4. classic fan game.",
+          "* ...yep. gaster blocked the ending for phase 4. classic fan-game budgeting.",
           () => this._startDefendAttack()
         );
       } else if (this.sans.defeated) {
@@ -1367,7 +1333,7 @@ export class BattleEngine {
   }
 
   _updateActMenu(input) {
-    const acts = ['Inspect AU', 'Play Orig', 'Skip Cliche', 'Ignore Lore', 'Heal (40 TP)', 'Barrier (60 TP)'];
+    const acts = ['Check', 'Talk', 'Breathe', 'Rush Along'];
     if (input.justPressed('KeyX') || input.justPressed('Escape')) {
       audio.menuMove();
       this._enterPlayerMenu();
@@ -1381,121 +1347,84 @@ export class BattleEngine {
     ) {
       this.subIndex = this.subIndex ^ 1;
       audio.menuMove();
-    } else if (input.justPressed('ArrowUp') || input.justPressed('KeyW')) {
-      this.subIndex = (this.subIndex - 2 + acts.length) % acts.length;
-      audio.menuMove();
-    } else if (input.justPressed('ArrowDown') || input.justPressed('KeyS')) {
-      this.subIndex = (this.subIndex + 2) % acts.length;
+    } else if (input.justPressed('ArrowUp') || input.justPressed('ArrowDown') || input.justPressed('KeyW') || input.justPressed('KeyS')) {
+      this.subIndex = this.subIndex ^ 2;
       audio.menuMove();
     } else if (input.justPressed('KeyZ') || input.justPressed('Enter')) {
       const act = acts[this.subIndex];
-      if (act === 'Inspect AU') {
+      if (act === 'Check') {
         audio.menuSelect();
         const modeTag = this.endlessMode
-          ? `Endless Recycle #${this.endlessWave}`
+          ? `Endless Wave #${this.endlessWave}`
           : this.practiceAttackIndex !== null
-            ? `Cliche #${this.practiceAttackIndex + 1}`
-            : `Phase ${this.phase} / 5 | Skip: ${this.trucePoints}/3`;
+            ? `Practice #${this.practiceAttackIndex + 1}`
+            : `Phase ${this.phase}/5 | Skip: ${this.trucePoints}/3`;
         this._showBoxDialogue(
-          `* SANS (AU #4,827)  1 ATK  1 DEF  |  ${modeTag}\n* Cliche Density: 999%  |  Stolen TP: ${Math.floor(this.tp)}%${this.shieldBarrier ? '  [BARRIER]' : ''}\n* Tip: Hit [Skip AU] or MERCY to play the original instead!`,
+          `* SANS  1 ATK  1 DEF  |  ${modeTag}\n* Recipe Status: Undercooked.${this.shieldBarrier ? '  [GUARD ON]' : ''}\n* Weak to someone just booting up original Undertale.`,
           () => this._enterPlayerMenu()
         );
-      } else if (act === 'Play Orig') {
+      } else if (act === 'Talk') {
         audio.menuSelect();
         if (this.endlessMode) {
-          this.tp = Math.min(100, this.tp + 15);
+          this.stats.hp = Math.min(this.stats.maxHp, this.stats.hp + 5);
+          this.stats.kr = Math.max(0, this.stats.kr - 4);
           this._showBoxDialogue(
-            '* You tell Sans the original 2015 game needs no 10,000th remix.\n* Sans nods approvingly. (+15% TP)',
+            '* You politely ask why every fan game needs five phases.\n* Sans shrugs: "keeps the thumbnail artist employed." (+5 HP)',
             () => this._advanceTurnAfterAction(1)
           );
         } else {
           this.trucePoints += 1;
           const line =
             this.trucePoints >= 3
-              ? '* You swear to play the ORIGINAL & skip every other AU.\n* Sans tears up with relief... MERCY -> Skip Fan Game is ready!'
-              : `* You tell Sans you skip other fan games for the real Undertale.\n* "smart kid," he mutters. (Agreement ${this.trucePoints}/3)`;
+              ? '* You swear original Undertale is still undefeated.\n* Sans nods slowly... MERCY -> Skip Game is ready!'
+              : `* You suggest wrapping up before the kitchen catches fire.\n* "tempting," Sans mutters. (Agreement ${this.trucePoints}/3)`;
           this._showBoxDialogue(line, () => this._advanceTurnAfterAction(1));
         }
-      } else if (act === 'Skip Cliche') {
+      } else if (act === 'Breathe') {
+        if (this.usedBreatheThisTurn) {
+          audio.menuMove();
+          this._showBoxDialogue(
+            '* Already caught your breath this turn!\n* Pick FIGHT, another ACT, or an ITEM.',
+            () => { this.state = 'ACT_MENU'; }
+          );
+          return;
+        }
+        if (this.breatheCooldown > 0) {
+          audio.menuMove();
+          this._showBoxDialogue(
+            `* Focus recovery cooling down (${this.breatheCooldown} turn${this.breatheCooldown > 1 ? 's' : ''} left).`,
+            () => { this.state = 'ACT_MENU'; }
+          );
+          return;
+        }
+        this.usedBreatheThisTurn = true;
+        this.breatheCooldown = 2;
+        if (this.stats.hp >= this.stats.maxHp && this.stats.kr <= 0) {
+          this.shieldBarrier = true;
+          audio.shieldBlock();
+          this.addPopup(330, 386, 'FOCUS GUARD!', '#38bdf8');
+          this._showBoxDialogue(
+            '* Deep breath at full HP! A clear Focus Guard forms around you.\n* Next hit absorbed! (Free action)',
+            () => this._enterPlayerMenu()
+          );
+        } else {
+          const beforeHp = this.stats.hp;
+          this.stats.hp = Math.min(this.stats.maxHp, this.stats.hp + 14);
+          this.stats.kr = Math.max(0, this.stats.kr - 8);
+          const gained = this.stats.hp - beforeHp;
+          audio.heal();
+          this.addPopup(330, 386, `+${gained} HP`, '#4ade80');
+          this._showBoxDialogue(
+            `* You steady your breathing amidst all the screen gimmicks.\n* Recovered ${gained} HP & cooled KARMA! (Free action)`,
+            () => this._enterPlayerMenu()
+          );
+        }
+      } else if (act === 'Rush Along') {
         audio.menuSelect();
         this.tauntSpeedBoost = true;
         this._showBoxDialogue(
-          '* You yawn loudly at the recycled bone storm.\n* Sans skips an extra turn to wrap this AU up (+2 turns, faster!)',
+          '* You tap your wristwatch impatiently.\n* Sans skips ahead slightly faster just to wrap up (+2 turns).',
           () => this._advanceTurnAfterAction(2)
-        );
-      } else if (act === 'Ignore Lore') {
-        audio.menuSelect();
-        this.krShieldActive = true;
-        this.spawnGreenBonus = true;
-        audio.heal();
-        this._showBoxDialogue(
-          '* You refuse to read the 40-page AU DeviantArt lore wiki.\n* KARMA halved & a sympathetic green heal bone spawns!',
-          () => this._advanceTurnAfterAction(1)
-        );
-      } else if (act === 'Heal (40 TP)') {
-        if (this.usedTpSpellThisTurn) {
-          audio.menuMove();
-          this._showBoxDialogue(
-            '* You already channeled a TP spell this turn!\n* Take another action or press FIGHT to continue.',
-            () => {
-              this.state = 'ACT_MENU';
-            }
-          );
-          return;
-        }
-        if (this.tp < 40) {
-          audio.menuMove();
-          this._showBoxDialogue(
-            `* Not enough TP! Need 40% TP (Current: ${Math.floor(this.tp)}%).\n* Graze bullets or block spears to build TP!`,
-            () => {
-              this.state = 'ACT_MENU';
-            }
-          );
-          return;
-        }
-        this.tp -= 40;
-        this.markBingo('deltarune_tp');
-        this.usedTpSpellThisTurn = true;
-        const beforeHp = this.stats.hp;
-        this.stats.hp = Math.min(this.stats.maxHp, this.stats.hp + 22);
-        this.stats.kr = Math.max(0, this.stats.kr - 10);
-        const gained = this.stats.hp - beforeHp;
-        audio.heal();
-        this.addPopup(330, 386, `+${gained} HP`, '#4ade80');
-        this._showBoxDialogue(
-          `* You weave golden warmth from pure Tension!\n* Restored ${gained} HP and purged KARMA! (Free action)`,
-          () => this._enterPlayerMenu()
-        );
-      } else if (act === 'Barrier (60 TP)') {
-        if (this.usedTpSpellThisTurn) {
-          audio.menuMove();
-          this._showBoxDialogue(
-            '* You already channeled a TP spell this turn!\n* Take another action or press FIGHT to continue.',
-            () => {
-              this.state = 'ACT_MENU';
-            }
-          );
-          return;
-        }
-        if (this.tp < 60) {
-          audio.menuMove();
-          this._showBoxDialogue(
-            `* Not enough TP! Need 60% TP (Current: ${Math.floor(this.tp)}%).\n* Graze bullets or block spears to build TP!`,
-            () => {
-              this.state = 'ACT_MENU';
-            }
-          );
-          return;
-        }
-        this.tp -= 60;
-        this.markBingo('deltarune_tp');
-        this.usedTpSpellThisTurn = true;
-        this.shieldBarrier = true;
-        audio.shieldBlock();
-        this.addPopup(330, 386, 'BARRIER!', '#38bdf8');
-        this._showBoxDialogue(
-          '* A radiant SOUL Barrier crystallizes around you!\n* Next direct hit absorbed! (Free action)',
-          () => this._enterPlayerMenu()
         );
       }
     }
@@ -1586,37 +1515,38 @@ export class BattleEngine {
       const actualIdx = pageStart + this.subIndex;
       const item = this.inventory.splice(actualIdx, 1)[0];
 
-      if (item.effect === 'dagger') {
-        audio.itemThrow?.();
+      if (item.effect === 'pan_toss') {
+        audio.panClang?.();
         this.itemEffects.push({
-          kind: 'dagger',
+          kind: 'pan_toss',
           timer: 0,
-          duration: 0.68,
+          duration: 0.72,
           x: 320,
           y: 312,
           tx: this.sans.x,
           ty: this.sans.y - 54
         });
-        this.tp = Math.min(100, this.tp + 18);
         this.styleScore += 200;
         this._refreshStyleRank();
-        this.itemDurationMult = Math.min(this.itemDurationMult, 0.78);
+        this.itemOpeningDelay = Math.max(this.itemOpeningDelay, 1.0);
+        this.spawnPanCrumbs = Math.max(this.spawnPanCrumbs, 3);
+        this.itemSpeedMult = Math.min(this.itemSpeedMult, 0.90);
         this.sans.dodgeTimer = 0.55;
         this.sans.pose = 'shrug';
         this.sans.expression = 'wink';
-        this._spawnParticles(this.sans.x, this.sans.y - 52, '#2ce8f5', 14, 150);
-        this.addPopup(this.sans.x, this.sans.y - 84, '-22% NEXT TURN!', '#2ce8f5');
+        this._spawnParticles(this.sans.x, this.sans.y - 52, '#f59e0b', 14, 150);
+        this.addPopup(this.sans.x, this.sans.y - 84, 'CLANG! +3 CRUMBS', '#f59e0b');
         this._showBoxDialogue(
-          `* You hurled the ${item.name}! Sans barely dodged the spectral blade!\n* Sans's next attack is 22% shorter & +18% TP gained.`,
+          `* Clang! You hurled the ${item.name}! Sans barely ducked the cookware!\n* Softens opening wave & drops 3 green +5 HP crumbs!`,
           () => this._advanceTurnAfterAction(1)
         );
         return;
       }
 
-      if (item.effect === 'bomb') {
+      if (item.effect === 'hotdog_stack') {
         audio.itemBlast?.();
         this.itemEffects.push({
-          kind: 'bomb',
+          kind: 'hotdog_stack',
           timer: 0,
           duration: 0.75,
           x: 320,
@@ -1625,30 +1555,58 @@ export class BattleEngine {
           ty: this.sans.y - 58
         });
         this.starNovaCharges = Math.max(this.starNovaCharges, 4);
-        this.tp = Math.min(100, this.tp + 25);
         this.styleScore += 180;
         this._refreshStyleRank();
         this.hitstopTimer = 0.04;
-        this.addScreenShake(5);
-        this._spawnParticles(this.sans.x, this.sans.y - 50, '#ffef3f', 16, 165);
-        this.addPopup(320, 232, 'STAR NOVA x4 ARMED!', '#ffef3f');
+        this.addScreenShake(4);
+        this._spawnParticles(this.sans.x, this.sans.y - 50, '#ffef3f', 14, 155);
+        this.addPopup(320, 232, 'HEAD SHIELD x4 ARMED!', '#ffef3f');
         this._showBoxDialogue(
-          `* ${item.name} bursts into radiant Determination sparks!\n* Star Nova barrier armed (destroys 4 bones next turn) & +25% TP!`,
+          `* Balanced a ridiculous ${item.name} onto your defense!\n* Head Shield armed: destroys up to 4 incoming bones next wave!`,
           () => this._advanceTurnAfterAction(1)
         );
         return;
       }
 
-      if (item.effect === 'chrono') {
+      if (item.effect === 'pasta') {
         audio.chronoSlow?.();
-        this.itemEffects.push({ kind: 'chrono', timer: 0, duration: 0.72, x: 320, y: 300 });
+        this.itemEffects.push({ kind: 'pasta', timer: 0, duration: 0.72, x: 320, y: 300 });
+        const beforeHp = this.stats.hp;
+        this.stats.hp = Math.min(this.stats.maxHp, this.stats.hp + (item.heal || 20));
         this.stats.kr = 0;
-        this.itemSpeedMult = Math.min(this.itemSpeedMult, 0.72);
-        this._spawnParticles(320, 300, '#c084fc', 14, 130);
-        this.addPopup(320, 232, 'BULLET-TIME 0.72x!', '#c084fc');
+        const gained = this.stats.hp - beforeHp;
+        this.itemSpeedMult = Math.min(this.itemSpeedMult, 0.74);
+        this._spawnParticles(320, 300, '#38bdf8', 14, 130);
+        this.addPopup(320, 232, `AL DENTE! 0.74x SPD`, '#38bdf8');
         this._showBoxDialogue(
-          `* Cosmic hourglass dust slows the Judgment Hall!\n* Purged all KARMA & slowed Sans's next barrage to 0.72x speed!`,
+          `* Ate suspiciously chill ${item.name}. Recovered ${gained} HP & purged KR!\n* Time feels sluggish: Sans's next barrage runs at 0.74x speed!`,
           () => this._advanceTurnAfterAction(1)
+        );
+        return;
+      }
+
+      if (item.effect === 'boomerang') {
+        audio.itemThrow?.();
+        this.itemEffects.push({
+          kind: 'boomerang',
+          timer: 0,
+          duration: 0.76,
+          x: 320,
+          y: 312,
+          tx: this.sans.x,
+          ty: this.sans.y - 54
+        });
+        this.styleScore += 220;
+        this._refreshStyleRank();
+        this.itemDurationMult = Math.min(this.itemDurationMult, 0.75);
+        this.sans.dodgeTimer = 0.55;
+        this.sans.pose = 'shrug';
+        this.sans.expression = 'tired';
+        this._spawnParticles(this.sans.x, this.sans.y - 52, '#e879f9', 14, 155);
+        this.addPopup(this.sans.x, this.sans.y - 84, 'SKIP +2 & -25% WAVE!', '#e879f9');
+        this._showBoxDialogue(
+          `* You flung the ${item.name}—it banked off the hallway pillar!\n* Skips ahead +2 turns & trims the next pattern by 25%!`,
+          () => this._advanceTurnAfterAction(2)
         );
         return;
       }
@@ -1669,12 +1627,12 @@ export class BattleEngine {
         this.stats.kr = 0;
         const gained = this.stats.hp - beforeHp;
         this.trucePoints += 1;
-        this.itemSpeedMult = Math.min(this.itemSpeedMult, 0.88);
+        this.itemDurationMult = Math.min(this.itemDurationMult, 0.80);
         this.sans.pose = 'shrug';
         this.sans.expression = 'wink';
-        this.addPopup(this.sans.x, this.sans.y - 84, 'HEH. GOOD CHOICE.', '#ff4c4c');
+        this.addPopup(this.sans.x, this.sans.y - 84, 'FAIR TRADE.', '#ff4c4c');
         this._showBoxDialogue(
-          `* Tossed Grillby's ${item.name}! Recovered ${gained} HP & cleared KR!\n* Sans catches it: "heh, fair trade. 12% slower next turn." (+1 Truce)`,
+          `* Tossed Grillby's ${item.name}! +${gained} HP & cleared KARMA!\n* Sans catches it: "alright, 20% shorter turn. spare me later?" (+1 Mercy)`,
           () => this._advanceTurnAfterAction(1)
         );
         return;
@@ -1714,7 +1672,7 @@ export class BattleEngine {
           this.turnIndex >= ATTACK_NAMES.length - 1);
       if (canSpare) {
         this._showBoxDialogue(
-          '* You agree to skip the remaining 9,999 fan games.\n* Sans shakes your hand: "good taste, pal. go play the real thing."',
+          '* You agree to skip the extra courses and play the real game.\n* Sans tips an invisible chef hat: "solid call, pal."',
           () => this._finishVictory('truce')
         );
       } else {
@@ -1722,8 +1680,8 @@ export class BattleEngine {
         this.sans.pose = 'shrug';
         this._pendingTurnAdvance = 1;
         const msg = this.endlessMode
-          ? "skip endless mode? sorry pal, the algorithm keeps spawning new AUs forever."
-          : this._pickFourthWallSpeech("want to skip me cleanly? tell me 3x via ACT -> Play Orig that you actually prefer the original game.");
+          ? "spare endless mode? sorry pal, somebody bolted the kitchen door shut."
+          : this._pickFourthWallSpeech("want to wrap this up cleanly? chat with me 3x under ACT -> Talk first.");
         this._showSansSpeech(msg, () => this._startDefendAttack());
       }
     }
@@ -1784,12 +1742,12 @@ export class BattleEngine {
       const bgmMap = { 1: 'phase1', 2: 'phase2', 3: 'phase3', 4: 'phase4', 5: 'phase5' };
       audio.transitionToBGM?.(bgmMap[this.phase] || 'phase3') || audio.playBGM(bgmMap[this.phase] || 'phase3');
       const bannerByPhase = {
-        2: 'PHASE 2: OBLIGATORY SECOND WIND',
-        3: 'PHASE 3: UNNECESSARY EDGY SCAR',
-        4: 'PHASE 4: RANDOM GASTER CAMEO',
-        5: 'PHASE 5: DEVIANTART FINAL FORM'
+        2: 'PHASE 2: BOILING OVER',
+        3: 'PHASE 3: SLIGHTLY SCORCHED',
+        4: 'PHASE 4: THE KITCHEN SINK',
+        5: 'PHASE 5: STILL UNDERCOOKED'
       };
-      this.phaseBannerText = bannerByPhase[this.phase] || 'MANDATORY PHASE SHIFT';
+      this.phaseBannerText = bannerByPhase[this.phase] || 'PHASE SHIFT';
       this.phaseBannerTimer = 2.6;
       this.sans.sweat = true;
     }
@@ -1800,19 +1758,19 @@ export class BattleEngine {
     if (this.assistMode && !this.metaCalloutsUsed.has('assist') && this.turnsTaken >= 1) {
       this.metaCalloutsUsed.add('assist');
       audio.fourthWallGlitch?.();
-      return "hey... turning on 'Assist: ON' so you can breeze through this fan game faster? honestly, i respect it.";
+      return "assist mode ON? honestly, zero judgment. nobody came here for an unfair test.";
     }
     if (audio.muted && !this.metaCalloutsUsed.has('mute') && this.turnsTaken >= 1) {
       this.metaCalloutsUsed.add('mute');
-      return "muted our mandatory Megalovania-inspired synth track? fair—the original soundtrack is unbeatable anyway.";
+      return "muted the synth tracks? fair enough. Toby's original OST is kind of a tough act to follow.";
     }
     if (this.usedMouseThisBattle && !this.metaCalloutsUsed.has('mouse') && this.turnsTaken >= 1) {
       this.metaCalloutsUsed.add('mouse');
-      return "clicking buttons in an undertale fan game? careful, now i have to scramble them to pretend it's deep lore.";
+      return "playing by mouse or touchscreen? cool, i'll just quietly move the buttons around next menu.";
     }
     if (this.resetCount >= 3 && !this.metaCalloutsUsed.has('resets') && this.turnIndex >= 2) {
       this.metaCalloutsUsed.add('resets');
-      return `attempt #${this.resetCount} in an undertale AU. remember: Toby Fox's original game is right there waiting.`;
+      return `attempt #${this.resetCount}. remember: original Undertale is still sitting right there being great.`;
     }
     return baseSpeech;
   }
@@ -1880,7 +1838,9 @@ export class BattleEngine {
     this.state = 'DEFEND_ATTACK';
     this.menuBone.active = false;
     this.itemMenuBones.active = false;
-    this.usedTpSpellThisTurn = false;
+    this.arenaFlipAngle = 0;
+    this.touchDrag.active = false;
+    if (this.breatheCooldown > 0) this.breatheCooldown -= 1;
     this.turnHitsTaken = 0;
     this.usedYellowThisTurn = false;
     this.sawGasterThisTurn = false;
@@ -1911,6 +1871,8 @@ export class BattleEngine {
     const endlessMult = this.endlessMode ? Math.min(1.42, 1.0 + (this.endlessWave - 1) * 0.03) : 1.0;
     const itemSpd = this.itemSpeedMult || 1.0;
     const itemDur = this.itemDurationMult || 1.0;
+    const openDelay = this.itemOpeningDelay || 0;
+    const crumbs = this.spawnPanCrumbs || 0;
     const speedMult = baseMult * modSpeedMult * endlessMult * diffSpec.speedMult * itemSpd * (this.customSpeedMult || 1.0);
     audio.setTempoMult?.(
       (this.modifiers?.hyperSpeed ? 1.16 : 1.0) * diffSpec.tempoMult * (this.stats.hp <= 24 ? 1.07 : 1.0)
@@ -1921,12 +1883,16 @@ export class BattleEngine {
       difficulty: this.difficulty,
       speedMult,
       durationMult: itemDur,
+      itemOpeningDelay: openDelay,
+      spawnPanCrumbs: crumbs,
       spawnGreenBonus: this.spawnGreenBonus,
       boxCX,
       boxCY
     });
     this.itemSpeedMult = 1.0;
     this.itemDurationMult = 1.0;
+    this.itemOpeningDelay = 0;
+    this.spawnPanCrumbs = 0;
     this.tauntSpeedBoost = false;
     this.spawnGreenBonus = false;
     this.soul.dashTimer = 0;
@@ -1959,9 +1925,10 @@ export class BattleEngine {
     this.runner.update(dt, this);
     if (this.state !== 'DEFEND_ATTACK') return;
 
-    // 80%+ TP SOUL OVERDRIVE shockwave burst on [C]
-    if (this.tp >= 80 && input.justPressed('KeyC')) {
-      this._triggerSoulOverdrive();
+    this.arenaFlipAngle = this.runner.arenaFlip || 0;
+    if (Math.abs(this.arenaFlipAngle) > 0.25) {
+      this.markBingo('upside_down');
+      this.runner.sawFlipThisTurn = true;
     }
 
     if (this.runner.gasterActive) {
@@ -1971,10 +1938,10 @@ export class BattleEngine {
       }
     }
 
-    // Re-clamp after platforms or box interpolation
+    // Re-clamp after platforms, wind, or box morphing
     this._clampSoulInsideBox();
 
-    // Star Bomb Nova Barrier: automatically vaporizes up to N nearby non-green bones/targets
+    // Hot Dog Stack Shield: vaporize nearby non-color bones or targets
     if (this.starNovaCharges > 0) {
       const sx = this.soul.x;
       const sy = this.soul.y;
@@ -1988,7 +1955,7 @@ export class BattleEngine {
           this.starNovaCharges -= 1;
           this._spawnParticles(cx, cy, '#ffef3f', 7, 110);
           audio.targetBreak?.();
-          this.addPopup(sx, sy - 18, `NOVA! (${this.starNovaCharges})`, '#ffef3f');
+          this.addPopup(sx, sy - 18, `BLOCKED! (${this.starNovaCharges})`, '#ffef3f');
         }
       }
       if (this.starNovaCharges > 0 && this.runner.destructibles?.length) {
@@ -2002,7 +1969,7 @@ export class BattleEngine {
             this.starNovaCharges -= 1;
             this._spawnParticles(cx, cy, '#ffef3f', 7, 110);
             audio.targetBreak?.();
-            this.addPopup(sx, sy - 18, `NOVA! (${this.starNovaCharges})`, '#ffef3f');
+            this.addPopup(sx, sy - 18, `BLOCKED! (${this.starNovaCharges})`, '#ffef3f');
           }
         }
       }
@@ -2019,13 +1986,10 @@ export class BattleEngine {
     }
 
     if (grazed > 0) {
-      const weaponSpec = WEAPONS[this.weaponName] || WEAPONS['Real Knife'];
-      const tpMult = weaponSpec.tpMult || 1.0;
-      const isCloseCall = this.soul.dashTimer > 0 || grazed >= 2;
-      const gainTp = Math.round((isCloseCall ? 8 : 4) * grazed * tpMult);
-      this.tp = Math.min(100, this.tp + gainTp);
+      this.soul.dashCooldown = Math.max(0, this.soul.dashCooldown - 0.12 * grazed);
       this.soul.grazeFlashTimer = 0.14;
       this.styleCombo += grazed;
+      const isCloseCall = this.soul.dashTimer > 0 || grazed >= 2;
       this.styleScore += (isCloseCall ? 65 : 35) * grazed;
       this._refreshStyleRank();
       if (isCloseCall) {
@@ -2033,19 +1997,16 @@ export class BattleEngine {
         this.addPopup(this.soul.x, this.soul.y - 20, 'CLOSE CALL!', '#2ce8f5');
       }
       this._spawnParticles(this.soul.x, this.soul.y, '#70f8ff', 4, 70);
-      this.unlockAchievement('First Graze');
+      this.unlockAchievement('Wave Rider');
     }
 
     if (blocked > 0) {
-      const weaponSpec = WEAPONS[this.weaponName] || WEAPONS['Real Knife'];
-      const gainTp = Math.round(6 * blocked * (weaponSpec.tpMult || 1.0));
-      this.tp = Math.min(100, this.tp + gainTp);
       this.totalBlocks += blocked;
       this.styleCombo += blocked;
       this.styleScore += 45 * blocked;
       this._refreshStyleRank();
       this._spawnParticles(this.soul.x, this.soul.y, '#4ade80', 5, 85);
-      this.addPopup(this.soul.x, this.soul.y - 18, `+${gainTp}% TP`, '#4ade80');
+      this.addPopup(this.soul.x, this.soul.y - 18, 'BLOCKED!', '#4ade80');
       if (this.totalBlocks >= 4) {
         this.unlockAchievement('Shield Master');
       }
@@ -2061,10 +2022,11 @@ export class BattleEngine {
     }
 
     if (this.runner.finished) {
+      this.arenaFlipAngle = 0;
+      this.touchDrag.active = false;
       this.krShieldActive = false;
       this.starNovaCharges = 0;
 
-      // Stained Apron / Heart Locket+ end-of-defend-turn heal
       const armorSpec = ARMORS[this.armorName] || ARMORS['The Locket'];
       if (armorSpec.endTurnHeal > 0 && this.stats.hp < this.stats.maxHp) {
         this.stats.hp = Math.min(this.stats.maxHp, this.stats.hp + armorSpec.endTurnHeal);
@@ -2076,6 +2038,9 @@ export class BattleEngine {
         this.styleScore += 180;
         this._refreshStyleRank();
         this.unlockAchievement('Untouchable Turn');
+        if (this.runner.sawFlipThisTurn) {
+          this.unlockAchievement('Topsy-Turvy');
+        }
         if (this.modifiers?.ironman) {
           this.unlockAchievement('Ironman Legend');
         }
@@ -2112,6 +2077,20 @@ export class BattleEngine {
         if (this.endlessWave > this.endlessBestWave) {
           this.endlessBestWave = this.endlessWave;
           this._saveEndlessBest();
+        }
+        // Restock 1 tactical attack item every 4 waves if bag has room
+        if (this.endlessWave % 4 === 0 && this.inventory.length < 10) {
+          const restock = {
+            name: 'Burnt Pan',
+            heal: 0,
+            kind: 'attack',
+            effect: 'pan_toss',
+            tag: 'ATK',
+            color: '#f59e0b',
+            desc: 'Clangs off Sans: delays opening wave + drops 3 green +5HP crumbs.'
+          };
+          this.inventory.push(restock);
+          this.addPopup(320, 214, '+1 BURNT PAN RESTOCK!', '#f59e0b');
         }
         this.endlessCurrentAttackIndex = this._pickNextEndlessAttackIndex(false);
         this.turnIndex = this.endlessCurrentAttackIndex;
@@ -2159,23 +2138,122 @@ export class BattleEngine {
     }
   }
 
+  _toWorldCoords(cx, cy) {
+    const ang = this.arenaFlipAngle || 0;
+    if (Math.abs(ang) <= 0.001) return { x: cx, y: cy };
+    const dx = cx - 320;
+    const dy = cy - 240;
+    const cos = Math.cos(-ang);
+    const sin = Math.sin(-ang);
+    return {
+      x: 320 + dx * cos - dy * sin,
+      y: 240 + dx * sin + dy * cos
+    };
+  }
+
+  handleTouchDragStart(cx, cy) {
+    if (this.state !== 'DEFEND_ATTACK' || this.paused) return false;
+    const pt = this._toWorldCoords(cx, cy);
+    this.touchDrag = {
+      active: true,
+      lastX: pt.x,
+      lastY: pt.y,
+      accumY: 0,
+      accumX: 0
+    };
+    return true;
+  }
+
+  handleTouchDragMove(cx, cy, dt = 1 / 60) {
+    if (!this.touchDrag?.active || this.state !== 'DEFEND_ATTACK' || this.paused) return false;
+    const pt = this._toWorldCoords(cx, cy);
+    const dx = pt.x - this.touchDrag.lastX;
+    const dy = pt.y - this.touchDrag.lastY;
+    this.touchDrag.lastX = pt.x;
+    this.touchDrag.lastY = pt.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 0.4) return true;
+
+    const maxStep = Math.max(4, 310 * Math.max(1 / 120, dt));
+    const clampScale = dist > maxStep ? maxStep / dist : 1;
+    const sx = dx * clampScale;
+    const sy = dy * clampScale;
+
+    if (this.soul.mode === 'green') {
+      if (Math.hypot(dx, dy) >= 8) {
+        this.soul.shieldDir =
+          Math.abs(dx) >= Math.abs(dy) ? (dx >= 0 ? 'right' : 'left') : dy >= 0 ? 'down' : 'up';
+      }
+    } else if (this.soul.mode === 'purple') {
+      this.soul.x += sx;
+      this.touchDrag.accumY += dy;
+      if (this.touchDrag.accumY <= -18) {
+        if (this.soul.webLine > 0) {
+          this.soul.webLine -= 1;
+          audio.webMove?.();
+        }
+        this.touchDrag.accumY = 0;
+      } else if (this.touchDrag.accumY >= 18) {
+        if (this.soul.webLine < 2) {
+          this.soul.webLine += 1;
+          audio.webMove?.();
+        }
+        this.touchDrag.accumY = 0;
+      }
+      this.soul.inputMoving = Math.abs(sx) > 0.3;
+    } else if (this.soul.mode === 'blue') {
+      const g = this.soul.gravity;
+      if (g === 'down' || g === 'up') {
+        this.soul.x += sx;
+        const jumpDelta = g === 'down' ? -dy : dy;
+        if (this.soul.grounded && jumpDelta >= 6) {
+          this.soul.vy = (g === 'down' ? -1 : 1) * 335;
+          this.soul.grounded = false;
+        }
+      } else {
+        this.soul.y += sy;
+        const jumpDelta = g === 'right' ? -dx : dx;
+        if (this.soul.grounded && jumpDelta >= 6) {
+          this.soul.vx = (g === 'right' ? -1 : 1) * 335;
+          this.soul.grounded = false;
+        }
+      }
+      this.soul.inputMoving = true;
+    } else {
+      this.soul.x += sx;
+      this.soul.y += sy;
+      this.soul.inputMoving = true;
+    }
+    this._clampSoulInsideBox();
+    return true;
+  }
+
+  handleTouchDragEnd() {
+    if (this.touchDrag) this.touchDrag.active = false;
+  }
+
   _updateSoulPhysics(dt, input) {
     const rawLeft = input.isDown('ArrowLeft') || input.isDown('KeyA');
     const rawRight = input.isDown('ArrowRight') || input.isDown('KeyD');
-    const left = this.modifiers?.mirrorBox ? rawRight : rawLeft;
-    const right = this.modifiers?.mirrorBox ? rawLeft : rawRight;
-    const up = input.isDown('ArrowUp') || input.isDown('KeyW');
-    const down = input.isDown('ArrowDown') || input.isDown('KeyS');
+    const rawUp = input.isDown('ArrowUp') || input.isDown('KeyW');
+    const rawDown = input.isDown('ArrowDown') || input.isDown('KeyS');
+    const isFlipped = Math.abs(this.arenaFlipAngle || 0) > Math.PI * 0.5;
+    const hFlip = Boolean(this.modifiers?.mirrorBox) !== isFlipped;
+    const left = hFlip ? rawRight : rawLeft;
+    const right = hFlip ? rawLeft : rawRight;
+    const up = isFlipped ? rawDown : rawUp;
+    const down = isFlipped ? rawUp : rawDown;
 
-    const mirrorSign = this.modifiers?.mirrorBox ? -1 : 1;
+    const hSign = hFlip ? -1 : 1;
+    const vSign = isFlipped ? -1 : 1;
     const hasAnalog = Boolean(
       input.analogActive && (Math.abs(input.analogX || 0) > 0.01 || Math.abs(input.analogY || 0) > 0.01)
     );
     let moveX = (right ? 1 : 0) - (left ? 1 : 0);
     let moveY = (down ? 1 : 0) - (up ? 1 : 0);
     if (hasAnalog && (this.soul.mode === 'red' || this.soul.mode === 'yellow' || (moveX === 0 && moveY === 0))) {
-      const ax = Math.max(-1, Math.min(1, (input.analogX || 0) * mirrorSign));
-      const ay = Math.max(-1, Math.min(1, input.analogY || 0));
+      const ax = Math.max(-1, Math.min(1, (input.analogX || 0) * hSign));
+      const ay = Math.max(-1, Math.min(1, (input.analogY || 0) * vSign));
       if (Math.abs(ax) > 0.01 || Math.abs(ay) > 0.01) {
         moveX = ax;
         moveY = ay;
@@ -2235,13 +2313,14 @@ export class BattleEngine {
     }
 
     if (this.soul.mode === 'green') {
-      // GREEN SOUL: Locked to box center; dominant-axis / directional input rotates shield reliably
-      const upJust = input.justPressed('ArrowUp') || input.justPressed('KeyW');
-      const downJust = input.justPressed('ArrowDown') || input.justPressed('KeyS');
-      const rawLeftJust = input.justPressed('ArrowLeft') || input.justPressed('KeyA');
-      const rawRightJust = input.justPressed('ArrowRight') || input.justPressed('KeyD');
-      const leftJust = this.modifiers?.mirrorBox ? rawRightJust : rawLeftJust;
-      const rightJust = this.modifiers?.mirrorBox ? rawLeftJust : rawRightJust;
+      const rawUpJ = input.justPressed('ArrowUp') || input.justPressed('KeyW');
+      const rawDownJ = input.justPressed('ArrowDown') || input.justPressed('KeyS');
+      const rawLeftJ = input.justPressed('ArrowLeft') || input.justPressed('KeyA');
+      const rawRightJ = input.justPressed('ArrowRight') || input.justPressed('KeyD');
+      const upJust = isFlipped ? rawDownJ : rawUpJ;
+      const downJust = isFlipped ? rawUpJ : rawDownJ;
+      const leftJust = hFlip ? rawRightJ : rawLeftJ;
+      const rightJust = hFlip ? rawLeftJ : rawRightJ;
 
       if (upJust) {
         this.soul.shieldDir = 'up';
@@ -2252,14 +2331,14 @@ export class BattleEngine {
       } else if (rightJust) {
         this.soul.shieldDir = 'right';
       } else if (hasAnalog) {
-        const ax = (input.analogX || 0) * mirrorSign;
-        const ay = input.analogY || 0;
+        const ax = (input.analogX || 0) * hSign;
+        const ay = (input.analogY || 0) * vSign;
         if (Math.hypot(ax, ay) > 0.18) {
           this.soul.shieldDir = Math.abs(ax) >= Math.abs(ay)
             ? (ax >= 0 ? 'right' : 'left')
             : (ay >= 0 ? 'down' : 'up');
         }
-      } else {
+      } else if (!this.touchDrag?.active) {
         const activeDirs = [];
         if (up) activeDirs.push('up');
         if (down) activeDirs.push('down');
@@ -2277,18 +2356,19 @@ export class BattleEngine {
       this.soul.x = this.box.x + this.box.w / 2;
       this.soul.y = this.box.y + this.box.h / 2;
     } else if (this.soul.mode === 'purple') {
-      // PURPLE SOUL: 3-line horizontal web dodging!
       const rails = this.runner.getWebLines(this.box);
-      if (input.justPressed('ArrowUp') || input.justPressed('KeyW')) {
-        if (this.soul.webLine > 0) {
-          this.soul.webLine -= 1;
-          audio.webMove?.();
-        }
-      } else if (input.justPressed('ArrowDown') || input.justPressed('KeyS')) {
-        if (this.soul.webLine < 2) {
-          this.soul.webLine += 1;
-          audio.webMove?.();
-        }
+      const railUpJust = isFlipped
+        ? (input.justPressed('ArrowDown') || input.justPressed('KeyS'))
+        : (input.justPressed('ArrowUp') || input.justPressed('KeyW'));
+      const railDownJust = isFlipped
+        ? (input.justPressed('ArrowUp') || input.justPressed('KeyW'))
+        : (input.justPressed('ArrowDown') || input.justPressed('KeyS'));
+      if (railUpJust && this.soul.webLine > 0) {
+        this.soul.webLine -= 1;
+        audio.webMove?.();
+      } else if (railDownJust && this.soul.webLine < 2) {
+        this.soul.webLine += 1;
+        audio.webMove?.();
       }
       const targetY = rails[this.soul.webLine] ?? (this.box.y + this.box.h * 0.5);
       const railLerp = Math.min(1, dt * 28);
@@ -2296,12 +2376,12 @@ export class BattleEngine {
       this.soul.vx = moveX * 190;
       this.soul.vy = 0;
       this.soul.x += this.soul.vx * dt;
-      this.soul.inputMoving = Math.abs(moveX) > 0.05;
+      this.soul.inputMoving = Math.abs(moveX) > 0.05 || Boolean(this.touchDrag?.active);
     } else if (this.soul.mode === 'red' || this.soul.mode === 'yellow') {
       const spd = this.soul.speed;
       this.soul.vx = moveX * spd;
       this.soul.vy = moveY * spd;
-      this.soul.inputMoving = Math.abs(moveX) > 0.05 || Math.abs(moveY) > 0.05;
+      this.soul.inputMoving = Math.abs(moveX) > 0.05 || Math.abs(moveY) > 0.05 || Boolean(this.touchDrag?.active);
       this.soul.x += this.soul.vx * dt;
       this.soul.y += this.soul.vy * dt;
 
@@ -2347,7 +2427,7 @@ export class BattleEngine {
       const jumpSpeed = 335;
       const latSpeed = 165;
 
-      this.soul.inputMoving = false;
+      this.soul.inputMoving = Boolean(this.touchDrag?.active);
 
       if (grav === 'down' || grav === 'up') {
         const gDir = grav === 'down' ? 1 : -1;
@@ -2361,7 +2441,6 @@ export class BattleEngine {
           this.soul.grounded = false;
           this.soul.inputMoving = true;
         }
-        // Cut jump early if key released (authentic Undertale precision hops!)
         if (!jumpKey && this.soul.vy * -gDir > 95) {
           this.soul.vy *= 0.82;
         }
@@ -2371,7 +2450,6 @@ export class BattleEngine {
         this.soul.x += this.soul.vx * dt;
         this.soul.y += this.soul.vy * dt;
 
-        // Platform landing (when falling downward with grav === 'down')
         let onPlatform = false;
         if (grav === 'down' && this.soul.vy >= 0) {
           for (const p of this.runner.platforms) {
@@ -2383,7 +2461,7 @@ export class BattleEngine {
               this.soul.vy = 0;
               this.soul.grounded = true;
               onPlatform = true;
-              this.soul.x += p.vx * dt; // Ride moving platform!
+              this.soul.x += p.vx * dt;
               break;
             }
           }
@@ -2392,7 +2470,6 @@ export class BattleEngine {
           this.soul.grounded = false;
         }
       } else {
-        // Left or Right horizontal gravity
         const gDir = grav === 'right' ? 1 : -1;
         const jumpKey = grav === 'right' ? effLeft : effRight;
 
@@ -2412,6 +2489,13 @@ export class BattleEngine {
         this.soul.x += this.soul.vx * dt;
         this.soul.y += this.soul.vy * dt;
       }
+    }
+
+    // Apply subtle environmental wind current during red/yellow/blue dodges
+    if ((this.runner.windX || this.runner.windY) && (this.soul.mode === 'red' || this.soul.mode === 'yellow' || this.soul.mode === 'blue')) {
+      const windScale = this.assistMode ? 0.7 : 1.0;
+      this.soul.x += (this.runner.windX || 0) * windScale * dt;
+      this.soul.y += (this.runner.windY || 0) * windScale * dt;
     }
   }
 
@@ -2627,18 +2711,14 @@ export class BattleEngine {
           this._restartCurrentMode();
         } else if (this.practiceAttackIndex !== null) {
           this.onOpenAttackSelect();
-        } else if (this.endlessMode || this.bossRushMode) {
-          this.onReturnTitle();
         } else {
-          this.onExitToOverworld();
+          this.onReturnTitle();
         }
       } else if (input.justPressed('KeyX') || input.justPressed('Escape')) {
         if (this.practiceAttackIndex !== null) {
           this.onOpenAttackSelect();
-        } else if (this.endlessMode || this.bossRushMode) {
-          this.onReturnTitle();
         } else {
-          this.onExitToOverworld();
+          this.onReturnTitle();
         }
       }
     }
@@ -2687,6 +2767,7 @@ export class BattleEngine {
             hitsTaken: this.hitsTaken,
             turnsTaken: this.turnsTaken
           });
+          this.onReturnTitle();
         }
       } else {
         this.resetBattle({
@@ -2756,32 +2837,29 @@ export class BattleEngine {
       ctx.translate(sx, sy);
     }
 
-    // Dynamic Phase 1-5 Battle Backdrop (Beat-Synced)
-    const beatPulse = audio.getBeatPulse ? audio.getBeatPulse() : 0;
+    // 180-deg Arena Camera Flip Transform (rotates stage cleanly around center while keeping UI legible)
+    const flipRot = this.state === 'DEFEND_ATTACK' ? (this.arenaFlipAngle || 0) : 0;
+    ctx.save();
+    if (Math.abs(flipRot) > 0.001) {
+      ctx.translate(320, 240);
+      ctx.rotate(flipRot);
+      ctx.translate(-320, -240);
+    }
+
+    // Pure Undertale Black Battle Backdrop
     drawBattleBackdrop(ctx, {
       phase: this.phase,
       time: this.time,
-      beatPulse,
       width: 640,
       height: 480
     });
 
-    // Subtle Judgment Hall floor line behind Boss
-    ctx.strokeStyle = this.phase >= 5 ? 'rgba(217, 70, 239, 0.25)' : 'rgba(255, 255, 255, 0.08)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(60, 212);
-    ctx.lineTo(580, 212);
-    ctx.stroke();
-
-    // Boss Character: Phase 5 Secret Boss W.D. Gaster Unbound OR Sans + Phase 2-4 Gaster Overlay
+    // Boss Character: Phase 5 Secret Boss Mystery Man OR Sans + Phase 4 Gaster Overlay
     if (this.phase >= 5 && (!this.sans.defeated || this.fightBar.damageTimer > 0)) {
       drawGasterUnbound(ctx, this.sans.x, this.sans.y + 8, {
         time: this.time,
-        phase: this.phase,
         flashAlpha: this.sans.flashAlpha,
-        hurtShake: this.sans.hurtShake,
-        beatPulse
+        hurtShake: this.sans.hurtShake
       });
     } else {
       if (!this.sans.defeated && ((this.phase >= 2 && this.runner.gasterActive) || this.phase === 4)) {
@@ -2789,7 +2867,7 @@ export class BattleEngine {
           time: this.time,
           alpha: this.phase === 4 ? 0.85 : 0.68,
           activeHands: Boolean(this.runner.gasterActive || this.phase === 4),
-          handGlow: this.phase === 4 || Boolean(this.runner.gasterActive)
+          handGlow: false
         };
         if (typeof this.runner.gasterAlpha === 'number') gasterOpts.alpha = this.runner.gasterAlpha;
         if (typeof this.runner.leftHandX === 'number') gasterOpts.leftHandX = this.runner.leftHandX;
@@ -2808,8 +2886,7 @@ export class BattleEngine {
           dodgeOffsetX: this.sans.dodgeOffsetX,
           flashAlpha: this.sans.flashAlpha,
           hurtShake: this.sans.hurtShake,
-          sweat: this.sans.sweat,
-          auraIntensity: this.phase >= 4 ? 0.85 : this.phase === 3 ? 0.6 : 0
+          sweat: this.sans.sweat
         });
       }
     }
@@ -2829,31 +2906,31 @@ export class BattleEngine {
       ctx.restore();
     }
 
-    // Tactical / Attack Item projectile & blast VFX
+    // Tactical / Attack Item projectile & blast VFX (per-effect ctx.save/restore preserves transforms!)
     if (this.itemEffects && this.itemEffects.length > 0) {
-      ctx.save();
       for (const ef of this.itemEffects) {
         const p = Math.min(1, ef.timer / ef.duration);
-        if (ef.kind === 'dagger') {
-          const px = ef.x + (ef.tx - ef.x) * Math.min(1, p * 1.45);
-          const py = ef.y + (ef.ty - ef.y) * Math.min(1, p * 1.45);
+        ctx.save();
+        if (ef.kind === 'pan_toss') {
+          const t = Math.min(1, p * 1.45);
+          const px = ef.x + (ef.tx - ef.x) * t;
+          const py = ef.y + (ef.ty - ef.y) * t - Math.sin(t * Math.PI) * 44;
           ctx.translate(px, py);
-          ctx.rotate(p * 16);
-          ctx.fillStyle = '#2ce8f5';
-          ctx.fillRect(-2, -10, 4, 20);
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(-1, -8, 2, 12);
-          ctx.fillStyle = '#ffef3f';
-          ctx.fillRect(-5, 4, 10, 2);
-          ctx.setTransform(1, 0, 0, 1, 0, 0);
-        } else if (ef.kind === 'bomb') {
+          ctx.rotate(p * 18);
+          ctx.fillStyle = '#64748b';
+          ctx.fillRect(-7, -7, 14, 14);
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(-5, -5, 10, 10);
+          ctx.fillStyle = '#f59e0b';
+          ctx.fillRect(6, -2, 8, 4);
+        } else if (ef.kind === 'hotdog_stack') {
           const arcY = ef.y + (ef.ty - ef.y) * Math.min(1, p * 1.35) - Math.sin(Math.min(1, p * 1.35) * Math.PI) * 52;
           const bx = ef.x + (ef.tx - ef.x) * Math.min(1, p * 1.35);
           if (p < 0.72) {
-            ctx.fillStyle = '#ffef3f';
-            ctx.beginPath();
-            ctx.arc(bx, arcY, 7, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.fillStyle = '#f59e0b';
+            ctx.fillRect(bx - 8, arcY - 6, 16, 12);
+            ctx.fillStyle = '#ff4c4c';
+            ctx.fillRect(bx - 6, arcY - 2, 12, 4);
           } else {
             const rp = (p - 0.72) / 0.28;
             ctx.globalAlpha = 1 - rp;
@@ -2863,13 +2940,22 @@ export class BattleEngine {
             ctx.arc(ef.tx, ef.ty, 10 + rp * 54, 0, Math.PI * 2);
             ctx.stroke();
           }
-        } else if (ef.kind === 'chrono') {
+        } else if (ef.kind === 'pasta') {
           ctx.globalAlpha = 1 - p;
-          ctx.strokeStyle = '#c084fc';
+          ctx.strokeStyle = '#38bdf8';
           ctx.lineWidth = 2.5;
           ctx.beginPath();
           ctx.arc(ef.x, ef.y, 12 + p * 74, 0, Math.PI * 2);
           ctx.stroke();
+        } else if (ef.kind === 'boomerang') {
+          const angle = p * Math.PI;
+          const bx = ef.x + Math.sin(angle * 2) * 90 + (ef.tx - ef.x) * Math.sin(angle);
+          const by = ef.y + (ef.ty - ef.y) * Math.sin(angle);
+          ctx.translate(bx, by);
+          ctx.rotate(p * 24);
+          ctx.fillStyle = '#e879f9';
+          ctx.fillRect(-10, -2, 12, 4);
+          ctx.fillRect(-2, -10, 4, 10);
         } else if (ef.kind === 'ketchup') {
           const t = Math.min(1, p * 1.3);
           const kx = ef.x + (ef.tx - ef.x) * t;
@@ -2880,10 +2966,9 @@ export class BattleEngine {
           ctx.fillRect(-4, -8, 8, 16);
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(-2, -11, 4, 3);
-          ctx.setTransform(1, 0, 0, 1, 0, 0);
         }
+        ctx.restore();
       }
-      ctx.restore();
     }
 
     // MISS, GRAZED!, or 9999999 Damage Popup
@@ -2923,16 +3008,8 @@ export class BattleEngine {
 
     ctx.fillStyle = '#000000';
     ctx.fillRect(this.box.x, this.box.y, this.box.w, this.box.h);
-    const beatBorder =
-      Math.abs(boxTilt) > 0.005 || this.phase >= 5
-        ? '#e879f9'
-        : beatPulse > 0.55 && this.phase >= 2
-          ? this.phase >= 4
-            ? '#c084fc'
-            : '#2ce8f5'
-          : '#ffffff';
-    ctx.strokeStyle = beatBorder;
-    ctx.lineWidth = 4 + (this.state === 'DEFEND_ATTACK' ? beatPulse * 1.4 : 0);
+    ctx.strokeStyle = Math.abs(boxTilt) > 0.005 ? '#e879f9' : '#ffffff';
+    ctx.lineWidth = 4;
     ctx.strokeRect(this.box.x, this.box.y, this.box.w, this.box.h);
 
     // Contents inside Battle Box
@@ -3005,22 +3082,6 @@ export class BattleEngine {
         ctx.stroke();
         ctx.restore();
       }
-      if (this.overdriveWave) {
-        const op = 1 - Math.max(0, this.overdriveWave.timer / this.overdriveWave.maxTimer);
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, 1 - op);
-        ctx.strokeStyle = '#ffef3f';
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.arc(this.overdriveWave.x, this.overdriveWave.y, 14 + op * 110, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.strokeStyle = '#2ce8f5';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(this.overdriveWave.x, this.overdriveWave.y, 8 + op * 82, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
-      }
       if (this.starNovaCharges > 0) {
         ctx.save();
         ctx.strokeStyle = '#ffef3f';
@@ -3043,7 +3104,7 @@ export class BattleEngine {
       drawSoul(ctx, this.soul.x, this.soul.y, 'red');
     }
 
-    // 4th-Wall Gaster Box-Grip Hands seizing outer borders in Phase 3/4 Gaster turns
+    // 4th-Wall Gaster Box-Grip Hands seizing outer borders in Phase 3+ Gaster turns
     if (
       !this.sans.defeated &&
       ((this.phase >= 3 && this.runner.gasterActive) || (this.phase === 4 && this.state === 'DEFEND_ATTACK'))
@@ -3052,14 +3113,32 @@ export class BattleEngine {
     }
 
     ctx.restore();
-
-    // Blaster overlay (drawn above Battle Box border)
+    // Blaster overlay (drawn above Battle Box border inside stage rotation)
     if (this.state === 'DEFEND_ATTACK') {
       this.runner.renderOverlay(ctx);
     }
 
-    // Sleek Vertical TP Bar to the left of the Battle Box
-    this._renderTpBar(ctx);
+    // End 180-deg Arena Camera Flip Transform so UI & HUD always stay upright!
+    ctx.restore();
+
+    // Upright Screen Flip Warning Alert Banner
+    if (this.runner.flipBannerTimer > 0 && this.runner.flipBannerText && this.state === 'DEFEND_ATTACK') {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, this.runner.flipBannerTimer);
+      ctx.fillStyle = 'rgba(20, 10, 32, 0.9)';
+      ctx.fillRect(195, 196, 250, 26);
+      ctx.strokeStyle = Math.floor(this.time * 16) % 2 === 0 ? '#ffef3f' : '#e879f9';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(195, 196, 250, 26);
+      ctx.fillStyle = '#ffef3f';
+      ctx.font = 'bold 10px "Press Start 2P", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(this.runner.flipBannerText, 320, 214);
+      ctx.restore();
+    }
+
+    // Compact Dash Cooldown Indicator
+    this._renderDashHud(ctx);
 
     // HP & KR Status Bar Row
     this._renderHpRow(ctx);
@@ -3213,48 +3292,28 @@ export class BattleEngine {
     ctx.restore();
   }
 
-  _renderTpBar(ctx) {
-    const barW = 14;
-    const barH = 128;
-    const barX = Math.max(6, Math.min(14, Math.round(this.box.x) - 24));
-    const barY = 246;
-    const pct = Math.max(0, Math.min(100, this.tp)) / 100;
+  _renderDashHud(ctx) {
+    if (this.state !== 'DEFEND_ATTACK' || this.soul.mode === 'green') return;
+    const weaponSpec = WEAPONS[this.weaponName] || WEAPONS['Real Knife'];
+    const maxCd = 0.95 * (weaponSpec.dashCooldownMult || 1.0);
+    const ready = this.soul.dashCooldown <= 0;
+    const pct = ready ? 1 : Math.max(0, 1 - this.soul.dashCooldown / maxCd);
 
     ctx.save();
-    ctx.textAlign = 'center';
-    ctx.font = '9px "Press Start 2P", monospace';
-    ctx.fillStyle = this.soul.grazeFlashTimer > 0 ? '#ffffff' : '#ffa024';
-    ctx.fillText('TP', barX + barW / 2, barY - 8);
-
-    const tpUltReady = this.tp >= 80 && this.state === 'DEFEND_ATTACK';
-    ctx.fillStyle = '#090910';
-    ctx.fillRect(barX, barY, barW, barH);
-    ctx.strokeStyle = tpUltReady && Math.floor(this.time * 8) % 2 === 0
-      ? '#ffef3f'
-      : this.soul.grazeFlashTimer > 0
-        ? '#ffef3f'
-        : '#ffffff';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(barX, barY, barW, barH);
-
-    if (pct > 0) {
-      const fillH = Math.round((barH - 4) * pct);
-      const fillY = barY + barH - 2 - fillH;
-      const grad = ctx.createLinearGradient(0, barY + barH, 0, barY);
-      grad.addColorStop(0, '#ff6a00');
-      grad.addColorStop(1, '#ffef3f');
-      ctx.fillStyle = grad;
-      ctx.fillRect(barX + 2, fillY, barW - 4, fillH);
-    }
-
-    ctx.font = '8px "Press Start 2P", monospace';
-    ctx.fillStyle = this.tp >= 60 ? '#ffef3f' : '#f5f5f8';
-    ctx.fillText(`${Math.floor(this.tp)}%`, barX + barW / 2, barY + barH + 14);
-    if (tpUltReady) {
-      ctx.fillStyle = Math.floor(this.time * 10) % 2 === 0 ? '#2ce8f5' : '#ffef3f';
-      ctx.font = '7px "Press Start 2P", monospace';
-      ctx.fillText('[C]ULT', barX + barW / 2, barY + barH + 26);
-    }
+    const bx = 14;
+    const by = 72;
+    const bw = 78;
+    const bh = 18;
+    ctx.fillStyle = 'rgba(8, 8, 16, 0.85)';
+    ctx.fillRect(bx, by, bw, bh);
+    ctx.strokeStyle = ready ? '#2ce8f5' : '#475569';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(bx, by, bw, bh);
+    ctx.fillStyle = ready ? '#2ce8f5' : '#64748b';
+    ctx.fillRect(bx + 2, by + 12, Math.round((bw - 4) * pct), 4);
+    ctx.font = '7px "Press Start 2P", monospace';
+    ctx.fillStyle = ready ? '#ffef3f' : '#94a3b8';
+    ctx.fillText(ready ? 'DASH [X]' : 'RECHARG', bx + 6, by + 10);
     ctx.restore();
   }
 
@@ -3488,16 +3547,16 @@ export class BattleEngine {
     const bh = 118;
 
     ctx.save();
-    // Parody speaker tag badge above speech bubble
-    const spkLabel = this.phase >= 5 ? 'GASTER · CAMEO #999' : 'SANS · AU #4,827';
+    // Clean minimal speaker tag above speech bubble
+    const spkLabel = this.phase >= 5 ? 'GASTER' : 'SANS';
     ctx.fillStyle = this.phase >= 5 ? '#1b1030' : '#101424';
-    ctx.fillRect(bx + 4, by - 17, 152, 16);
+    ctx.fillRect(bx + 4, by - 17, 74, 16);
     ctx.strokeStyle = this.phase >= 5 ? '#e879f9' : '#2ce8f5';
     ctx.lineWidth = 1.5;
-    ctx.strokeRect(bx + 4, by - 17, 152, 16);
+    ctx.strokeRect(bx + 4, by - 17, 74, 16);
     ctx.fillStyle = this.phase >= 5 ? '#e879f9' : '#2ce8f5';
     ctx.font = '8px "Press Start 2P", monospace';
-    ctx.fillText(spkLabel, bx + 10, by - 5);
+    ctx.fillText(spkLabel, bx + 12, by - 5);
 
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
@@ -3579,17 +3638,16 @@ export class BattleEngine {
   }
 
   _renderActMenu(ctx) {
-    const acts = ['Inspect AU', 'Play Orig', 'Skip Cliche', 'Ignore Lore', 'Heal (40 TP)', 'Barrier (60 TP)'];
+    const breatheLbl = this.breatheCooldown > 0 ? `Breathe (CD ${this.breatheCooldown})` : 'Breathe (+14HP)';
+    const acts = ['Check', 'Talk', breatheLbl, 'Rush Along'];
     ctx.save();
-    ctx.font = '12px "Press Start 2P", monospace';
+    ctx.font = '13px "Press Start 2P", monospace';
     acts.forEach((act, idx) => {
       const col = idx % 2;
       const row = Math.floor(idx / 2);
-      const ax = this.box.x + 48 + col * 246;
-      const ay = this.box.y + 34 + row * 32;
-      const needs40 = act === 'Heal (40 TP)' && this.tp < 40;
-      const needs60 = act === 'Barrier (60 TP)' && this.tp < 60;
-      const locked = needs40 || needs60;
+      const ax = this.box.x + 54 + col * 246;
+      const ay = this.box.y + 42 + row * 40;
+      const locked = idx === 2 && (this.breatheCooldown > 0 || this.usedBreatheThisTurn);
       if (this.subIndex === idx) {
         drawSoul(ctx, ax - 20, ay - 5, 'red', { scale: 0.85 });
         ctx.fillStyle = locked ? '#b89d38' : '#ffef3f';
@@ -3601,8 +3659,8 @@ export class BattleEngine {
     ctx.fillStyle = '#9090a8';
     ctx.font = '10px "Press Start 2P", monospace';
     ctx.fillText('[Z] Select   [X] Back', this.box.x + 24, this.box.y + 136);
-    ctx.fillStyle = '#ffa024';
-    ctx.fillText(`TP: ${Math.floor(this.tp)}%`, this.box.x + 440, this.box.y + 136);
+    ctx.fillStyle = this.breatheCooldown > 0 ? '#94a3b8' : '#4ade80';
+    ctx.fillText(this.breatheCooldown > 0 ? `BREATHE CD: ${this.breatheCooldown}` : 'BREATHE: READY', this.box.x + 356, this.box.y + 136);
     ctx.restore();
   }
 
@@ -3685,15 +3743,15 @@ export class BattleEngine {
     drawSoul(ctx, this.box.x + 52, this.box.y + 48, 'red', { scale: 0.9 });
     ctx.fillStyle = ready ? '#ffef3f' : '#ffffff';
     ctx.font = '15px "Press Start 2P", monospace';
-    ctx.fillText('* Skip Fan Game', this.box.x + 74, this.box.y + 54);
+    ctx.fillText('* Skip Game', this.box.x + 74, this.box.y + 54);
 
     ctx.fillStyle = ready ? '#4ade80' : '#9090a8';
     ctx.font = '10px "Press Start 2P", monospace';
     const subMsg = this.endlessMode
-      ? 'No escape in Endless AU Recycling!'
+      ? 'Endless kitchen shift cannot be skipped.'
       : ready
-        ? 'Sans agrees—skip AUs & play the original!'
-        : `Tell Sans ACT -> Play Orig (${this.trucePoints}/3) to skip!`;
+        ? 'Sans agrees — original Undertale awaits.'
+        : `Use ACT -> Talk (${this.trucePoints}/3) to wrap up peacefully.`;
     ctx.fillText(subMsg, this.box.x + 36, this.box.y + 114);
     ctx.restore();
   }
@@ -3704,11 +3762,11 @@ export class BattleEngine {
     ctx.fillStyle = '#ffef3f';
     ctx.font = '9px "Press Start 2P", monospace';
     ctx.textAlign = 'center';
-    ctx.fillText('CLICHE #999: HE NODS OFF!', cx, this.box.y + 24);
+    ctx.fillText('HE FELL ASLEEP MID-SHIFT!', cx, this.box.y + 24);
     ctx.fillStyle = '#ffffff';
     ctx.fillText('<- LEFT: SLASH (SPOILER)', cx, this.box.y + 124);
     ctx.fillStyle = '#4ade80';
-    ctx.fillText('RIGHT: SKIP FAN GAME ->', cx, this.box.y + 144);
+    ctx.fillText('RIGHT: WALK OUT CLEAN ->', cx, this.box.y + 144);
     ctx.restore();
   }
 
@@ -3797,11 +3855,11 @@ export class BattleEngine {
       ctx.font = '12px "Press Start 2P", monospace';
       ctx.fillStyle = '#e0e0ec';
       if (this.endlessMode) {
-        ctx.fillText(`RECYCLED ${this.endlessWave} WAVES | BEST ${this.endlessBestWave}`, 320, 224);
-        ctx.fillText('Even Sans agrees: skip AUs & play the original!', 320, 260);
+        ctx.fillText(`SURVIVED ${this.endlessWave} WAVES | BEST ${this.endlessBestWave}`, 320, 224);
+        ctx.fillText('Honestly, the original game respects your free time more.', 320, 260);
       } else {
-        ctx.fillText(`${this.stats.name}! You died to Undertale AU #4,827...`, 320, 232);
-        ctx.fillText('Just skip these fan games & play the original!', 320, 266);
+        ctx.fillText(`${this.stats.name}! Left a little too long on the burner.`, 320, 232);
+        ctx.fillText('Original Undertale is still a solid backup plan.', 320, 266);
       }
 
       if (go.timer >= 1.5) {
@@ -3839,7 +3897,7 @@ export class BattleEngine {
   }
 
   _renderVictory(ctx) {
-    ctx.fillStyle = '#07060d';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, 640, 480);
 
     ctx.save();
@@ -3855,12 +3913,12 @@ export class BattleEngine {
     ctx.font = '21px "Press Start 2P", monospace';
     ctx.fillText(
       isVoidUnbound
-        ? 'DEVIANTART PHASE 5 BEATEN!'
+        ? 'PHASE 5 CLEARED!'
         : isBossRush
-          ? '24 CLICHES SURVIVED!'
+          ? 'ALL 24 PATTERNS CLEARED!'
           : isTruce
-            ? 'SKIPPED THE FAN GAME!'
-            : 'AU #4,827 CLEARED!',
+            ? 'SKIPPED OUT EARLY!'
+            : 'UNDERCOOKED CLEARED!',
       320,
       110
     );
@@ -3869,12 +3927,12 @@ export class BattleEngine {
     ctx.font = '11px "Press Start 2P", monospace';
     ctx.fillText(
       isVoidUnbound
-        ? 'Please stop making 5-phase AUs. Go play the original!'
+        ? 'Okay, five phases was definitely too much. Go replay original Undertale.'
         : isBossRush
-          ? `Endured all ${ATTACK_NAMES.length} tropes. Play 2015 Undertale next!`
+          ? `Survived all ${ATTACK_NAMES.length} courses. Compliments to the chef.`
           : isTruce
-            ? 'Play the original. Skip the other 9,999 fan games.'
-            : 'Now go replay Toby Fox\'s original masterpiece.',
+            ? 'Smart choice: enjoy original Undertale instead of extra sequels.'
+            : 'Zero TP bars were harmed in the clearing of this battle.',
       320,
       154
     );
@@ -3888,7 +3946,7 @@ export class BattleEngine {
     ctx.fillText(`RANK: ${this.victory.rank}`, 320, 304);
 
     const opts = [
-      { label: isBossRush ? 'Return to Title' : 'Step to Dawn Balcony', x: 190, soulX: 64 },
+      { label: 'Return to Title', x: 190, soulX: 88 },
       { label: isBossRush ? 'Rush Again' : 'Fight Again', x: 456, soulX: 382 }
     ];
     opts.forEach((opt, i) => {
@@ -3906,7 +3964,7 @@ export class BattleEngine {
   }
 
   _renderPracticeClear(ctx) {
-    ctx.fillStyle = '#07060d';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, 640, 480);
 
     const meta = ATTACK_META[this.practiceAttackIndex] || {
@@ -3936,7 +3994,7 @@ export class BattleEngine {
 
     ctx.fillStyle = '#9898ad';
     ctx.font = '11px "Press Start 2P", monospace';
-    ctx.fillText(`PHASE ${meta.phase}   |   HITS TAKEN: ${this.turnHitsTaken}   |   TP: ${Math.floor(this.tp)}%`, 320, 212);
+    ctx.fillText(`PHASE ${meta.phase}   |   HITS TAKEN: ${this.turnHitsTaken}   |   STYLE: ${this.styleRank}`, 320, 212);
 
     const opts = [
       { label: 'Replay Attack', y: 286 },
@@ -3982,10 +4040,10 @@ export class BattleEngine {
       }
     } else if (this.state === 'ACT_MENU') {
       const col = x >= this.box.x + 280 ? 1 : 0;
-      const row = Math.floor((y - (this.box.y + 12)) / 32);
-      if (row >= 0 && row < 3) {
+      const row = Math.floor((y - (this.box.y + 18)) / 40);
+      if (row >= 0 && row < 2) {
         const idx = row * 2 + col;
-        if (idx >= 0 && idx < 6 && this.subIndex !== idx) {
+        if (idx >= 0 && idx < 4 && this.subIndex !== idx) {
           this.subIndex = idx;
           audio.menuMove();
         }

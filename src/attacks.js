@@ -1,4 +1,4 @@
-// 15 Hand-Crafted Sans "Last Night" Bullet-Hell Attack Patterns (Phases 1-4)
+// 24 Redesigned Attack Patterns Across 5 Distinct Phases (Waving Bones, 180° Flips, Pendulums, Ricochets & Pulse Rings)
 
 import { audio } from './audio.js';
 import { drawBone, drawGasterBlaster, drawBoneWheel, drawSpear } from './sprites.js';
@@ -21,13 +21,13 @@ export const ATTACK_NAMES = [
   'shatterPrism',
   'gasterHandMatrix',
   'finalGambitAndSleep',
-  // Phase 4 / Secret (14..18)
+  // Phase 4 (14..18)
   'greenShieldStorm',
   'yellowBlasterBreakout',
   'abyssalClockwork',
   'gasterDualFinale',
   'voidSingularity',
-  // Phase 5 / Secret True Boss: W.D. Gaster Unbound (19..23)
+  // Phase 5 / Cut Content Boss (19..23)
   'purpleWebWeave',
   'gasterRuneBarrage',
   'voidShatterCascade',
@@ -39,218 +39,218 @@ export const ATTACK_META = [
   {
     id: 'openingBadTime',
     index: 0,
-    title: 'AU Opener #4,827',
+    title: 'Opening Act',
     phase: 1,
     soulMode: 'blue',
     stars: 3,
-    desc: 'Mandatory copy of Sans\'s 2015 opening slam + blaster tutorial'
+    desc: 'Classic slam, low bone surf, and polite corner blaster greeting.'
   },
   {
     id: 'blueStopSigns',
     index: 1,
-    title: 'Color-Coded Cliché',
+    title: 'Bone Tide',
     phase: 1,
     soulMode: 'blue',
     stars: 3,
-    desc: 'Stand still for blue, move for orange, yawn at the AU formula'
+    desc: 'Rippling wave-bone ocean with crisp blue and orange crests.'
   },
   {
     id: 'platformPeril',
     index: 2,
-    title: 'Recycled Floor Bones',
+    title: 'Pendulum Drift',
     phase: 1,
     soulMode: 'blue',
     stars: 3,
-    desc: 'Standard elevated platforms over an ocean of white fan-game bones'
+    desc: 'Floating green decks weaving past swinging bone pendulums.'
   },
   {
     id: 'blasterCarousel',
     index: 3,
-    title: 'Clickbait Carousel',
+    title: 'Ricochet Room',
     phase: 1,
     soulMode: 'red',
     stars: 4,
-    desc: '360-degree Blaster ring made solely for YouTube challenge thumbnails'
+    desc: 'Wall-bouncing bone shards, an expanding ring, and corner lasers.'
   },
   {
     id: 'fourWaySlam',
     index: 4,
-    title: '4-Wall Slam Padding',
+    title: 'Gravity Check',
     phase: 1,
     soulMode: 'blue',
     stars: 4,
-    desc: 'Random wall slams every fan-game dev adds to look hardcore'
+    desc: 'Four-wall telekinesis while the box quietly shrinks inward.'
   },
   {
     id: 'sineBoneTunnel',
     index: 5,
-    title: 'Phase 2 Boogaloo',
+    title: 'Upside-Down Shift',
     phase: 2,
     soulMode: 'red',
     stars: 4,
-    desc: 'Sine-wave bone tunnel justifying an unnecessary second health bar'
+    desc: 'Smooth 180-degree screen flip inside an opposing bone tide.'
   },
   {
     id: 'greenShieldBarrage',
     index: 6,
-    title: 'Borrowed Undyne Mode',
+    title: 'Rhythm Guard',
     phase: 2,
     soulMode: 'green',
     stars: 4,
-    desc: 'When a Sans fan game randomly steals Undyne\'s spear shield'
+    desc: 'Beat-synced spear volleys with crisp reverse-angle feints.'
   },
   {
     id: 'boneWheelLab',
     index: 7,
-    title: 'Spiky Gears Tropes',
+    title: 'Conveyor Belt',
     phase: 2,
     soulMode: 'red',
     stars: 4,
-    desc: 'Spinning bone wheels + tilting box to simulate deeper difficulty'
+    desc: 'Horizontal wind current pushing past counter-spinning bone gears.'
   },
   {
     id: 'crimsonSawmill',
     index: 8,
-    title: 'Edgy Buzzsaw Filler',
+    title: 'Twin Pendulums',
     phase: 2,
     soulMode: 'red',
     stars: 4,
-    desc: 'Oscillating sawblades shoved into the Judgment Hall for drama'
+    desc: 'Counter-swinging ceiling pendulums crossing expanding pulse waves.'
   },
   {
     id: 'blackoutCuts',
     index: 9,
-    title: 'Mandatory Blackouts',
+    title: 'Power Outage',
     phase: 2,
     soulMode: 'red',
     stars: 4,
-    desc: 'Screen flickers black mid-dodge (required by fan-game law)'
+    desc: 'Brief breaker trips between ricochet bursts and a pulsing ring.'
   },
   {
     id: 'yellowShooterCorridor',
     index: 10,
-    title: 'Borrowed Mettaton Mode',
+    title: 'Target Practice',
     phase: 3,
     soulMode: 'yellow',
     stars: 4,
-    desc: 'Why does Frisk have a laser gun in Sans\'s hallway? Don\'t ask'
+    desc: 'Shoot fragile walls inside a slowly breathing battle box.'
   },
   {
     id: 'shatterPrism',
     index: 11,
-    title: 'Glowing Poly-Filler',
+    title: 'Inverted Shot',
     phase: 3,
     soulMode: 'yellow',
     stars: 5,
-    desc: 'Breakable neon diamonds because Phase 3 needed more particle effects'
+    desc: 'Fire upside down during a smooth 180-degree monitor flip.'
   },
   {
     id: 'gasterHandMatrix',
     index: 12,
-    title: 'Foreshadowed Gaster',
+    title: 'Box Hijack',
     phase: 3,
     soulMode: 'red',
     stars: 5,
-    desc: 'Moving Battle Box + random Mystery Man hands gripping the border'
+    desc: 'Two disembodied hands steer and tilt the arena across bone waves.'
   },
   {
     id: 'finalGambitAndSleep',
     index: 13,
-    title: 'Fake-Out Nap Scene',
+    title: 'Nap Break',
     phase: 3,
     soulMode: 'blue',
     stars: 4,
-    desc: 'Sans pretends to fall asleep before the inevitable Phase 4 cliffhanger'
+    desc: 'Brisk waving sprint right before Sans abruptly checks out.'
   },
   {
     id: 'greenShieldStorm',
     index: 14,
-    title: 'Overworked Spear Spam',
+    title: 'Crosswind Guard',
     phase: 4,
     soulMode: 'green',
     stars: 5,
-    desc: 'Because nobody ever actually plays an Undertale fan game with 1 ending'
+    desc: 'Accelerating four-way shield defense with yellow turnabouts.'
   },
   {
     id: 'yellowBlasterBreakout',
     index: 15,
-    title: 'Laser Wall Checklist',
+    title: 'Laser Ricochet',
     phase: 4,
     soulMode: 'yellow',
     stars: 5,
-    desc: 'Shoot armored walls while dodging even more diagonal blasters'
+    desc: 'Crack armored blocks while bouncing shards cross diagonal lasers.'
   },
   {
     id: 'abyssalClockwork',
     index: 16,
-    title: 'Cool-Sounding Title',
+    title: 'Flip-Flop Gravity',
     phase: 4,
     soulMode: 'blue',
     stars: 5,
-    desc: 'Clockwork wall slams named to sound super serious and deep'
+    desc: 'Gravity slams interrupted by a smooth 180-degree camera flip.'
   },
   {
     id: 'gasterDualFinale',
     index: 17,
-    title: 'Kitchen Sink Duo',
+    title: 'Shift Change',
     phase: 4,
     soulMode: 'mixed',
     stars: 5,
-    desc: 'Four SOUL modes thrown at once by Sans & Mystery Man'
+    desc: 'Four clean SOUL batons: Red tide, Green guard, Yellow shot, Blue slam.'
   },
   {
     id: 'voidSingularity',
     index: 18,
-    title: 'AU Climax #9,998',
+    title: 'Pulse Collapse',
     phase: 4,
     soulMode: 'mixed',
     stars: 5,
-    desc: 'You could have beaten Toby\'s original game twice by this turn'
+    desc: 'Expanding pulse rings inside a shrinking wind-swept box.'
   },
   {
     id: 'purpleWebWeave',
     index: 19,
-    title: 'Borrowed Muffet Rails',
+    title: 'Web Surf',
     phase: 5,
     soulMode: 'purple',
     stars: 5,
-    desc: 'DeviantArt Phase 5 Boss steals Muffet\'s 3 web lines out of nowhere'
+    desc: 'Three silk rails dodging rising vertical bone tides.'
   },
   {
     id: 'gasterRuneBarrage',
     index: 20,
-    title: 'ALL-CAPS WINGDINGS',
+    title: 'Inverted Pendulum',
     phase: 5,
     soulMode: 'purple+red',
     stars: 5,
-    desc: 'Arcane wheels + dramatic screen-shake + obligatory edgy subtitles'
+    desc: '180-degree flipped silk rails with wide swinging pendulum arcs.'
   },
   {
     id: 'voidShatterCascade',
     index: 21,
-    title: 'No Ideas Left Mode',
+    title: 'Conveyor Chaos',
     phase: 5,
     soulMode: 'mixed',
     stars: 5,
-    desc: 'Cycles yellow shooter, ceiling slams, and purple rails in 11 seconds'
+    desc: 'Sideways current pushing through targets, ricochets, and rails.'
   },
   {
     id: 'darkerYetDarker',
     index: 22,
-    title: 'Obligatory Meme Title',
+    title: 'Total Inversion',
     phase: 5,
     soulMode: 'mixed',
     stars: 5,
-    desc: 'Yes, literally every Phase 5 Gaster fight is titled Darker Yet Darker'
+    desc: 'Double screen flip, shifting box tilt, and pulse shockwaves.'
   },
   {
     id: 'lastNightApocalypse',
     index: 23,
-    title: 'SKIP THE OTHER 9,999',
+    title: 'Still Undercooked',
     phase: 5,
     soulMode: 'mixed',
     stars: 5,
-    desc: 'Five-SOUL finale! Survive this absurdity, then go play original Undertale'
+    desc: 'The whole kitchen drawer: tides, flips, pendulums, shields, and lasers.'
   }
 ];
 
@@ -259,6 +259,7 @@ const NOOP_API = {
   slamSoul() {},
   setSoulMode() {},
   setBoxOffset() {},
+  setBoxSize() {},
   addScreenShake() {},
   enterClimaxSleep() {}
 };
@@ -280,13 +281,12 @@ function distPointToBox(px, py, x, y, w, h) {
 
 function colorHitsSoul(color, moving) {
   if (color === 'green') return false;
-  if (color === 'blue') return moving;
+  if (color === 'blue' || color === 'cyan') return moving;
   if (color === 'orange') return !moving;
   return true;
 }
 
 export function aimAngleTo(bx, by, tx, ty) {
-  // Matches drawGasterBlaster local +Y beam direction: (-sin(a), cos(a))
   return Math.atan2(-(tx - bx), ty - by);
 }
 
@@ -315,13 +315,31 @@ export class AttackRunner {
     this.boxOffsetX = 0;
     this.boxOffsetY = 0;
     this._boxMotionFn = null;
+    this._boxSizeFn = null;
     this.boxAngle = 0;
     this._boxTiltFn = null;
+
+    // New Mechanics State: 180-deg Arena Flip & Wind Current
+    this.arenaFlip = 0;
+    this.arenaFlipTarget = 0;
+    this.flipDelayTimer = 0;
+    this.flipPendingTarget = 0;
+    this.flipBannerText = '';
+    this.flipBannerTimer = 0;
+    this.windX = 0;
+    this.windY = 0;
+    this._windFn = null;
+
     this.fourthWallText = '';
     this.fourthWallTimer = 0;
     this.gasterActive = false;
 
     this.bones = [];
+    this.waveBones = [];
+    this.pendulums = [];
+    this.ricochets = [];
+    this.pulseRings = [];
+    this.crumbs = [];
     this.platforms = [];
     this.blasters = [];
     this.wheels = [];
@@ -353,10 +371,40 @@ export class AttackRunner {
     if (builder) {
       builder(this, options);
     }
-    if (Number.isFinite(options.durationMult) && options.durationMult < 1 && this.id !== 'finalGambitAndSleep') {
+
+    // Burnt Pan Item Attack: soften opening hazards slightly & spawn healing crumbs
+    if (Number.isFinite(options.itemOpeningDelay) && options.itemOpeningDelay > 0 && !this.isClimaxTurn) {
+      const shift = Math.min(0.95, options.itemOpeningDelay);
+      for (const ev of this.scheduled) {
+        if (ev.time >= 0.25 && ev.time <= 1.6) {
+          ev.time += shift * 0.55;
+        }
+      }
+    }
+
+    if (Number.isFinite(options.durationMult) && options.durationMult < 1 && !this.isClimaxTurn) {
       this.duration = Math.max(4.0, Number((this.duration * options.durationMult).toFixed(2)));
     }
     this.currentSoulMode = this.initialSoulMode;
+
+    if (Number.isFinite(options.spawnPanCrumbs) && options.spawnPanCrumbs > 0 && !this.isClimaxTurn) {
+      const count = Math.min(4, Math.floor(options.spawnPanCrumbs));
+      for (let c = 0; c < count; c++) {
+        this._at(0.9 + c * 1.9, (ctx, api) => {
+          const cx = api?.soul?.x ? ctx.boxCenterX(options) : 320;
+          const cy = ctx.boxCenterY(options);
+          const dir = c % 2 === 0 ? 1 : -1;
+          ctx.spawnCrumb({
+            x: cx - dir * 56,
+            y: cy + (c - 1) * 24,
+            vx: dir * 68,
+            vy: Math.cos(c * 2.1) * 32,
+            heal: 5,
+            life: 3.4
+          });
+        });
+      }
+    }
 
     if (this.spawnGreenBonus && this.id !== 'finalGambitAndSleep') {
       this._at(2.4, (ctx, api) => {
@@ -400,8 +448,31 @@ export class AttackRunner {
     this._boxMotionFn = fn;
   }
 
+  setBoxSize(fn) {
+    this._boxSizeFn = fn;
+  }
+
   setBoxTilt(fn) {
     this._boxTiltFn = fn;
+  }
+
+  setWind(fnOrX, y = 0) {
+    if (typeof fnOrX === 'function') {
+      this._windFn = fnOrX;
+    } else {
+      this._windFn = null;
+      this.windX = Number(fnOrX) || 0;
+      this.windY = Number(y) || 0;
+    }
+  }
+
+  setArenaFlip(flipped, warningText = '') {
+    const target = flipped ? Math.PI : 0;
+    this.flipPendingTarget = target;
+    this.flipDelayTimer = 0.36;
+    this.flipBannerText = warningText || (flipped ? '▼ UPSIDE DOWN! ▼' : '▲ RIGHT SIDE UP ▲');
+    this.flipBannerTimer = 1.65;
+    audio.screenFlip?.();
   }
 
   setFourthWallMessage(text, duration = 2.4) {
@@ -446,7 +517,7 @@ export class AttackRunner {
       h: cfg.h ?? 40,
       vx: cfg.vx ?? 0,
       vy: cfg.vy ?? 0,
-      color: cfg.color ?? 'white', // white, blue, orange, green
+      color: cfg.color ?? 'white',
       orientation: cfg.orientation ?? 'vertical',
       life: cfg.life ?? 12,
       age: 0,
@@ -454,6 +525,133 @@ export class AttackRunner {
       waveFreq: cfg.waveFreq ?? 0,
       baseY: cfg.y,
       collected: false
+    });
+  }
+
+  spawnWaveBones(cfg) {
+    this.waveBones.push({
+      edge: cfg.edge ?? 'bottom', // bottom, top, left, right
+      startOffset: cfg.startOffset ?? 6,
+      count: cfg.count ?? 18,
+      spacing: cfg.spacing ?? 14,
+      thickness: cfg.thickness ?? 9,
+      baseLen: cfg.baseLen ?? 34,
+      amp: cfg.amp ?? 22,
+      freq: cfg.freq ?? 3.4,
+      waveSpeed: cfg.waveSpeed ?? 0.45,
+      phaseOffset: cfg.phaseOffset ?? 0,
+      driftSpeed: cfg.driftSpeed ?? 0,
+      color: cfg.color ?? 'white',
+      colorFn: cfg.colorFn ?? null,
+      warnTime: cfg.warnTime ?? 0.30,
+      fadeIn: cfg.fadeIn ?? 0.48,
+      life: cfg.life ?? 4.2,
+      age: 0
+    });
+  }
+
+  _evalWaveRects(wb, box) {
+    const easeIn = wb.fadeIn > 0 ? Math.min(1, wb.age / wb.fadeIn) : 1;
+    const fadeOut = wb.life - wb.age < 0.25 ? Math.max(0, (wb.life - wb.age) / 0.25) : 1;
+    const scale = easeIn * fadeOut;
+    const rects = [];
+    const bx = box?.x ?? 220;
+    const by = box?.y ?? 220;
+    const bw = box?.w ?? this.targetBoxW;
+    const bh = box?.h ?? this.targetBoxH;
+
+    for (let i = 0; i < wb.count; i++) {
+      const wave = Math.sin(wb.age * wb.freq - i * wb.waveSpeed + wb.phaseOffset);
+      const rawLen = Math.max(6, (wb.baseLen + wb.amp * wave) * scale);
+      const clr = typeof wb.colorFn === 'function' ? wb.colorFn(i, wb.age) : wb.color;
+      const drift = (wb.driftSpeed || 0) * wb.age;
+
+      if (wb.edge === 'bottom' || wb.edge === 'top') {
+        const x = bx + wb.startOffset + i * wb.spacing + drift;
+        const w = wb.thickness;
+        const h = rawLen;
+        const y = wb.edge === 'bottom' ? by + bh - h : by;
+        rects.push({ x, y, w, h, color: clr, orientation: 'vertical' });
+      } else {
+        const y = by + wb.startOffset + i * wb.spacing + drift;
+        const h = wb.thickness;
+        const w = rawLen;
+        const x = wb.edge === 'right' ? bx + bw - w : bx;
+        rects.push({ x, y, w, h, color: clr, orientation: 'horizontal' });
+      }
+    }
+    return rects;
+  }
+
+  spawnPendulum(cfg) {
+    this.pendulums.push({
+      pivotX: cfg.pivotX ?? 320,
+      pivotY: cfg.pivotY ?? 215,
+      length: cfg.length ?? 112,
+      maxAngle: cfg.maxAngle ?? 0.68,
+      freq: cfg.freq ?? 2.7,
+      phase: cfg.phase ?? 0,
+      thickness: cfg.thickness ?? 5,
+      bobRadius: cfg.bobRadius ?? 7.5,
+      invert: Boolean(cfg.invert),
+      color: cfg.color ?? 'white',
+      warnTime: cfg.warnTime ?? 0.50,
+      life: cfg.life ?? 5.5,
+      age: 0
+    });
+  }
+
+  _pendulumSegment(p) {
+    const ang = Math.sin(p.age * p.freq + p.phase) * p.maxAngle;
+    const dirSign = p.invert ? -1 : 1;
+    const tipX = p.pivotX + Math.sin(ang) * p.length;
+    const tipY = p.pivotY + Math.cos(ang) * p.length * dirSign;
+    return { ax: p.pivotX, ay: p.pivotY, bx: tipX, by: tipY, active: p.age >= p.warnTime };
+  }
+
+  spawnRicochet(cfg) {
+    this.ricochets.push({
+      x: cfg.x,
+      y: cfg.y,
+      vx: cfg.vx ?? 155,
+      vy: cfg.vy ?? 125,
+      radius: cfg.radius ?? 6.5,
+      bouncesLeft: cfg.bouncesLeft ?? 4,
+      color: cfg.color ?? 'white',
+      warnTime: cfg.warnTime ?? 0.22,
+      life: cfg.life ?? 6.0,
+      age: 0,
+      bounceFlash: 0
+    });
+  }
+
+  spawnPulseRing(cfg) {
+    this.pulseRings.push({
+      cx: cfg.cx ?? 320,
+      cy: cfg.cy ?? 308,
+      radius: cfg.radius ?? 14,
+      maxRadius: cfg.maxRadius ?? 185,
+      speed: cfg.speed ?? 90,
+      thickness: cfg.thickness ?? 6,
+      gapAngle: cfg.gapAngle ?? 0,
+      gapWidth: cfg.gapWidth ?? 1.25,
+      rotSpeed: cfg.rotSpeed ?? 0,
+      warnTime: cfg.warnTime ?? 0.32,
+      color: cfg.color ?? 'white',
+      age: 0
+    });
+  }
+
+  spawnCrumb(cfg) {
+    this.crumbs.push({
+      x: cfg.x,
+      y: cfg.y,
+      vx: cfg.vx ?? 0,
+      vy: cfg.vy ?? 0,
+      radius: cfg.radius ?? 6,
+      heal: cfg.heal ?? 5,
+      life: cfg.life ?? 4.0,
+      age: 0
     });
   }
 
@@ -634,22 +832,41 @@ export class AttackRunner {
             battleApi.setSoulMode?.(mode, gravity);
           },
           setBoxOffset: (ox, oy) => battleApi.setBoxOffset?.(ox, oy),
+          setBoxSize: (w, h) => battleApi.setBoxSize?.(w, h),
           addScreenShake: (amount) => battleApi.addScreenShake?.(amount),
           enterClimaxSleep: () => battleApi.enterClimaxSleep?.()
         }
       : NOOP_API;
 
-    if (this.blackoutFlash > 0) {
-      this.blackoutFlash = Math.max(0, this.blackoutFlash - dt);
+    if (this.blackoutFlash > 0) this.blackoutFlash = Math.max(0, this.blackoutFlash - dt);
+    if (this.grazeCooldown > 0) this.grazeCooldown = Math.max(0, this.grazeCooldown - dt);
+    if (this.fourthWallTimer > 0) this.fourthWallTimer = Math.max(0, this.fourthWallTimer - dt);
+    if (this.flipBannerTimer > 0) this.flipBannerTimer = Math.max(0, this.flipBannerTimer - dt);
+
+    // 180-deg Arena Flip Smooth Easing
+    if (this.flipDelayTimer > 0) {
+      this.flipDelayTimer -= stepDt;
+      if (this.flipDelayTimer <= 0) {
+        this.flipDelayTimer = 0;
+        this.arenaFlipTarget = this.flipPendingTarget;
+      }
     }
-    if (this.grazeCooldown > 0) {
-      this.grazeCooldown = Math.max(0, this.grazeCooldown - dt);
-    }
-    if (this.fourthWallTimer > 0) {
-      this.fourthWallTimer = Math.max(0, this.fourthWallTimer - dt);
+    const flipDiff = this.arenaFlipTarget - this.arenaFlip;
+    if (Math.abs(flipDiff) > 0.002) {
+      const step = Math.min(Math.abs(flipDiff), stepDt * 6.4);
+      this.arenaFlip += Math.sign(flipDiff) * step;
+    } else {
+      this.arenaFlip = this.arenaFlipTarget;
     }
 
-    // Dynamic moving & tilting Battle Box animation
+    // Wind Current update
+    if (this._windFn) {
+      const wv = this._windFn(this.elapsed, this.duration) || {};
+      this.windX = Number(wv.x) || 0;
+      this.windY = Number(wv.y) || 0;
+    }
+
+    // Dynamic Box Motion, Size Morphing & Tilting
     if (this._boxMotionFn) {
       const nextOffset = this._boxMotionFn(this.elapsed, this.duration);
       const nx = (nextOffset?.x ?? 0) || 0;
@@ -660,13 +877,23 @@ export class AttackRunner {
         battleApi?.setBoxOffset?.(this.boxOffsetX, this.boxOffsetY);
       }
     }
+    if (this._boxSizeFn) {
+      const sz = this._boxSizeFn(this.elapsed, this.duration) || {};
+      const nw = Math.max(118, Math.round(sz.w ?? this.targetBoxW));
+      const nh = Math.max(106, Math.round(sz.h ?? this.targetBoxH));
+      if (nw !== this.targetBoxW || nh !== this.targetBoxH) {
+        this.targetBoxW = nw;
+        this.targetBoxH = nh;
+        battleApi?.setBoxSize?.(nw, nh);
+      }
+    }
     if (this._boxTiltFn) {
       this.boxAngle = Number(this._boxTiltFn(this.elapsed, this.duration)) || 0;
     } else {
       this.boxAngle = 0;
     }
 
-    // Trigger scheduled timeline events
+    // Trigger scheduled events
     for (const ev of this.scheduled) {
       if (!ev.fired && this.elapsed >= ev.time) {
         ev.fired = true;
@@ -677,9 +904,7 @@ export class AttackRunner {
     // Update warnings
     for (let i = this.warnings.length - 1; i >= 0; i--) {
       this.warnings[i].timer -= stepDt;
-      if (this.warnings[i].timer <= 0) {
-        this.warnings.splice(i, 1);
-      }
+      if (this.warnings[i].timer <= 0) this.warnings.splice(i, 1);
     }
 
     // Update platforms
@@ -708,6 +933,90 @@ export class AttackRunner {
       }
     }
 
+    // Update Wave Bone arrays
+    for (let i = this.waveBones.length - 1; i >= 0; i--) {
+      const wb = this.waveBones[i];
+      wb.age += stepDt;
+      if (wb.age >= wb.life) this.waveBones.splice(i, 1);
+    }
+
+    // Update Pendulums
+    for (let i = this.pendulums.length - 1; i >= 0; i--) {
+      const p = this.pendulums[i];
+      p.age += stepDt;
+      if (p.age >= p.life) this.pendulums.splice(i, 1);
+    }
+
+    // Update Ricochets inside active Battle Box
+    const liveBox = battleApi?.box ?? {
+      x: 320 - this.targetBoxW / 2 + this.boxOffsetX,
+      y: 308 - this.targetBoxH / 2 + this.boxOffsetY,
+      w: this.targetBoxW,
+      h: this.targetBoxH
+    };
+    for (let i = this.ricochets.length - 1; i >= 0; i--) {
+      const rc = this.ricochets[i];
+      rc.age += stepDt;
+      if (rc.bounceFlash > 0) rc.bounceFlash = Math.max(0, rc.bounceFlash - dt);
+      rc.x += rc.vx * stepDt;
+      rc.y += rc.vy * stepDt;
+      if (rc.bouncesLeft > 0) {
+        const minX = liveBox.x + rc.radius + 3;
+        const maxX = liveBox.x + liveBox.w - rc.radius - 3;
+        const minY = liveBox.y + rc.radius + 3;
+        const maxY = liveBox.y + liveBox.h - rc.radius - 3;
+        if (rc.x <= minX && rc.vx < 0) {
+          rc.x = minX;
+          rc.vx = Math.abs(rc.vx);
+          rc.bouncesLeft -= 1;
+          rc.bounceFlash = 0.14;
+        } else if (rc.x >= maxX && rc.vx > 0) {
+          rc.x = maxX;
+          rc.vx = -Math.abs(rc.vx);
+          rc.bouncesLeft -= 1;
+          rc.bounceFlash = 0.14;
+        }
+        if (rc.y <= minY && rc.vy < 0) {
+          rc.y = minY;
+          rc.vy = Math.abs(rc.vy);
+          rc.bouncesLeft -= 1;
+          rc.bounceFlash = 0.14;
+        } else if (rc.y >= maxY && rc.vy > 0) {
+          rc.y = maxY;
+          rc.vy = -Math.abs(rc.vy);
+          rc.bouncesLeft -= 1;
+          rc.bounceFlash = 0.14;
+        }
+      }
+      if (rc.age >= rc.life || rc.x < -120 || rc.x > 760 || rc.y < -120 || rc.y > 600) {
+        this.ricochets.splice(i, 1);
+      }
+    }
+
+    // Update Pulse Rings
+    for (let i = this.pulseRings.length - 1; i >= 0; i--) {
+      const pr = this.pulseRings[i];
+      pr.age += stepDt;
+      if (pr.age >= (pr.warnTime ?? 0.32)) {
+        pr.radius += pr.speed * stepDt;
+        pr.gapAngle += pr.rotSpeed * stepDt;
+      }
+      if (pr.radius >= pr.maxRadius) {
+        this.pulseRings.splice(i, 1);
+      }
+    }
+
+    // Update Heal Crumbs
+    for (let i = this.crumbs.length - 1; i >= 0; i--) {
+      const cr = this.crumbs[i];
+      cr.age += stepDt;
+      cr.x += cr.vx * stepDt;
+      cr.y += cr.vy * stepDt;
+      if (cr.x < liveBox.x + 10 || cr.x > liveBox.x + liveBox.w - 10) cr.vx *= -1;
+      if (cr.y < liveBox.y + 10 || cr.y > liveBox.y + liveBox.h - 10) cr.vy *= -1;
+      if (cr.age >= cr.life) this.crumbs.splice(i, 1);
+    }
+
     // Update rotating bone wheels
     for (let i = this.wheels.length - 1; i >= 0; i--) {
       const w = this.wheels[i];
@@ -717,13 +1026,7 @@ export class AttackRunner {
       w.baseY += w.vy * stepDt;
       w.x = w.baseX + (w.waveAmpX ? Math.sin(w.age * w.waveFreqX) * w.waveAmpX : 0);
       w.y = w.baseY + (w.waveAmpY ? Math.sin(w.age * w.waveFreqY) * w.waveAmpY : 0);
-      if (
-        w.age >= w.life ||
-        w.x + w.radius < -160 ||
-        w.x - w.radius > 800 ||
-        w.y + w.radius < -160 ||
-        w.y - w.radius > 640
-      ) {
+      if (w.age >= w.life || w.x + w.radius < -160 || w.x - w.radius > 800 || w.y + w.radius < -160 || w.y - w.radius > 640) {
         this.wheels.splice(i, 1);
       }
     }
@@ -734,15 +1037,7 @@ export class AttackRunner {
       sp.age += stepDt;
       sp.x += sp.vx * stepDt;
       sp.y += sp.vy * stepDt;
-      if (
-        sp.blocked ||
-        sp.hit ||
-        sp.age >= sp.life ||
-        sp.x < -120 ||
-        sp.x > 760 ||
-        sp.y < -120 ||
-        sp.y > 600
-      ) {
+      if (sp.blocked || sp.hit || sp.age >= sp.life || sp.x < -120 || sp.x > 760 || sp.y < -120 || sp.y > 600) {
         this.spears.splice(i, 1);
       }
     }
@@ -759,7 +1054,7 @@ export class AttackRunner {
       }
     }
 
-    // Update player Yellow SOUL shots & check collisions vs destructibles / charged vaporize
+    // Update Yellow shots
     for (let si = this.shots.length - 1; si >= 0; si--) {
       const sh = this.shots[si];
       sh.age += stepDt;
@@ -795,7 +1090,6 @@ export class AttackRunner {
         if (consumed) break;
       }
 
-      // Charged Big Shot can also vaporize small non-green bones in its path
       if (!consumed && sh.charged) {
         for (let bi = this.bones.length - 1; bi >= 0; bi--) {
           const b = this.bones[bi];
@@ -823,11 +1117,10 @@ export class AttackRunner {
       }
     }
 
-    // Update Gaster Blasters
+    // Update Blasters
     for (let i = this.blasters.length - 1; i >= 0; i--) {
       const gb = this.blasters[i];
       gb.age += stepDt;
-
       const arriveT = Math.min(1, gb.age / 0.28);
       const ease = 1 - Math.pow(1 - arriveT, 3);
       gb.x = gb.x + (gb.targetX - gb.x) * Math.min(1, stepDt * 14);
@@ -881,6 +1174,10 @@ export class AttackRunner {
         this.boxOffsetY = 0;
         battleApi?.setBoxOffset?.(0, 0);
       }
+      this.windX = 0;
+      this.windY = 0;
+      this.arenaFlip = 0;
+      this.arenaFlipTarget = 0;
       this.boxAngle = 0;
       this.finished = true;
     }
@@ -900,15 +1197,12 @@ export class AttackRunner {
     let blocked = 0;
     let nearHazard = false;
 
-    // 1. Bones
+    // 1. Standard Bones
     for (const b of this.bones) {
       if (b.collected) continue;
       const dist = distPointToBox(sx, sy, b.x, b.y, b.w, b.h);
-      if (b.color !== 'green' && dist <= 20) {
-        nearHazard = true;
-      }
+      if (b.color !== 'green' && dist <= 20) nearHazard = true;
       if (dist >= r) continue;
-
       if (b.color === 'green') {
         b.collected = true;
         healed += 4;
@@ -917,7 +1211,63 @@ export class AttackRunner {
       }
     }
 
-    // 2. Gaster Blaster beams
+    // 2. Waving Bones
+    for (const wb of this.waveBones) {
+      if ((wb.warnTime ?? 0.30) > 0 && wb.age < (wb.warnTime ?? 0.30)) continue;
+      const rects = this._evalWaveRects(wb, box);
+      for (const rect of rects) {
+        const dist = distPointToBox(sx, sy, rect.x, rect.y, rect.w, rect.h);
+        if (rect.color !== 'green' && dist <= 18) nearHazard = true;
+        if (dist < r && colorHitsSoul(rect.color, moving)) {
+          hit = true;
+        }
+      }
+    }
+
+    // 3. Swinging Pendulums
+    for (const p of this.pendulums) {
+      const seg = this._pendulumSegment(p);
+      if (!seg.active) continue;
+      const rodDist = distPointToSegment(sx, sy, seg.ax, seg.ay, seg.bx, seg.by) - p.thickness * 0.5;
+      const tipDist = Math.hypot(sx - seg.bx, sy - seg.by) - p.bobRadius;
+      const dist = Math.min(rodDist, tipDist);
+      if (dist <= 18) nearHazard = true;
+      if (dist < r && colorHitsSoul(p.color, moving)) hit = true;
+    }
+
+    // 4. Bouncing Ricochets
+    for (const rc of this.ricochets) {
+      if (rc.age < rc.warnTime) continue;
+      const dist = Math.hypot(sx - rc.x, sy - rc.y) - rc.radius;
+      if (dist <= 18) nearHazard = true;
+      if (dist < r && colorHitsSoul(rc.color, moving)) hit = true;
+    }
+
+    // 5. Expanding Pulse Rings
+    for (const pr of this.pulseRings) {
+      if ((pr.warnTime ?? 0.32) > 0 && pr.age < (pr.warnTime ?? 0.32)) continue;
+      const centerDist = Math.hypot(sx - pr.cx, sy - pr.cy);
+      const radialDist = Math.abs(centerDist - pr.radius) - pr.thickness * 0.5;
+      if (radialDist > 20) continue;
+      const ang = Math.atan2(sy - pr.cy, sx - pr.cx);
+      const diff = Math.abs(Math.atan2(Math.sin(ang - pr.gapAngle), Math.cos(ang - pr.gapAngle)));
+      const inGap = diff <= pr.gapWidth * 0.5;
+      if (!inGap && radialDist <= 18) nearHazard = true;
+      if (!inGap && radialDist < r && colorHitsSoul(pr.color, moving)) {
+        hit = true;
+      }
+    }
+
+    // 6. Heal Crumbs (from Burnt Pan)
+    for (let i = this.crumbs.length - 1; i >= 0; i--) {
+      const cr = this.crumbs[i];
+      if (Math.hypot(sx - cr.x, sy - cr.y) < cr.radius + r + 2) {
+        healed += cr.heal;
+        this.crumbs.splice(i, 1);
+      }
+    }
+
+    // 7. Blaster Beams
     for (const gb of this.blasters) {
       if (!gb.beamActive) continue;
       const dirX = -Math.sin(gb.angle);
@@ -929,21 +1279,16 @@ export class AttackRunner {
       const proj = dx * dirX + dy * dirY;
       if (proj >= -10 && proj <= 900) {
         const perp = Math.abs(dx * -dirY + dy * dirX);
-        if (perp < gb.beamHalfWidth + 20) {
-          nearHazard = true;
-        }
-        if (proj >= 0 && perp < gb.beamHalfWidth + r - 2) {
-          hit = true;
-        }
+        if (perp < gb.beamHalfWidth + 20) nearHazard = true;
+        if (proj >= 0 && perp < gb.beamHalfWidth + r - 2) hit = true;
       }
     }
 
-    // 3. Rotating Bone Wheels (hub + spoke segment checks)
+    // 8. Bone Wheels
     for (const w of this.wheels) {
       const centerDist = Math.hypot(sx - w.x, sy - w.y);
       if (centerDist > w.radius + 22) continue;
-
-      let minDist = centerDist - 5; // hub radius ~5px
+      let minDist = centerDist - 5;
       for (let k = 0; k < w.spokes; k++) {
         const theta = w.angle + (k * Math.PI * 2) / w.spokes;
         const tipX = w.x + Math.cos(theta) * w.radius;
@@ -951,16 +1296,11 @@ export class AttackRunner {
         const segDist = distPointToSegment(sx, sy, w.x, w.y, tipX, tipY) - 2.6;
         if (segDist < minDist) minDist = segDist;
       }
-
-      if (w.color !== 'green' && minDist <= 20) {
-        nearHazard = true;
-      }
-      if (minDist < r && colorHitsSoul(w.color, moving)) {
-        hit = true;
-      }
+      if (w.color !== 'green' && minDist <= 20) nearHazard = true;
+      if (minDist < r && colorHitsSoul(w.color, moving)) hit = true;
     }
 
-    // 4. Directional Spears (Green SOUL shield deflection + core contact)
+    // 9. Green Shield Spears
     for (const sp of this.spears) {
       if (sp.blocked || sp.hit) continue;
       const dist = Math.hypot(sp.x - sx, sp.y - sy);
@@ -968,9 +1308,7 @@ export class AttackRunner {
         sp.blocked = true;
         blocked += 1;
         audio.shieldBlock();
-        if (sp.color === 'green') {
-          healed += 4;
-        }
+        if (sp.color === 'green') healed += 4;
         continue;
       }
       if (dist <= 11) {
@@ -979,14 +1317,14 @@ export class AttackRunner {
       }
     }
 
-    // 5. Destructible yellow targets (contact hurts)
+    // 10. Destructible targets
     for (const d of this.destructibles) {
       const dist = distPointToBox(sx, sy, d.x, d.y, d.w, d.h);
       if (dist <= 20) nearHazard = true;
       if (dist < r) hit = true;
     }
 
-    // 6. Grazing reward
+    // 11. Grazing reward (shaves dash cooldown & boosts Style!)
     if (!hit && nearHazard && this.grazeCooldown <= 0) {
       grazed += 1;
       this.grazeCooldown = 0.16;
@@ -997,6 +1335,28 @@ export class AttackRunner {
   }
 
   renderInsideBox(ctx, box) {
+    // Wind Streaks inside box
+    if (Math.hypot(this.windX, this.windY) > 6) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(box.x + 2, box.y + 2, box.w - 4, box.h - 4);
+      ctx.clip();
+      const speed = Math.hypot(this.windX, this.windY);
+      const ux = this.windX / speed;
+      const uy = this.windY / speed;
+      ctx.strokeStyle = 'rgba(44, 232, 245, 0.24)';
+      ctx.lineWidth = 1.5;
+      for (let i = 0; i < 8; i++) {
+        const rx = ((box.x + 20 + i * 37 + this.elapsed * this.windX * 1.6) % box.w + box.w) % box.w + box.x;
+        const ry = ((box.y + 18 + i * 29 + this.elapsed * this.windY * 1.6) % box.h + box.h) % box.h + box.y;
+        ctx.beginPath();
+        ctx.moveTo(rx, ry);
+        ctx.lineTo(rx - ux * 16, ry - uy * 16);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
     // Warnings inside the box
     for (const w of this.warnings) {
       const blink = Math.floor(w.timer * 18) % 2 === 0;
@@ -1026,13 +1386,12 @@ export class AttackRunner {
       ctx.restore();
     }
 
-    // Hazards & Yellow shots clipped cleanly inside battle box
     ctx.save();
     ctx.beginPath();
     ctx.rect(box.x + 2, box.y + 2, box.w - 4, box.h - 4);
     ctx.clip();
 
-    // Purple SOUL 3-line glowing silk web rails
+    // Purple 3-line silk web rails
     if (this.currentSoulMode === 'purple' || box.webActive) {
       const rails = this.getWebLines(box);
       const pulse = 0.65 + 0.35 * Math.sin(this.elapsed * 9);
@@ -1042,28 +1401,142 @@ export class AttackRunner {
         ctx.fillRect(Math.round(box.x + 3), yInt - 2, Math.round(box.w - 6), 5);
         ctx.fillStyle = '#e879f9';
         ctx.fillRect(Math.round(box.x + 3), yInt - 1, Math.round(box.w - 6), 2);
-        // Anchor beads at edges
         ctx.fillStyle = '#fae8ff';
         ctx.fillRect(Math.round(box.x + 5), yInt - 2, 4, 4);
         ctx.fillRect(Math.round(box.x + box.w - 9), yInt - 2, 4, 4);
       }
     }
 
+    // Waving Bones
+    for (const wb of this.waveBones) {
+      const rects = this._evalWaveRects(wb, box);
+      const isTelegraph = (wb.warnTime ?? 0.30) > 0 && wb.age < (wb.warnTime ?? 0.30);
+      if (isTelegraph) {
+        ctx.save();
+        ctx.globalAlpha = 0.42;
+      }
+      for (const rect of rects) {
+        drawBone(ctx, rect.x, rect.y, rect.w, rect.h, rect.color, rect.orientation);
+      }
+      if (isTelegraph) ctx.restore();
+    }
+
+    // Standard Bones
     for (const b of this.bones) {
       if (!b.collected) {
         drawBone(ctx, b.x, b.y, b.w, b.h, b.color, b.orientation);
       }
     }
 
+    // Expanding Pulse Rings
+    for (const pr of this.pulseRings) {
+      const col =
+        pr.color === 'cyan'
+          ? '#2ce8f5'
+          : pr.color === 'orange'
+            ? '#ffa024'
+            : pr.color === 'blue'
+              ? '#3b82f6'
+              : '#ffffff';
+      const startA = pr.gapAngle + pr.gapWidth * 0.5;
+      const endA = pr.gapAngle + Math.PI * 2 - pr.gapWidth * 0.5;
+      const isTele = (pr.warnTime ?? 0.32) > 0 && pr.age < (pr.warnTime ?? 0.32);
+      ctx.save();
+      if (isTele) {
+        ctx.globalAlpha = 0.44;
+        ctx.setLineDash([4, 4]);
+      }
+      ctx.strokeStyle = col;
+      ctx.lineWidth = pr.thickness;
+      ctx.beginPath();
+      ctx.arc(pr.cx, pr.cy, Math.max(2, pr.radius), startA, endA);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      // Crisp bright gap gate ticks
+      ctx.fillStyle = '#ffef3f';
+      for (const ga of [startA, endA]) {
+        ctx.fillRect(
+          Math.round(pr.cx + Math.cos(ga) * pr.radius - 3),
+          Math.round(pr.cy + Math.sin(ga) * pr.radius - 3),
+          6,
+          6
+        );
+      }
+      ctx.restore();
+    }
+
+    // Swinging Pendulums
+    for (const p of this.pendulums) {
+      const seg = this._pendulumSegment(p);
+      ctx.save();
+      if (!seg.active) {
+        ctx.globalAlpha = 0.42;
+        ctx.setLineDash([4, 4]);
+      }
+      ctx.strokeStyle = p.color === 'orange' ? '#ffa024' : p.color === 'blue' ? '#38bdf8' : '#e2e8f0';
+      ctx.lineWidth = p.thickness;
+      ctx.beginPath();
+      ctx.moveTo(seg.ax, seg.ay);
+      ctx.lineTo(seg.bx, seg.by);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(seg.bx, seg.by, p.bobRadius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#07070c';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Ricocheting Diamond Shards
+    for (const rc of this.ricochets) {
+      const r = rc.radius;
+      const clr =
+        rc.bounceFlash > 0
+          ? '#ffef3f'
+          : rc.color === 'orange'
+            ? '#ffa024'
+            : rc.color === 'blue'
+              ? '#38bdf8'
+              : '#ffffff';
+      ctx.save();
+      if (rc.age < rc.warnTime) ctx.globalAlpha = 0.45;
+      ctx.fillStyle = clr;
+      ctx.beginPath();
+      ctx.moveTo(rc.x, rc.y - r);
+      ctx.lineTo(rc.x + r, rc.y);
+      ctx.lineTo(rc.x, rc.y + r);
+      ctx.lineTo(rc.x - r, rc.y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#07070c';
+      ctx.fillRect(Math.round(rc.x - 2), Math.round(rc.y - 2), 4, 4);
+      ctx.restore();
+    }
+
+    // Heal Crumbs
+    for (const cr of this.crumbs) {
+      ctx.save();
+      const pulse = 1 + Math.sin(this.elapsed * 10 + cr.x) * 0.15;
+      ctx.fillStyle = '#4ade80';
+      ctx.fillRect(Math.round(cr.x - 5 * pulse), Math.round(cr.y - 5 * pulse), Math.round(10 * pulse), Math.round(10 * pulse));
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(Math.round(cr.x - 2), Math.round(cr.y - 2), 4, 4);
+      ctx.restore();
+    }
+
+    // Wheels
     for (const w of this.wheels) {
       drawBoneWheel(ctx, w.x, w.y, w.radius, w.angle, w.spokes, w.color);
     }
 
+    // Destructible yellow targets
     for (const d of this.destructibles) {
       const tint = d.flashTimer > 0 ? 'white' : (d.color || 'yellow');
       drawBone(ctx, d.x, d.y, d.w, d.h, tint, d.orientation);
       if (d.hp < d.maxHp || d.maxHp > 1) {
-        // Cracked target notch & HP indicator for multi-HP blocks
         ctx.save();
         ctx.strokeStyle = '#1a1200';
         ctx.lineWidth = 2;
@@ -1083,6 +1556,7 @@ export class AttackRunner {
       }
     }
 
+    // Player Yellow Shots
     for (const sh of this.shots) {
       ctx.save();
       if (sh.charged) {
@@ -1103,36 +1577,24 @@ export class AttackRunner {
   }
 
   renderOverlay(ctx) {
-    // Incoming Green SOUL spears render above box border so players read them outside the box
     for (const sp of this.spears) {
       if (!sp.blocked && !sp.hit) {
         drawSpear(ctx, sp.x, sp.y, sp.dir, sp.color);
       }
     }
 
-    // Gaster Blasters render above the Battle Box border
     for (const gb of this.blasters) {
       const chargeRatio = gb.beamActive ? 1 : Math.min(1, gb.age / gb.chargeTime);
-      drawGasterBlaster(
-        ctx,
-        gb.x,
-        gb.y,
-        gb.angle,
-        gb.scale,
-        gb.jawOpen,
-        chargeRatio,
-        gb.beamActive,
-        850
-      );
+      drawGasterBlaster(ctx, gb.x, gb.y, gb.angle, gb.scale, gb.jawOpen, chargeRatio, gb.beamActive, 850);
     }
 
     if (this.fourthWallTimer > 0 && this.fourthWallText) {
-      const jitterX = Math.floor(Math.sin(this.elapsed * 42) * 2);
+      const jitterX = Math.floor(Math.sin(this.elapsed * 32) * 1.5);
       ctx.save();
       ctx.globalAlpha = Math.min(1, this.fourthWallTimer * 1.4);
-      ctx.fillStyle = 'rgba(18, 6, 30, 0.9)';
+      ctx.fillStyle = 'rgba(18, 8, 28, 0.9)';
       ctx.fillRect(190 + jitterX, 46, 304, 20);
-      ctx.strokeStyle = Math.floor(this.elapsed * 16) % 2 === 0 ? '#c084fc' : '#ffef3f';
+      ctx.strokeStyle = Math.floor(this.elapsed * 14) % 2 === 0 ? '#c084fc' : '#ffef3f';
       ctx.lineWidth = 1.5;
       ctx.strokeRect(190 + jitterX, 46, 304, 20);
       ctx.fillStyle = '#f3e8ff';
@@ -1196,13 +1658,13 @@ function scheduleCrackedRow(a, opts, timeSec, cfg = {}) {
   });
 }
 
-// --- 15 ATTACK BUILDERS ---
+// --- 24 DISTINCT ATTACK PATTERNS ---
 
 const ATTACK_BUILDERS = {
-  // 0. Phase 1: Harder Opening Bad Time (fast slam -> 8-slice bone tunnel -> 5-blaster barrage)
+  // 0. Phase 1: Opening Act (Slam -> Gentle Waving Bone Tide -> Corner Blasters)
   openingBadTime(a, opts) {
-    a.targetBoxW = 220;
-    a.targetBoxH = 165;
+    a.targetBoxW = 240;
+    a.targetBoxH = 166;
     a.initialSoulMode = 'blue';
     a.initialGravity = 'down';
     a.duration = 9.8;
@@ -1217,213 +1679,184 @@ const ATTACK_BUILDERS = {
 
     a._at(0.14, (_, api) => {
       api.slamSoul('down');
-      a.spawnWarning({ x: L + 3, y: B - 28, w: a.targetBoxW - 6, h: 25, duration: 0.60, label: '!' });
+      a.spawnWarning({ x: L + 4, y: B - 28, w: a.targetBoxW - 8, h: 24, duration: 0.60, label: '!' });
     });
-
     a._at(0.76, () => {
       for (let bx = L + 6; bx < R - 10; bx += 14) {
-        a.spawnBone({ x: bx, y: B - 25, w: 9, h: 25, vx: 0, vy: 0, life: 0.25 });
+        a.spawnBone({ x: bx, y: B - 24, w: 9, h: 24, life: 0.25 });
       }
     });
 
-    a._at(1.60, (_, api) => {
+    // Switch Red -> Flowing bottom bone wave tide while weaving between gaps
+    a._at(1.65, (_, api) => {
       api.setSoulMode('red');
-    });
-
-    const slices = a.isHard ? 7 : 6;
-    const stepT = a.isHard ? 0.46 : 0.56;
-    const boneVx = a.isNightmare ? -175 : a.isHard ? -160 : -142;
-    const gapHalf = a.isHard ? 29 : 31;
-    const wavePattern = [0, 1, 2, 1, 0, 1, 2, 1];
-    for (let i = 0; i < slices; i++) {
-      const t = 1.70 + i * stepT;
-      const gapY = T + 44 + wavePattern[i % wavePattern.length] * 32;
-      a._at(t, () => {
-        a.spawnBone({ x: R + 8, y: T, w: 10, h: Math.max(8, gapY - gapHalf - T), vx: boneVx, vy: 0 });
-        a.spawnBone({ x: R + 8, y: gapY + gapHalf, w: 10, h: Math.max(8, B - (gapY + gapHalf)), vx: boneVx, vy: 0 });
+      a.spawnWaveBones({
+        edge: 'bottom',
+        startOffset: 6,
+        count: 17,
+        spacing: 13.5,
+        baseLen: 46,
+        amp: 26,
+        freq: 3.4,
+        waveSpeed: 0.48,
+        color: 'white',
+        life: 3.8
       });
-    }
+    });
 
     a._at(5.65, (_, api) => {
-      const sx = api.soul.x;
-      const sy = api.soul.y;
-      a.spawnBlaster({ startX: CX - 270, startY: CY - 230, x: CX - 165, y: CY - 140, angle: aimAngleTo(CX - 165, CY - 140, sx, sy), chargeTime: ch(0.76), fireTime: 0.42 });
-      a.spawnBlaster({ startX: CX + 270, startY: CY - 230, x: CX + 165, y: CY - 140, angle: aimAngleTo(CX + 165, CY - 140, sx, sy), chargeTime: ch(0.76), fireTime: 0.42 });
+      a.spawnBlaster({ startX: CX - 270, startY: CY - 220, x: CX - 165, y: CY - 140, angle: aimAngleTo(CX - 165, CY - 140, api.soul.x, api.soul.y), chargeTime: ch(0.76), fireTime: 0.42 });
+      a.spawnBlaster({ startX: CX + 270, startY: CY - 220, x: CX + 165, y: CY - 140, angle: aimAngleTo(CX + 165, CY - 140, api.soul.x, api.soul.y), chargeTime: ch(0.76), fireTime: 0.42 });
     });
-
-    a._at(6.75, (_, api) => {
-      const sx = api.soul.x;
-      const sy = api.soul.y;
-      a.spawnBlaster({ startX: CX - 290, startY: CY, x: CX - 185, y: CY, angle: aimAngleTo(CX - 185, CY, sx, sy), chargeTime: ch(0.72), fireTime: 0.42 });
-      a.spawnBlaster({ startX: CX + 290, startY: CY, x: CX + 185, y: CY, angle: aimAngleTo(CX + 185, CY, sx, sy), chargeTime: ch(0.72), fireTime: 0.42 });
+    a._at(7.20, (_, api) => {
+      a.spawnBlaster({ startX: L - 150, startY: CY, x: L - 72, y: CY, angle: aimAngleTo(L - 72, CY, api.soul.x, api.soul.y), chargeTime: ch(0.74), fireTime: 0.42 });
     });
-
-    if (a.isHard) {
-      a._at(7.55, (_, api) => {
-        const sx = api.soul.x;
-        const sy = api.soul.y;
-        a.spawnBlaster({ startX: L - 150, startY: B + 120, x: L - 56, y: B + 42, angle: aimAngleTo(L - 56, B + 42, sx, sy), chargeTime: ch(0.74), fireTime: 0.40 });
-      });
-    }
-
-    a._at(8.25, () => {
-      a.spawnBlaster({ startX: CX, startY: T - 170, x: CX, y: T - 70, angle: 0, scale: 1.08, chargeTime: ch(0.72), fireTime: 0.44 });
+    a._at(8.35, () => {
+      a.spawnBlaster({ startX: CX, startY: T - 170, x: CX, y: T - 70, angle: 0, scale: 1.05, chargeTime: ch(0.72), fireTime: 0.44 });
     });
   },
 
-  // 1. Phase 1: Bidirectional Blue Stop Signs, Orange Sweeps & Upper Blaster
+  // 1. Phase 1: Bone Tide (Opposing Wave Ocean + Blue/Orange Color Crests)
   blueStopSigns(a, opts) {
-    a.targetBoxW = 290;
-    a.targetBoxH = 140;
-    a.initialSoulMode = 'blue';
+    a.targetBoxW = 300;
+    a.targetBoxH = 162;
+    a.initialSoulMode = 'red';
     a.initialGravity = 'down';
     a.duration = 10.2;
 
     const L = a.boxLeft(opts);
     const R = a.boxRight(opts);
     const T = a.boxTop(opts);
-    const B = a.boxBottom(opts);
-    const spdBoost = a.isNightmare ? 24 : a.isHard ? 14 : 0;
+    const spdBoost = a.isNightmare ? 22 : a.isHard ? 12 : 0;
 
-    const sequence = [
-      { t: 0.30, side: 'right', color: 'white', h: 27, spd: 170 + spdBoost },
-      { t: 1.15, side: 'right', color: 'blue', h: 116, spd: 185 + spdBoost },
-      { t: 3.10, side: 'left', color: 'white', h: 27, spd: 172 + spdBoost },
-      { t: 3.85, side: 'right', color: 'orange', h: 116, spd: 176 + spdBoost },
-      { t: 5.95, side: 'left', color: 'orange', h: 116, spd: 176 + spdBoost },
-      { t: 7.05, side: 'right', color: 'blue', h: 116, spd: 182 + spdBoost },
-      { t: 8.15, side: 'right', color: 'white', h: 27, spd: 184 + spdBoost },
-      ...(a.isHard ? [{ t: 8.85, side: 'right', color: 'orange', h: 116, spd: 188 + spdBoost }] : [])
+    a._at(0.25, () => {
+      a.spawnWaveBones({
+        edge: 'bottom',
+        startOffset: 6,
+        count: 21,
+        spacing: 13.8,
+        baseLen: 36,
+        amp: 20,
+        freq: 3.1,
+        waveSpeed: 0.44,
+        color: 'white',
+        life: 8.2
+      });
+      a.spawnWaveBones({
+        edge: 'top',
+        startOffset: 6,
+        count: 21,
+        spacing: 13.8,
+        baseLen: 34,
+        amp: 18,
+        freq: 3.1,
+        waveSpeed: 0.44,
+        phaseOffset: Math.PI,
+        color: 'white',
+        life: 8.2
+      });
+    });
+
+    const gates = [
+      { t: 1.40, side: 'right', color: 'blue', spd: 170 + spdBoost },
+      { t: 3.30, side: 'left', color: 'orange', spd: 172 + spdBoost },
+      { t: 5.20, side: 'right', color: 'orange', spd: 175 + spdBoost },
+      { t: 7.05, side: 'left', color: 'blue', spd: 178 + spdBoost }
     ];
-
-    for (const s of sequence) {
-      a._at(s.t, () => {
-        const fromLeft = s.side === 'left';
+    for (const g of gates) {
+      a._at(g.t, () => {
+        const fromLeft = g.side === 'left';
         a.spawnBone({
-          x: fromLeft ? L - 16 : R + 12,
-          y: B - s.h,
+          x: fromLeft ? L - 14 : R + 10,
+          y: T + 6,
           w: 11,
-          h: s.h,
-          vx: fromLeft ? s.spd : -s.spd,
-          vy: 0,
-          color: s.color
+          h: a.targetBoxH - 12,
+          vx: fromLeft ? g.spd : -g.spd,
+          color: g.color
         });
       });
     }
-
-    // Mid-pattern upper-lane blaster: stay low between color gates
-    a._at(4.90, () => {
-      a.spawnBlaster({
-        startX: L - 150,
-        startY: T + 26,
-        x: L - 72,
-        y: T + 26,
-        angle: -Math.PI / 2,
-        scale: 0.85,
-        chargeTime: a.diffCharge(0.76),
-        fireTime: 0.42
-      });
-    });
   },
 
-  // 2. Phase 1: Platform Peril
+  // 2. Phase 1: Pendulum Drift (Floating Decks & Ceiling Swinging Bone Pendulums)
   platformPeril(a, opts) {
     a.targetBoxW = 340;
-    a.targetBoxH = 160;
+    a.targetBoxH = 166;
     a.initialSoulMode = 'blue';
     a.initialGravity = 'down';
-    a.duration = 10.8;
+    a.duration = 10.6;
 
     const L = a.boxLeft(opts);
     const R = a.boxRight(opts);
     const T = a.boxTop(opts);
     const B = a.boxBottom(opts);
-    const lowDeck = B - 46;
-    const highDeck = B - 76;
-    const ch = a.diffCharge.bind(a);
+    const CX = a.boxCenterX(opts);
+    const lowDeck = B - 48;
+    const highDeck = B - 78;
 
     a._at(0.0, () => {
-      a.spawnPlatform({ x: L + 90, y: lowDeck, w: 135, h: 8, vx: 0, vy: 0, life: 2.6 });
-      a.spawnWarning({ x: L + 3, y: B - 22, w: a.targetBoxW - 6, h: 19, duration: 0.65, label: 'FLOOR' });
+      a.spawnPlatform({ x: CX - 75, y: lowDeck, w: 150, h: 8, vx: 0, vy: 0, life: 2.5 });
+      a.spawnWarning({ x: L + 3, y: B - 22, w: a.targetBoxW - 6, h: 19, duration: 0.65, label: 'TIDE!' });
     });
 
-    for (let t = 0.68; t < 10.1; t += 0.85) {
-      a._at(t, () => {
-        for (let bx = L + 6; bx < R - 8; bx += 16) {
-          a.spawnBone({ x: bx, y: B - 20, w: 10, h: 20, vx: 0, vy: 0, life: 0.90 });
-        }
-      });
-    }
-
-    const deckHeights = [lowDeck, highDeck, lowDeck, lowDeck, highDeck, lowDeck, highDeck, lowDeck];
-    deckHeights.forEach((py, i) => {
-      const t = 0.35 + i * 1.05;
-      a._at(t, () => {
-        a.spawnPlatform({
-          x: R + 4,
-          y: py,
-          w: a.isHard ? 74 : 78,
-          h: 8,
-          vx: -102,
-          life: 5.5
-        });
+    a._at(0.68, () => {
+      a.spawnWaveBones({
+        edge: 'bottom',
+        startOffset: 6,
+        count: 24,
+        spacing: 13.8,
+        baseLen: 18,
+        amp: 6,
+        freq: 3.0,
+        waveSpeed: 0.4,
+        color: 'white',
+        life: 9.6
       });
     });
 
-    a._at(8.3, () => {
-      a.spawnPlatform({ x: L + 90, y: lowDeck, w: 150, h: 8, vx: 0, vy: 0, life: 2.7 });
+    [lowDeck, highDeck, lowDeck, highDeck, lowDeck, highDeck, lowDeck].forEach((py, i) => {
+      a._at(0.45 + i * 1.15, () => {
+        a.spawnPlatform({ x: R + 4, y: py, w: 78, h: 8, vx: -98, life: 5.2 });
+      });
+    });
+    a._at(8.2, () => {
+      a.spawnPlatform({ x: CX - 80, y: lowDeck, w: 160, h: 8, vx: 0, vy: 0, life: 2.4 });
     });
 
-    a._at(1.50, () => {
-      a.spawnBone({ x: R + 10, y: lowDeck - 25, w: 10, h: 25, vx: -162, color: 'white' });
-    });
-    a._at(2.35, () => {
-      a.spawnBone({ x: R + 10, y: T, w: 11, h: 54, vx: -158, color: 'white' });
-    });
-    a._at(3.05, () => {
-      a.spawnBone({ x: R + 10, y: T, w: 11, h: a.targetBoxH - 22, vx: -164, color: 'blue' });
-    });
-    a._at(4.40, () => {
-      a.spawnBone({ x: R + 10, y: lowDeck - 26, w: 10, h: 26, vx: -165, color: 'white' });
-    });
-
-    a._at(5.40, () => {
-      a.spawnBlaster({
-        startX: R + 150,
-        startY: B - 38,
-        x: R + 75,
-        y: B - 38,
-        angle: Math.PI / 2,
-        scale: 0.82,
-        chargeTime: ch(0.76),
-        fireTime: 0.42
+    a._at(1.80, () => {
+      a.spawnPendulum({
+        pivotX: CX - 70,
+        pivotY: T,
+        length: 84,
+        maxAngle: 0.58,
+        freq: 2.3,
+        phase: 0,
+        color: 'white',
+        life: 4.5
+      });
+      a.spawnPendulum({
+        pivotX: CX + 72,
+        pivotY: T,
+        length: 84,
+        maxAngle: 0.58,
+        freq: 2.3,
+        phase: Math.PI,
+        color: 'white',
+        life: 4.5
       });
     });
 
-    a._at(6.95, () => {
-      a.spawnBlaster({
-        startX: L - 150,
-        startY: T + 42,
-        x: L - 75,
-        y: T + 42,
-        angle: -Math.PI / 2,
-        scale: 0.85,
-        chargeTime: ch(0.76),
-        fireTime: 0.42
-      });
+    a._at(6.50, () => {
+      a.spawnBlaster({ startX: R + 150, startY: T + 34, x: R + 74, y: T + 34, angle: Math.PI / 2, scale: 0.85, chargeTime: a.diffCharge(0.76), fireTime: 0.40 });
     });
-
-    a._at(8.40, () => {
-      a.spawnBone({ x: R + 10, y: T, w: 11, h: a.targetBoxH - 22, vx: -168, color: 'orange' });
-    });
-    a._at(9.10, () => {
-      a.spawnBone({ x: R + 10, y: lowDeck - 26, w: 10, h: 26, vx: -170, color: 'white' });
+    a._at(8.15, () => {
+      a.spawnBone({ x: R + 10, y: T, w: 11, h: a.targetBoxH - 22, vx: -165, color: 'orange' });
     });
   },
 
-  // 3. Phase 1: Blaster Carousel (Accelerating Ring, Wheels & X-Crossfire)
+  // 3. Phase 1: Ricochet Room (Bouncing Shards + Expanding Pulse Ring + Cross Blaster)
   blasterCarousel(a, opts) {
-    a.targetBoxW = 196;
+    a.targetBoxW = 216;
     a.targetBoxH = 190;
     a.initialSoulMode = 'red';
     a.initialGravity = 'down';
@@ -1431,57 +1864,45 @@ const ATTACK_BUILDERS = {
 
     const L = a.boxLeft(opts);
     const R = a.boxRight(opts);
+    const T = a.boxTop(opts);
+    const B = a.boxBottom(opts);
     const CX = a.boxCenterX(opts);
     const CY = a.boxCenterY(opts);
     const ch = a.diffCharge.bind(a);
 
-    a.setBoxMotion((t, dur) => {
-      const env = Math.min(1, t / 0.8) * Math.min(1, Math.max(0, (dur - 0.8 - t) / 0.8));
-      return {
-        x: Math.cos(t * 1.6) * 16 * env,
-        y: Math.sin(t * 1.6) * 12 * env
-      };
+    a._at(0.15, () => {
+      a.spawnWarning({ x: L + 8, y: T + 8, w: a.targetBoxW - 16, h: 22, duration: 0.55, color: '#38bdf8', label: 'RICOCHET' });
     });
 
-    const ringCount = a.isHard ? 10 : 8;
-    const stepRing = a.isHard ? 0.62 : 0.76;
-    for (let i = 0; i < ringCount; i++) {
-      const t = 0.40 + i * stepRing;
-      a._at(t, (_, api) => {
-        const theta = (i * Math.PI) / 4;
-        const bx = CX + Math.cos(theta) * 165;
-        const by = CY + Math.sin(theta) * 145;
-        a.spawnBlaster({
-          startX: bx + Math.cos(theta) * 110,
-          startY: by + Math.sin(theta) * 110,
-          x: bx,
-          y: by,
-          angle: aimAngleTo(bx, by, api.soul.x, api.soul.y),
-          scale: 0.90,
-          chargeTime: ch(0.72),
-          fireTime: 0.36
-        });
+    // Wall-bouncing diamond shards (spawn at corners cleanly away from center)
+    a._at(0.45, () => {
+      a.spawnRicochet({ x: L + 18, y: T + 18, vx: 135, vy: 115, bouncesLeft: 5, color: 'white', life: 4.4 });
+      a.spawnRicochet({ x: R - 18, y: B - 18, vx: -135, vy: -115, bouncesLeft: 5, color: 'white', life: 4.4 });
+    });
+
+    a._at(2.45, () => {
+      a.spawnPulseRing({ cx: CX, cy: CY, radius: 18, maxRadius: 145, speed: 84, gapAngle: 0, gapWidth: 1.35, rotSpeed: 0.65, color: 'cyan' });
+    });
+    a._at(4.35, () => {
+      a.spawnPulseRing({ cx: CX, cy: CY, radius: 18, maxRadius: 145, speed: 88, gapAngle: Math.PI, gapWidth: 1.35, rotSpeed: -0.65, color: 'white' });
+    });
+
+    if (a.isHard) {
+      a._at(5.15, () => {
+        a.spawnRicochet({ x: R - 18, y: T + 18, vx: -145, vy: 120, bouncesLeft: 4, color: 'orange', life: 3.8 });
       });
     }
 
-    // Sweeping outer bone wheels to break circular predictability
-    a._at(2.35, () => {
-      a.spawnWheel({ x: R + 38, y: CY - 50, vx: -125, radius: 22, vAngle: 2.8, spokes: 4, color: 'white' });
-    });
-    a._at(4.45, () => {
-      a.spawnWheel({ x: L - 38, y: CY + 50, vx: 125, radius: 22, vAngle: -2.8, spokes: a.isHard ? 5 : 4, color: 'blue' });
-    });
-
-    a._at(7.30, () => {
-      a.spawnBlaster({ startX: CX - 260, startY: CY - 34, x: CX - 165, y: CY - 34, angle: -Math.PI / 2, chargeTime: ch(0.72), fireTime: 0.44 });
-      a.spawnBlaster({ startX: CX + 34, startY: CY - 250, x: CX + 34, y: CY - 155, angle: 0, chargeTime: ch(0.72), fireTime: 0.44 });
+    a._at(6.90, () => {
+      a.spawnBlaster({ startX: CX - 260, startY: CY - 42, x: CX - 165, y: CY - 42, angle: -Math.PI / 2, chargeTime: ch(0.76), fireTime: 0.42 });
+      a.spawnBlaster({ startX: CX + 42, startY: CY - 250, x: CX + 42, y: CY - 155, angle: 0, chargeTime: ch(0.76), fireTime: 0.42 });
     });
   },
 
-  // 4. Phase 1: Four-Way Gravity Slam + Rapid Weave & Twin Snipers
+  // 4. Phase 1: Gravity Check (4-Wall Telekinesis + Box Compressing Inward)
   fourWaySlam(a, opts) {
-    a.targetBoxW = 185;
-    a.targetBoxH = 185;
+    a.targetBoxW = 205;
+    a.targetBoxH = 195;
     a.initialSoulMode = 'blue';
     a.initialGravity = 'down';
     a.duration = 9.8;
@@ -1493,11 +1914,18 @@ const ATTACK_BUILDERS = {
     const CX = a.boxCenterX(opts);
     const warnDur = a.isHard ? 0.58 : 0.65;
 
+    // Box gently shrinks vertically mid-turn after the 4 slams finish
+    a.setBoxSize((t) => {
+      if (t < 6.1) return { w: 205, h: 195 };
+      const k = Math.min(1, (t - 6.1) / 1.5);
+      return { w: Math.round(205 - k * 45), h: Math.round(195 - k * 45) };
+    });
+
     const slams = [
-      { t: 0.35, dir: 'down', warn: { x: L + 3, y: B - 28, w: 179, h: 25 } },
-      { t: 1.85, dir: 'left', warn: { x: L + 3, y: T + 3, w: 25, h: 179 } },
-      { t: 3.35, dir: 'up', warn: { x: L + 3, y: T + 3, w: 179, h: 25 } },
-      { t: 4.85, dir: 'right', warn: { x: R - 28, y: T + 3, w: 25, h: 179 } }
+      { t: 0.35, dir: 'down', warn: { x: L + 3, y: B - 28, w: 199, h: 25 } },
+      { t: 1.85, dir: 'left', warn: { x: L + 3, y: T + 3, w: 25, h: 189 } },
+      { t: 3.35, dir: 'up', warn: { x: L + 3, y: T + 3, w: 199, h: 25 } },
+      { t: 4.85, dir: 'right', warn: { x: R - 28, y: T + 3, w: 25, h: 189 } }
     ];
 
     for (const s of slams) {
@@ -1505,125 +1933,92 @@ const ATTACK_BUILDERS = {
         api.slamSoul(s.dir);
         a.spawnWarning({ ...s.warn, duration: warnDur, label: '!' });
       });
-
       a._at(s.t + warnDur + 0.02, () => {
         if (s.dir === 'down') {
-          for (let bx = L + 6; bx < R - 10; bx += 14) {
-            a.spawnBone({ x: bx, y: B - 25, w: 9, h: 25, life: 0.25 });
-          }
+          for (let bx = L + 6; bx < R - 10; bx += 14) a.spawnBone({ x: bx, y: B - 24, w: 9, h: 24, life: 0.25 });
         } else if (s.dir === 'up') {
-          for (let bx = L + 6; bx < R - 10; bx += 14) {
-            a.spawnBone({ x: bx, y: T, w: 9, h: 25, life: 0.25 });
-          }
+          for (let bx = L + 6; bx < R - 10; bx += 14) a.spawnBone({ x: bx, y: T, w: 9, h: 24, life: 0.25 });
         } else if (s.dir === 'left') {
-          for (let by = T + 6; by < B - 10; by += 14) {
-            a.spawnBone({ x: L, y: by, w: 25, h: 9, orientation: 'horizontal', life: 0.25 });
-          }
-        } else if (s.dir === 'right') {
-          for (let by = T + 6; by < B - 10; by += 14) {
-            a.spawnBone({ x: R - 25, y: by, w: 25, h: 9, orientation: 'horizontal', life: 0.25 });
-          }
+          for (let by = T + 6; by < B - 10; by += 14) a.spawnBone({ x: L, y: by, w: 24, h: 9, orientation: 'horizontal', life: 0.25 });
+        } else {
+          for (let by = T + 6; by < B - 10; by += 14) a.spawnBone({ x: R - 24, y: by, w: 24, h: 9, orientation: 'horizontal', life: 0.25 });
         }
       });
     }
 
-    // Bonus finale twist: settle down -> twin opposite sweeps + aimed corner snipers
-    a._at(6.50, (_, api) => {
-      api.slamSoul('down');
+    a._at(6.45, (_, api) => {
+      api.setSoulMode('red');
+      a.spawnRicochet({ x: L + 22, y: T + 22, vx: 130, vy: 110, bouncesLeft: 3, color: 'white', life: 3.2 });
     });
-    a._at(6.75, () => {
-      a.spawnBone({ x: R + 10, y: B - 25, w: 10, h: 25, vx: -172, color: 'white' });
-    });
-    if (a.isHard) {
-      a._at(7.55, () => {
-        a.spawnBone({ x: L - 16, y: B - 24, w: 10, h: 24, vx: 172, color: 'orange' });
-      });
-    }
-    a._at(8.15, (_, api) => {
-      a.spawnBlaster({
-        startX: CX - 220,
-        startY: T - 140,
-        x: CX - 135,
-        y: T - 60,
-        angle: aimAngleTo(CX - 135, T - 60, api.soul.x, api.soul.y),
-        scale: 0.92,
-        chargeTime: a.diffCharge(0.76),
-        fireTime: 0.42
-      });
+    a._at(7.90, (_, api) => {
+      a.spawnBlaster({ startX: CX - 220, startY: T - 140, x: CX - 135, y: T - 60, angle: aimAngleTo(CX - 135, T - 60, api.soul.x, api.soul.y), scale: 0.90, chargeTime: a.diffCharge(0.78), fireTime: 0.40 });
     });
   },
 
-  // 5. Phase 2: 3-Act Morphing Bone Corridor (Sine Tunnel -> Tilted Cross-Weave -> Outer Blaster Rails)
+  // 5. Phase 2: Upside-Down Shift (180-deg Smooth Camera Flip Inside Flowing Bone Wave)
   sineBoneTunnel(a, opts) {
-    a.targetBoxW = 250;
-    a.targetBoxH = 165;
+    a.targetBoxW = 260;
+    a.targetBoxH = 166;
     a.initialSoulMode = 'red';
     a.initialGravity = 'down';
-    a.duration = 9.8;
+    a.duration = 10.6;
 
     const L = a.boxLeft(opts);
     const R = a.boxRight(opts);
-    const T = a.boxTop(opts);
-    const B = a.boxBottom(opts);
     const CY = a.boxCenterY(opts);
     const ch = a.diffCharge.bind(a);
 
-    a.setBoxMotion((t, dur) => {
-      const env = Math.min(1, t / 0.8) * Math.min(1, Math.max(0, (dur - 0.8 - t) / 0.8));
-      return {
-        x: Math.sin(t * 1.55) * 20 * env,
-        y: Math.sin(t * 2.2) * 12 * env
-      };
-    });
-    a.setBoxTilt((t) => (t >= 3.4 && t <= 6.8 ? Math.sin((t - 3.4) * 2.4) * 0.06 : 0));
-
-    // Act 1 (0.30 - 3.0s): Faster, narrower sine wave tunnel
-    const count = a.isHard ? 8 : 6;
-    const step = a.isHard ? 0.35 : 0.44;
-    const gapHalf = a.isHard ? 27 : 30;
-    const vx = a.isNightmare ? -182 : a.isHard ? -168 : -155;
-    for (let i = 0; i < count; i++) {
-      const t = 0.30 + i * step;
-      a._at(t, () => {
-        const wave = Math.sin(i * 0.82) * 34;
-        const gapCenter = CY + wave;
-        const topStart = T - 24;
-        const botEnd = B + 24;
-        a.spawnBone({ x: R + 32, y: topStart, w: 10, h: Math.max(8, gapCenter - gapHalf - topStart), vx });
-        a.spawnBone({ x: R + 32, y: gapCenter + gapHalf, w: 10, h: Math.max(8, botEnd - (gapCenter + gapHalf)), vx });
+    a._at(0.30, () => {
+      a.spawnWaveBones({
+        edge: 'bottom',
+        startOffset: 6,
+        count: 18,
+        spacing: 13.8,
+        baseLen: 38,
+        amp: 20,
+        freq: 3.2,
+        waveSpeed: 0.45,
+        color: 'white',
+        life: 8.6
       });
-    }
-
-    // Act 2 (3.35 - 6.3s): Bidirectional Left & Right staggered gates + Blue & Orange switches
-    a._at(3.40, () => {
-      a.spawnBone({ x: L - 36, y: T - 20, w: 10, h: 66, vx: 160 });
-      a.spawnBone({ x: L - 36, y: B - 40, w: 10, h: 60, vx: 160 });
+      a.spawnWaveBones({
+        edge: 'top',
+        startOffset: 6,
+        count: 18,
+        spacing: 13.8,
+        baseLen: 34,
+        amp: 18,
+        freq: 3.2,
+        waveSpeed: 0.45,
+        phaseOffset: Math.PI * 0.8,
+        color: 'white',
+        life: 8.6
+      });
     });
+
+    a._at(2.45, () => {
+      a.setFourthWallMessage('oops. dropped the monitor upside down.', 2.2);
+      a.setArenaFlip(true, '▼ UPSIDE DOWN! ▼');
+    });
+
     a._at(4.15, () => {
-      a.spawnBone({ x: R + 36, y: T - 24, w: 10, h: a.targetBoxH + 48, vx: -165, color: 'blue' });
-    });
-    a._at(5.15, () => {
-      a.spawnBone({ x: L - 36, y: T - 24, w: 10, h: a.targetBoxH + 48, vx: 165, color: 'orange' });
-    });
-    a._at(5.85, () => {
-      a.spawnBone({ x: R + 36, y: T - 20, w: 10, h: 56, vx: -165 });
-      a.spawnBone({ x: R + 36, y: B - 50, w: 10, h: 70, vx: -165 });
+      a.spawnRicochet({ x: R - 20, y: CY - 34, vx: -138, vy: 112, bouncesLeft: 3, color: 'orange', life: 4.5 });
     });
 
-    // Act 3 (6.80 - 9.8s): Outer upper/lower rail blasters (middle lane open) + center bone
-    a._at(6.90, () => {
-      a.spawnBlaster({ startX: L - 160, startY: CY - 52, x: L - 72, y: CY - 52, angle: -Math.PI / 2, scale: 0.9, chargeTime: ch(0.76), fireTime: 0.44 });
-      a.spawnBlaster({ startX: R + 160, startY: CY + 52, x: R + 72, y: CY + 52, angle: Math.PI / 2, scale: 0.9, chargeTime: ch(0.76), fireTime: 0.44 });
+    a._at(6.95, () => {
+      a.setArenaFlip(false, '▲ RIGHT SIDE UP ▲');
     });
-    a._at(8.15, () => {
-      a.spawnBone({ x: R + 36, y: CY - 16, w: 11, h: 32, vx: -182, color: 'white' });
+
+    a._at(8.10, () => {
+      a.spawnBlaster({ startX: L - 160, startY: CY - 46, x: L - 72, y: CY - 46, angle: -Math.PI / 2, scale: 0.88, chargeTime: ch(0.78), fireTime: 0.42 });
+      a.spawnBlaster({ startX: R + 160, startY: CY + 46, x: R + 72, y: CY + 46, angle: Math.PI / 2, scale: 0.88, chargeTime: ch(0.78), fireTime: 0.42 });
     });
   },
 
-  // 6. Phase 2: Green Shield Barrage (Faster Tempo Shifts & Tilt)
+  // 6. Phase 2: Rhythm Guard (Syncopated Green Shield Spears)
   greenShieldBarrage(a, opts) {
-    a.targetBoxW = 112;
-    a.targetBoxH = 112;
+    a.targetBoxW = 114;
+    a.targetBoxH = 114;
     a.initialSoulMode = 'green';
     a.initialGravity = 'down';
     a.duration = 10.4;
@@ -1631,7 +2026,7 @@ const ATTACK_BUILDERS = {
     const L = a.boxLeft(opts);
     const T = a.boxTop(opts);
     const spdAdd = a.isNightmare ? 25 : a.isHard ? 14 : 0;
-    a.setBoxTilt((t) => (t >= 5.5 && t <= 9.6 ? Math.sin(t * 4.5) * 0.05 : 0));
+    a.setBoxTilt((t) => (t >= 5.5 && t <= 9.6 ? Math.sin(t * 4.2) * 0.05 : 0));
 
     a._at(0.05, () => {
       a.spawnWarning({ x: L + 8, y: T + 8, w: a.targetBoxW - 16, h: 24, duration: 0.55, color: '#33e65a', label: 'SHIELD' });
@@ -1642,28 +2037,28 @@ const ATTACK_BUILDERS = {
       { t: 0.94, dir: 'right', speed: 195 + spdAdd, color: 'cyan' },
       { t: 1.40, dir: 'down', speed: 195 + spdAdd, color: 'cyan' },
       { t: 1.86, dir: 'left', speed: 195 + spdAdd, color: 'cyan' },
-      { t: 2.70, dir: 'up', speed: 212 + spdAdd, color: 'cyan' },
-      { t: 3.12, dir: 'down', speed: 212 + spdAdd, color: 'red' },
-      { t: 3.54, dir: 'left', speed: 212 + spdAdd, color: 'cyan' },
-      { t: 3.96, dir: 'right', speed: 212 + spdAdd, color: 'red' },
-      { t: 4.40, dir: 'left', speed: 215 + spdAdd, color: 'cyan' },
-      { t: 4.98, dir: 'down', speed: 182 + spdAdd, color: 'green' },
+      { t: 2.72, dir: 'up', speed: 212 + spdAdd, color: 'cyan' },
+      { t: 3.14, dir: 'down', speed: 212 + spdAdd, color: 'red' },
+      { t: 3.56, dir: 'left', speed: 212 + spdAdd, color: 'cyan' },
+      { t: 3.98, dir: 'right', speed: 212 + spdAdd, color: 'red' },
+      { t: 4.42, dir: 'left', speed: 215 + spdAdd, color: 'cyan' },
+      { t: 5.00, dir: 'down', speed: 182 + spdAdd, color: 'green' },
       { t: 5.75, dir: 'up', speed: 228 + spdAdd, color: 'cyan' },
       { t: 6.10, dir: 'left', speed: 228 + spdAdd, color: 'red' },
       { t: 6.45, dir: 'down', speed: 228 + spdAdd, color: 'cyan' },
       { t: 6.80, dir: 'right', speed: 228 + spdAdd, color: 'red' },
-      { t: 7.22, dir: 'left', speed: 238 + spdAdd, color: 'red' },
-      { t: 7.58, dir: 'right', speed: 238 + spdAdd, color: 'red' },
+      { t: 7.22, dir: 'left', speed: 236 + spdAdd, color: 'red' },
+      { t: 7.58, dir: 'right', speed: 236 + spdAdd, color: 'red' },
       { t: 7.94, dir: 'up', speed: 232 + spdAdd, color: 'cyan' },
       { t: 8.30, dir: 'down', speed: 232 + spdAdd, color: 'cyan' },
-      { t: 8.66, dir: 'up', speed: 235 + spdAdd, color: 'red' },
-      ...(a.isHard ? [{ t: 9.04, dir: 'right', speed: 238 + spdAdd, color: 'red' }] : [])
+      { t: 8.66, dir: 'up', speed: 234 + spdAdd, color: 'red' },
+      ...(a.isHard ? [{ t: 9.04, dir: 'right', speed: 236 + spdAdd, color: 'red' }] : [])
     ]);
   },
 
-  // 7. Phase 2: Bone Wheel Lab (Moving + Tilting Lab + Dual Blasters)
+  // 7. Phase 2: Conveyor Belt (Horizontal Wind Current + Counter-Spinning Gears)
   boneWheelLab(a, opts) {
-    a.targetBoxW = 240;
+    a.targetBoxW = 246;
     a.targetBoxH = 175;
     a.initialSoulMode = 'red';
     a.initialGravity = 'down';
@@ -1671,108 +2066,82 @@ const ATTACK_BUILDERS = {
 
     const L = a.boxLeft(opts);
     const R = a.boxRight(opts);
-    const CX = a.boxCenterX(opts);
+    const T = a.boxTop(opts);
     const CY = a.boxCenterY(opts);
     const ch = a.diffCharge.bind(a);
 
-    a.setBoxMotion((t, dur) => {
-      const env = Math.min(1, t / 0.9) * Math.min(1, Math.max(0, (dur - 0.8 - t) / 0.8));
-      return {
-        x: Math.sin(t * 1.35) * 26 * env,
-        y: Math.cos(t * 1.9) * 14 * env
-      };
-    });
-    a.setBoxTilt((t) => (t >= 5.0 && t <= 9.6 ? Math.sin(t * 2.5) * 0.055 : 0));
-
-    a._at(0.38, () => {
-      a.spawnWheel({ x: R + 45, y: CY - 38, vx: -116, radius: 26, vAngle: 2.5, spokes: 4, color: 'white' });
-      a.spawnWheel({ x: L - 45, y: CY + 38, vx: 116, radius: 26, vAngle: -2.5, spokes: 5, color: 'white' });
+    a._at(0.10, () => {
+      a.spawnWarning({ x: L + 22, y: T + 10, w: a.targetBoxW - 44, h: 24, duration: 0.65, color: '#38bdf8', label: 'WIND ->' });
     });
 
-    a._at(2.30, () => {
-      a.spawnWheel({ x: R + 50, y: CY, vx: -104, radius: 34, vAngle: 2.05, spokes: 3, color: 'white' });
+    // Alternating left / right conveyor gusts
+    a.setWind((t) => {
+      if (t < 0.7) return { x: 0, y: 0 };
+      if (t < 5.0) return { x: 76, y: 0 };
+      if (t < 9.5) return { x: -76, y: 0 };
+      return { x: 0, y: 0 };
     });
 
-    a._at(4.05, () => {
-      a.spawnWheel({ x: L - 50, y: CY, vx: 118, radius: 32, vAngle: -2.2, spokes: 4, color: 'blue' });
+    a._at(0.55, () => {
+      a.spawnWheel({ x: R + 45, y: CY - 38, vx: -116, radius: 24, vAngle: 2.5, spokes: 4, color: 'white' });
+      a.spawnWheel({ x: L - 45, y: CY + 38, vx: 116, radius: 24, vAngle: -2.5, spokes: 4, color: 'white' });
     });
 
-    a._at(5.45, () => {
-      a.spawnWheel({ x: R + 45, y: CY - 16, vx: -106, radius: 22, vAngle: 2.9, spokes: 4, waveAmpY: 26, waveFreqY: 2.5 });
-      a.spawnBlaster({ startX: R + 160, startY: CY + 48, x: R + 72, y: CY + 48, angle: Math.PI / 2, scale: 0.85, chargeTime: ch(0.78), fireTime: 0.40 });
-    });
-    a._at(6.55, () => {
-      a.spawnWheel({ x: L - 45, y: CY + 16, vx: 106, radius: 22, vAngle: -2.9, spokes: 5, waveAmpY: 26, waveFreqY: 2.5 });
+    a._at(2.80, () => {
+      a.spawnRicochet({ x: L + 20, y: CY - 45, vx: 145, vy: 95, bouncesLeft: 4, color: 'white', life: 4.5 });
     });
 
-    a._at(7.80, () => {
-      a.spawnBlaster({
-        startX: CX - 260,
-        startY: CY - 46,
-        x: L - 72,
-        y: CY - 46,
-        angle: -Math.PI / 2,
-        scale: 0.9,
-        chargeTime: ch(0.78),
-        fireTime: 0.42
-      });
-      a.spawnWheel({ x: R + 45, y: CY + 36, vx: -122, radius: 24, vAngle: 2.7, spokes: 4 });
+    a._at(5.05, () => {
+      a.spawnWarning({ x: L + 22, y: T + 10, w: a.targetBoxW - 44, h: 24, duration: 0.55, color: '#38bdf8', label: '<- WIND' });
+      a.spawnWheel({ x: R + 45, y: CY + 12, vx: -112, radius: 24, vAngle: 2.9, spokes: 4, waveAmpY: 26, waveFreqY: 2.4 });
+    });
+
+    a._at(7.35, () => {
+      a.spawnBlaster({ startX: L - 160, startY: CY - 44, x: L - 72, y: CY - 44, angle: -Math.PI / 2, scale: 0.88, chargeTime: ch(0.78), fireTime: 0.42 });
+      a.spawnWheel({ x: R + 45, y: CY + 42, vx: -120, radius: 22, vAngle: -2.8, spokes: 4, color: 'blue' });
     });
   },
 
-  // 8. NEW Phase 2: Crimson Sawmill (Paired Oscillating Wheels -> Blue Slam & Cross Blasters)
+  // 8. Phase 2: Twin Pendulums (Swinging Pendulums + Concentric Pulse Rings)
   crimsonSawmill(a, opts) {
-    a.targetBoxW = 260;
-    a.targetBoxH = 166;
+    a.targetBoxW = 266;
+    a.targetBoxH = 172;
     a.initialSoulMode = 'red';
     a.initialGravity = 'down';
     a.duration = 10.6;
 
     const L = a.boxLeft(opts);
-    const R = a.boxRight(opts);
     const T = a.boxTop(opts);
-    const B = a.boxBottom(opts);
+    const CX = a.boxCenterX(opts);
     const CY = a.boxCenterY(opts);
     const ch = a.diffCharge.bind(a);
 
-    a.setBoxTilt((t) => (t <= 6.2 ? Math.sin(t * 2.1) * 0.045 : 0));
-    a._at(0.1, () => {
-      a.spawnWarning({ x: L + 22, y: T + 10, w: a.targetBoxW - 44, h: 24, duration: 0.65, color: '#fb923c', label: 'SAWMILL' });
+    a._at(0.10, () => {
+      a.spawnWarning({ x: L + 22, y: T + 10, w: a.targetBoxW - 44, h: 24, duration: 0.65, color: '#fb923c', label: 'PENDULUM' });
     });
 
-    // Act 1: Twin oscillating sawblade wheels upper/lower lanes leaving crisp weave path
-    a._at(0.55, () => {
-      a.spawnWheel({ x: R + 46, y: CY - 46, vx: -124, radius: 24, vAngle: 3.1, spokes: 5, color: 'white', waveAmpY: 16, waveFreqY: 2.8 });
-      a.spawnWheel({ x: L - 46, y: CY + 46, vx: 124, radius: 24, vAngle: -3.1, spokes: 5, color: 'white', waveAmpY: 16, waveFreqY: 2.8 });
-    });
-    a._at(2.55, () => {
-      a.spawnWheel({ x: R + 48, y: CY + 22, vx: -118, radius: 25, vAngle: 2.8, spokes: 4, color: 'orange', waveAmpY: 22, waveFreqY: 2.5 });
-      a.spawnWheel({ x: L - 48, y: CY - 22, vx: 118, radius: 25, vAngle: -2.8, spokes: 4, color: 'blue', waveAmpY: 22, waveFreqY: 2.5 });
+    a._at(0.35, () => {
+      a.spawnPendulum({ pivotX: CX - 64, pivotY: T, length: 96, maxAngle: 0.58, freq: 2.5, phase: 0, color: 'white', life: 6.2 });
+      a.spawnPendulum({ pivotX: CX + 64, pivotY: T, length: 96, maxAngle: 0.58, freq: 2.5, phase: Math.PI, color: 'white', life: 6.2 });
     });
 
-    // Act 2: Blue gravity slam -> floor eruption -> alternating wall jump & blaster
-    a._at(5.15, (_, api) => {
-      api.slamSoul('down');
-      a.spawnWarning({ x: L + 3, y: B - 28, w: a.targetBoxW - 6, h: 25, duration: 0.62, label: '!' });
+    a._at(2.15, () => {
+      a.spawnPulseRing({ cx: CX, cy: CY + 12, radius: 14, maxRadius: 155, speed: 84, gapAngle: Math.PI / 2, gapWidth: 1.4, rotSpeed: 0.55, color: 'orange' });
     });
-    a._at(5.80, () => {
-      for (let bx = L + 6; bx < R - 10; bx += 14) {
-        a.spawnBone({ x: bx, y: B - 24, w: 9, h: 24, life: 0.25 });
-      }
+    a._at(4.35, () => {
+      a.spawnPulseRing({ cx: CX, cy: CY + 12, radius: 14, maxRadius: 155, speed: 88, gapAngle: -Math.PI / 2, gapWidth: 1.4, rotSpeed: -0.55, color: 'white' });
     });
-    a._at(6.55, () => {
-      a.spawnBone({ x: R + 12, y: B - 28, w: 10, h: 28, vx: -175, color: 'white' });
-    });
-    a._at(7.80, () => {
-      a.spawnBlaster({ startX: L - 160, startY: T + 34, x: L - 72, y: T + 34, angle: -Math.PI / 2, scale: 0.9, chargeTime: ch(0.76), fireTime: 0.42 });
-      a.spawnBlaster({ startX: R + 160, startY: CY + 38, x: R + 72, y: CY + 38, angle: Math.PI / 2, scale: 0.9, chargeTime: ch(0.76), fireTime: 0.42 });
+
+    a._at(7.10, () => {
+      a.spawnBlaster({ startX: L - 160, startY: T + 34, x: L - 72, y: T + 34, angle: -Math.PI / 2, scale: 0.9, chargeTime: ch(0.78), fireTime: 0.42 });
+      a.spawnBlaster({ startX: CX + 190, startY: CY + 36, x: CX + 190, y: CY + 36, angle: Math.PI / 2, scale: 0.9, chargeTime: ch(0.78), fireTime: 0.42 });
     });
   },
 
-  // 9. Phase 2: Blackout Flash Cuts
+  // 9. Phase 2: Power Outage (Flicker Cuts Between Ricochets, Pulse Ring & Blasters)
   blackoutCuts(a, opts) {
-    a.targetBoxW = 200;
-    a.targetBoxH = 170;
+    a.targetBoxW = 212;
+    a.targetBoxH = 172;
     a.initialSoulMode = 'red';
     a.initialGravity = 'down';
     a.duration = 10.2;
@@ -1780,7 +2149,6 @@ const ATTACK_BUILDERS = {
     const L = a.boxLeft(opts);
     const R = a.boxRight(opts);
     const T = a.boxTop(opts);
-    const B = a.boxBottom(opts);
     const CX = a.boxCenterX(opts);
     const CY = a.boxCenterY(opts);
     const ch = a.diffCharge.bind(a);
@@ -1789,48 +2157,55 @@ const ATTACK_BUILDERS = {
       a.blackoutFlash = 0.14;
       audio.blackout();
     });
-    a._at(0.42, (_, api) => {
-      api.setSoulMode('blue', 'down');
-      api.slamSoul('down');
-      a.spawnBone({ x: R + 8, y: B - 38, w: 12, h: 38, vx: -192 });
-      a.spawnBone({ x: L - 20, y: B - 38, w: 12, h: 38, vx: 192 });
+    a._at(0.45, () => {
+      a.spawnRicochet({ x: L + 20, y: T + 20, vx: 155, vy: 120, bouncesLeft: 3, color: 'white', life: 2.3 });
+      a.spawnRicochet({ x: R - 20, y: T + 20, vx: -155, vy: 120, bouncesLeft: 3, color: 'orange', life: 2.3 });
     });
 
     a._at(2.70, () => {
-      a.bones = [];
+      a.ricochets = [];
       a.blackoutFlash = 0.14;
       audio.blackout();
     });
-    a._at(2.85, (_, api) => {
-      api.setSoulMode('red');
-      a.spawnBlaster({ x: CX - 160, y: CY - 135, angle: aimAngleTo(CX - 160, CY - 135, CX, CY), chargeTime: ch(0.62), fireTime: 0.42 });
-      a.spawnBlaster({ x: CX + 160, y: CY - 135, angle: aimAngleTo(CX + 160, CY - 135, CX, CY), chargeTime: ch(0.62), fireTime: 0.42 });
+    a._at(2.88, () => {
+      a.spawnPulseRing({ cx: CX, cy: CY, radius: 18, maxRadius: 145, speed: 92, gapAngle: 0.3, gapWidth: 1.35, color: 'cyan' });
+      a.spawnBlaster({ x: CX - 160, y: CY - 135, angle: aimAngleTo(CX - 160, CY - 135, CX, CY), chargeTime: ch(0.68), fireTime: 0.40 });
     });
 
     a._at(5.15, () => {
       a.blackoutFlash = 0.14;
       audio.blackout();
     });
-    a._at(5.30, () => {
-      a.spawnBone({ x: R + 12, y: T, w: 12, h: a.targetBoxH, vx: -195, color: 'orange' });
-      a.spawnBone({ x: R + 115, y: T, w: 12, h: a.targetBoxH, vx: -195, color: 'blue' });
-      a.spawnBone({ x: R + 225, y: T, w: 12, h: a.targetBoxH, vx: -195, color: 'orange' });
+    a._at(5.32, () => {
+      a.spawnWaveBones({
+        edge: 'bottom',
+        startOffset: 6,
+        count: 15,
+        spacing: 13.5,
+        baseLen: 46,
+        amp: 24,
+        freq: 3.8,
+        waveSpeed: 0.45,
+        color: 'white',
+        life: 2.2
+      });
     });
 
     a._at(7.65, () => {
+      a.waveBones = [];
       a.blackoutFlash = 0.14;
       audio.blackout();
     });
-    a._at(7.80, (_, api) => {
-      a.spawnBlaster({ x: L - 70, y: CY, angle: aimAngleTo(L - 70, CY, api.soul.x, api.soul.y), scale: 1.05, chargeTime: ch(0.60), fireTime: 0.45 });
-      a.spawnBlaster({ x: R + 70, y: CY, angle: aimAngleTo(R + 70, CY, api.soul.x, api.soul.y), scale: 1.05, chargeTime: ch(0.60), fireTime: 0.45 });
+    a._at(7.82, (_, api) => {
+      a.spawnBlaster({ x: L - 70, y: CY, angle: aimAngleTo(L - 70, CY, api.soul.x, api.soul.y), scale: 1.0, chargeTime: ch(0.64), fireTime: 0.44 });
+      a.spawnBlaster({ x: R + 70, y: CY, angle: aimAngleTo(R + 70, CY, api.soul.x, api.soul.y), scale: 1.0, chargeTime: ch(0.64), fireTime: 0.44 });
     });
   },
 
-  // 10. Phase 3: Yellow Shooter Corridor (Justice SOUL vs Destructible Bone Walls)
+  // 10. Phase 3: Target Practice (Yellow Shooter vs Breathing Morph Box & Blocks)
   yellowShooterCorridor(a, opts) {
-    a.targetBoxW = 220;
-    a.targetBoxH = 185;
+    a.targetBoxW = 228;
+    a.targetBoxH = 186;
     a.initialSoulMode = 'yellow';
     a.initialGravity = 'down';
     a.duration = 10.6;
@@ -1838,55 +2213,40 @@ const ATTACK_BUILDERS = {
     const L = a.boxLeft(opts);
     const R = a.boxRight(opts);
     const T = a.boxTop(opts);
-    const B = a.boxBottom(opts);
     const CX = a.boxCenterX(opts);
 
+    a.setBoxSize((t) => ({
+      w: Math.round(228 + Math.sin(t * 1.45) * 30),
+      h: Math.round(186 - Math.cos(t * 1.2) * 14)
+    }));
+
     a._at(0.05, () => {
-      a.spawnWarning({ x: L + 20, y: T + 12, w: a.targetBoxW - 40, h: 26, duration: 0.80, color: '#ffe640', label: 'SHOOT!' });
+      a.spawnWarning({ x: L + 20, y: T + 12, w: a.targetBoxW - 40, h: 26, duration: 0.78, color: '#ffe640', label: 'SHOOT!' });
     });
 
     scheduleCrackedRow(a, opts, 0.50, { count: 6, h: 18, vy: 70, hp: 1 });
-    scheduleCrackedRow(a, opts, 2.65, {
-      count: 6,
-      h: 18,
-      vy: 74,
-      hpFn: (i) => (i === 2 || i === 3 ? 2 : 1)
-    });
+    scheduleCrackedRow(a, opts, 2.75, { count: 6, h: 18, vy: 74, hpFn: (i) => (i === 2 || i === 3 ? 2 : 1) });
 
-    for (let i = 0; i < 5; i++) {
-      a._at(4.95 + i * 0.40, () => {
-        a.spawnDestructible({ x: R + 8, y: T + 34, w: 28, h: 20, vx: -112, vy: 0, hp: 1, life: 5 });
-      });
-    }
-    for (let i = 0; i < 3; i++) {
-      a._at(5.20 + i * 0.76, () => {
-        a.spawnBone({ x: R + 8, y: B - 32, w: 10, h: 32, vx: -125, color: 'white' });
-      });
-    }
+    a._at(5.05, () => {
+      a.spawnRicochet({ x: L + 24, y: T + 24, vx: 120, vy: 82, bouncesLeft: 3, color: 'white', life: 4.5 });
+      for (let i = 0; i < 4; i++) {
+        a.spawnDestructible({ x: R + 8, y: T + 36, w: 28, h: 20, vx: -108, vy: 0, hp: 1, life: 5 });
+      }
+    });
 
     a._at(7.35, () => {
-      a.spawnDestructible({ x: CX - 64, y: T + 30, w: 34, h: 18, vx: 0, vy: 62, hp: 2 });
-      a.spawnDestructible({ x: CX + 30, y: T + 30, w: 34, h: 18, vx: 0, vy: 62, hp: 2 });
+      a.spawnDestructible({ x: CX - 64, y: T + 24, w: 34, h: 18, vx: 0, vy: 64, hp: 2 });
+      a.spawnDestructible({ x: CX + 30, y: T + 24, w: 34, h: 18, vx: 0, vy: 64, hp: 2 });
     });
-    scheduleCrackedRow(a, opts, 8.00, { count: 4, startX: CX - 72, spanW: 144, h: 18, vy: 76, hp: 1 });
-    a._at(8.45, () => {
-      a.spawnBlaster({
-        startX: L - 160,
-        startY: T + 26,
-        x: L - 72,
-        y: T + 26,
-        angle: -Math.PI / 2,
-        scale: 0.85,
-        chargeTime: a.diffCharge(0.84),
-        fireTime: 0.40
-      });
+    a._at(8.35, () => {
+      a.spawnBlaster({ startX: L - 160, startY: T + 26, x: L - 72, y: T + 26, angle: -Math.PI / 2, scale: 0.85, chargeTime: a.diffCharge(0.84), fireTime: 0.40 });
     });
   },
 
-  // 11. NEW Phase 3: Shatter Prism (Armored Diamond Barriers + Rotating Wheel + Corner Blasters)
+  // 11. Phase 3: Inverted Shot (Yellow SOUL Upside-Down 180-deg Monitor Flip)
   shatterPrism(a, opts) {
     a.targetBoxW = 240;
-    a.targetBoxH = 186;
+    a.targetBoxH = 188;
     a.initialSoulMode = 'yellow';
     a.initialGravity = 'down';
     a.duration = 10.8;
@@ -1895,53 +2255,39 @@ const ATTACK_BUILDERS = {
     const L = a.boxLeft(opts);
     const R = a.boxRight(opts);
     const T = a.boxTop(opts);
-    const B = a.boxBottom(opts);
     const CX = a.boxCenterX(opts);
-    const CY = a.boxCenterY(opts);
     const ch = a.diffCharge.bind(a);
 
     a._at(0.08, () => {
       audio.gasterSpeak();
-      a.setFourthWallMessage('AU CLICHE: BREAKABLE NEON PRISMS', 2.2);
-      a.spawnWarning({ x: L + 24, y: T + 10, w: a.targetBoxW - 48, h: 24, duration: 0.72, color: '#ffe640', label: 'PRISM' });
+      a.setFourthWallMessage('aiming upside down costs extra.', 2.2);
+      a.spawnWarning({ x: L + 24, y: T + 10, w: a.targetBoxW - 48, h: 24, duration: 0.72, color: '#ffe640', label: 'INVERT' });
     });
 
-    // Wave 1: Diamond formation of Yellow targets
-    a._at(0.55, () => {
-      a.spawnDestructible({ x: CX - 18, y: T + 18, w: 36, h: 18, vy: 64, hp: 2 });
-      a.spawnDestructible({ x: CX - 64, y: T + 44, w: 34, h: 18, vy: 64, hp: 1 });
-      a.spawnDestructible({ x: CX + 30, y: T + 44, w: 34, h: 18, vy: 64, hp: 1 });
+    scheduleCrackedRow(a, opts, 0.55, { count: 6, h: 18, vy: 68, hp: 1 });
+
+    // Flip 180° during second wave of Yellow destructibles!
+    a._at(2.35, () => {
+      a.setArenaFlip(true, '▼ UPSIDE DOWN! ▼');
+    });
+    scheduleCrackedRow(a, opts, 3.15, { count: 6, h: 18, vy: 70, hpFn: (i) => (i === 1 || i === 4 ? 2 : 1) });
+
+    a._at(5.30, () => {
+      a.spawnPulseRing({ cx: CX, cy: T + 64, radius: 16, maxRadius: 155, speed: 86, gapAngle: Math.PI / 2, gapWidth: 1.4, color: 'cyan' });
     });
 
-    // Wave 2: Twin corner aimed blasters while center lane stays breakable
-    scheduleCrackedRow(a, opts, 2.55, { count: 6, h: 18, vy: 70, hpFn: (i) => (i === 1 || i === 4 ? 2 : 1) });
-    a._at(3.45, () => {
-      a.spawnBlaster({ startX: L - 150, startY: T + 36, x: L - 72, y: T + 36, angle: -Math.PI / 2, scale: 0.85, chargeTime: ch(0.78), fireTime: 0.40 });
+    a._at(6.95, () => {
+      a.setArenaFlip(false, '▲ RIGHT SIDE UP ▲');
     });
-
-    // Wave 3: Switch briefly to Red -> Spinning prism wheels + upper target clean finish
-    a._at(5.05, (_, api) => {
-      a.destructibles = [];
-      a.shots = [];
-      a.blackoutFlash = 0.12;
-      audio.blackout();
-      api.setSoulMode('red');
-      a.spawnWheel({ x: R + 45, y: CY - 34, vx: -128, radius: 24, vAngle: 2.9, spokes: 4, color: 'yellow' });
-      a.spawnWheel({ x: L - 45, y: CY + 34, vx: 128, radius: 24, vAngle: -2.9, spokes: 4, color: 'white' });
-    });
-
-    a._at(7.35, (_, api) => {
-      api.setSoulMode('yellow');
-    });
-    scheduleCrackedRow(a, opts, 7.55, { count: 6, h: 18, vy: 76, hp: 1 });
+    scheduleCrackedRow(a, opts, 7.65, { count: 5, startX: CX - 86, spanW: 172, h: 18, vy: 72, hp: 1 });
     a._at(8.55, () => {
       a.spawnBlaster({ startX: R + 150, startY: T + 32, x: R + 72, y: T + 32, angle: Math.PI / 2, scale: 0.85, chargeTime: ch(0.78), fireTime: 0.40 });
     });
   },
 
-  // 10. Phase 3: Gaster Hand Matrix (W.D. Gaster Interference + Moving Box + Blasters)
+  // 12. Phase 3: Box Hijack (Hands Steer Box + Waving Bone Walls + Pendulums)
   gasterHandMatrix(a, opts) {
-    a.targetBoxW = 215;
+    a.targetBoxW = 224;
     a.targetBoxH = 185;
     a.initialSoulMode = 'red';
     a.initialGravity = 'down';
@@ -1955,84 +2301,75 @@ const ATTACK_BUILDERS = {
     const CX = a.boxCenterX(opts);
     const CY = a.boxCenterY(opts);
 
-    // Smoothly warp box in Acts 1 & 3 while stabilizing to (0,0) during the Blue Slam Act 2
     a.setBoxMotion((t, dur) => {
-      const slamMask = t >= 3.1 && t <= 6.3
-        ? 0
-        : t < 3.1
-          ? Math.min(1, (3.1 - t) / 0.45)
-          : Math.min(1, (t - 6.3) / 0.45);
-      const env = Math.min(1, t / 0.8) * Math.min(1, Math.max(0, (dur - 0.8 - t) / 0.8)) * slamMask;
-      return {
-        x: Math.sin(t * 1.9) * 24 * env,
-        y: Math.sin(t * 1.15) * 14 * env
-      };
+      const mask = t >= 3.2 && t <= 6.2 ? 0 : t < 3.2 ? Math.min(1, (3.2 - t) / 0.45) : Math.min(1, (t - 6.2) / 0.45);
+      const env = Math.min(1, t / 0.8) * Math.min(1, Math.max(0, (dur - 0.8 - t) / 0.8)) * mask;
+      return { x: Math.sin(t * 1.9) * 24 * env, y: Math.sin(t * 1.15) * 14 * env };
     });
+    a.setBoxTilt((t) => (t < 3.2 || t > 6.2 ? Math.sin(t * 2.1) * 0.065 : 0));
 
     a._at(0.05, () => {
       audio.gasterSpeak();
-      a.setFourthWallMessage('⚠ FAN GAME TROPE: TILTING BATTLE BOX', 2.4);
-      a.spawnWarning({ x: L + 18, y: T + 10, w: a.targetBoxW - 36, h: 24, duration: 0.75, color: '#c480ff', label: 'GASTER' });
+      a.setFourthWallMessage('someone grabbed the window borders.', 2.2);
+      a.spawnWarning({ x: L + 18, y: T + 10, w: a.targetBoxW - 36, h: 24, duration: 0.72, color: '#c480ff', label: 'HIJACK' });
     });
-    a.setBoxTilt((t) => (t < 3.1 || t > 6.3 ? Math.sin(t * 2.1) * 0.065 : 0));
 
-    // Matrix 1: Alternating vertical gates with generous 60px center openings
-    for (let i = 0; i < 3; i++) {
-      a._at(0.65 + i * 0.62, () => {
-        const gapY = CY + (i % 2 === 0 ? -24 : 24);
-        const gapHalf = 30;
-        a.spawnBone({ x: R + 28, y: T - 20, w: 10, h: Math.max(8, gapY - gapHalf - (T - 20)), vx: -155 });
-        a.spawnBone({ x: R + 28, y: gapY + gapHalf, w: 10, h: Math.max(8, (B + 20) - (gapY + gapHalf)), vx: -155 });
+    a._at(0.65, () => {
+      a.spawnWaveBones({
+        edge: 'left',
+        startOffset: 8,
+        count: 12,
+        spacing: 14,
+        baseLen: 36,
+        amp: 20,
+        freq: 3.3,
+        waveSpeed: 0.5,
+        color: 'white',
+        life: 3.1
       });
-    }
-
-    // Matrix 2: Twin orbiting wheels around center lane (finish crossing before Act 2 slam)
-    a._at(1.85, () => {
-      a.spawnWheel({ x: L - 36, y: CY - 46, vx: 145, radius: 22, vAngle: 2.6, spokes: 4, color: 'white' });
-      a.spawnWheel({ x: R + 36, y: CY + 46, vx: -145, radius: 22, vAngle: -2.6, spokes: 4, color: 'white' });
+      a.spawnWaveBones({
+        edge: 'right',
+        startOffset: 8,
+        count: 12,
+        spacing: 14,
+        baseLen: 36,
+        amp: 20,
+        freq: 3.3,
+        waveSpeed: 0.5,
+        phaseOffset: Math.PI,
+        color: 'white',
+        life: 3.1
+      });
     });
 
-    // Act 2: Gaster slam down + floor jump
     a._at(3.95, (_, api) => {
       audio.gasterSpeak();
       api.slamSoul('down');
       a.spawnWarning({ x: L + 3, y: B - 28, w: a.targetBoxW - 6, h: 25, duration: 0.65, label: '!' });
     });
     a._at(4.62, () => {
-      for (let bx = L + 6; bx < R - 10; bx += 14) {
-        a.spawnBone({ x: bx, y: B - 24, w: 9, h: 24, life: 0.25 });
-      }
-    });
-    a._at(5.20, () => {
-      a.spawnBone({ x: R + 10, y: B - 28, w: 10, h: 28, vx: -165, color: 'white' });
+      for (let bx = L + 6; bx < R - 10; bx += 14) a.spawnBone({ x: bx, y: B - 24, w: 9, h: 24, life: 0.25 });
     });
 
-    // Act 3: Return to Red SOUL + Gaster Blaster matrix pairs
     a._at(6.35, (_, api) => {
       api.setSoulMode('red');
       audio.gasterSpeak();
-      a.spawnBlaster({ startX: CX - 250, startY: T - 150, x: CX - 145, y: T - 60, angle: aimAngleTo(CX - 145, T - 60, CX, CY), chargeTime: 0.72, fireTime: 0.42 });
-      a.spawnBlaster({ startX: CX + 250, startY: T - 150, x: CX + 145, y: T - 60, angle: aimAngleTo(CX + 145, T - 60, CX, CY), chargeTime: 0.72, fireTime: 0.42 });
+      a.spawnBlaster({ startX: CX - 250, startY: T - 150, x: CX - 145, y: T - 60, angle: aimAngleTo(CX - 145, T - 60, CX, CY), chargeTime: 0.74, fireTime: 0.42 });
+      a.spawnBlaster({ startX: CX + 250, startY: T - 150, x: CX + 145, y: T - 60, angle: aimAngleTo(CX + 145, T - 60, CX, CY), chargeTime: 0.74, fireTime: 0.42 });
     });
 
-    a._at(7.85, () => {
-      a.spawnBlaster({ startX: CX - 56, startY: T - 160, x: CX - 56, y: T - 70, angle: 0, scale: 0.95, chargeTime: 0.72, fireTime: 0.44 });
-      a.spawnBlaster({ startX: L - 160, startY: CY + 42, x: L - 72, y: CY + 42, angle: -Math.PI / 2, scale: 0.95, chargeTime: 0.72, fireTime: 0.44 });
-    });
-
-    a._at(9.35, () => {
-      a.spawnBlaster({ startX: CX + 56, startY: T - 160, x: CX + 56, y: T - 70, angle: 0, scale: 0.95, chargeTime: 0.70, fireTime: 0.44 });
-      a.spawnBlaster({ startX: R + 160, startY: CY - 42, x: R + 72, y: CY - 42, angle: Math.PI / 2, scale: 0.95, chargeTime: 0.70, fireTime: 0.44 });
+    a._at(8.05, () => {
+      a.spawnPendulum({ pivotX: CX, pivotY: T, length: 104, maxAngle: 0.72, freq: 2.8, color: 'white', life: 2.8 });
     });
   },
 
-  // 11. Phase 3 Climax: Final Gambit -> Sans gets exhausted & falls asleep!
+  // 13. Phase 3 Climax: Nap Break
   finalGambitAndSleep(a, opts) {
-    a.targetBoxW = 190;
-    a.targetBoxH = 165;
+    a.targetBoxW = 196;
+    a.targetBoxH = 166;
     a.initialSoulMode = 'blue';
     a.initialGravity = 'down';
-    a.duration = 999; // Ended interactively when player pushes the box or finishes climax!
+    a.duration = 999;
     a.isClimaxTurn = true;
 
     const L = a.boxLeft(opts);
@@ -2041,14 +2378,12 @@ const ATTACK_BUILDERS = {
     const B = a.boxBottom(opts);
     const CX = a.boxCenterX(opts);
 
-    a._at(0.3, (_, api) => {
+    a._at(0.30, (_, api) => {
       api.slamSoul('down');
       a.spawnWarning({ x: L + 3, y: B - 30, w: a.targetBoxW - 6, h: 27, duration: 0.58, label: '!' });
     });
     a._at(0.90, () => {
-      for (let bx = L + 6; bx < R - 10; bx += 14) {
-        a.spawnBone({ x: bx, y: B - 26, w: 9, h: 26, life: 0.30 });
-      }
+      for (let bx = L + 6; bx < R - 10; bx += 14) a.spawnBone({ x: bx, y: B - 26, w: 9, h: 26, life: 0.28 });
     });
 
     a._at(1.95, (_, api) => {
@@ -2056,24 +2391,22 @@ const ATTACK_BUILDERS = {
       a.spawnWarning({ x: R - 30, y: T + 3, w: 27, h: a.targetBoxH - 6, duration: 0.58, label: '!' });
     });
     a._at(2.55, () => {
-      for (let by = T + 6; by < B - 10; by += 14) {
-        a.spawnBone({ x: R - 26, y: by, w: 26, h: 9, orientation: 'horizontal', life: 0.30 });
-      }
+      for (let by = T + 6; by < B - 10; by += 14) a.spawnBone({ x: R - 26, y: by, w: 26, h: 9, orientation: 'horizontal', life: 0.28 });
     });
 
-    a._at(3.6, (_, api) => {
+    a._at(3.60, (_, api) => {
       api.setSoulMode('red');
-      a.spawnBlaster({ startX: CX - 240, startY: T - 140, x: CX - 150, y: T - 60, angle: aimAngleTo(CX - 150, T - 60, CX, B - 70), scale: 1.05, chargeTime: 0.75, fireTime: 0.45 });
-      a.spawnBlaster({ startX: CX + 240, startY: T - 140, x: CX + 150, y: T - 60, angle: aimAngleTo(CX + 150, T - 60, CX, B - 70), scale: 1.05, chargeTime: 0.75, fireTime: 0.45 });
+      a.spawnBlaster({ startX: CX - 240, startY: T - 140, x: CX - 150, y: T - 60, angle: aimAngleTo(CX - 150, T - 60, CX, B - 70), scale: 1.0, chargeTime: 0.75, fireTime: 0.44 });
+      a.spawnBlaster({ startX: CX + 240, startY: T - 140, x: CX + 150, y: T - 60, angle: aimAngleTo(CX + 150, T - 60, CX, B - 70), scale: 1.0, chargeTime: 0.75, fireTime: 0.44 });
     });
 
-    a._at(5.2, (_, api) => {
+    a._at(5.20, (_, api) => {
       a.climaxSleepReady = true;
       api.enterClimaxSleep?.();
     });
   },
 
-  // 12. Phase 4 / Secret: Green Shield Storm (High-tempo Gaster spear gauntlet)
+  // 14. Phase 4: Crosswind Guard (Green Shield Rhythm Storm)
   greenShieldStorm(a, opts) {
     a.targetBoxW = 116;
     a.targetBoxH = 116;
@@ -2090,19 +2423,15 @@ const ATTACK_BUILDERS = {
     });
 
     scheduleSpearVolley(a, opts, [
-      // Phase A: Fast rhythmic 8-beat cardinal storm (0.34s spacing)
       { t: 0.65, dir: 'up', speed: 225, color: 'cyan' },
       { t: 0.99, dir: 'right', speed: 225, color: 'cyan' },
       { t: 1.33, dir: 'down', speed: 225, color: 'cyan' },
       { t: 1.67, dir: 'left', speed: 225, color: 'cyan' },
       { t: 2.01, dir: 'right', speed: 225, color: 'red' },
-      // Leave ~2.4s open in case spawnGreenBonus triggers
       { t: 2.80, dir: 'up', speed: 230, color: 'cyan' },
       { t: 3.14, dir: 'left', speed: 230, color: 'cyan' },
       { t: 3.48, dir: 'down', speed: 230, color: 'cyan' },
-      // Mid-storm healing green spear
       { t: 3.92, dir: 'up', speed: 185, color: 'green' },
-      // Phase B: Double-tap directional checks (0.30s spacing)
       { t: 4.55, dir: 'left', speed: 235, color: 'cyan' },
       { t: 4.85, dir: 'left', speed: 235, color: 'red' },
       { t: 5.20, dir: 'right', speed: 235, color: 'cyan' },
@@ -2111,7 +2440,6 @@ const ATTACK_BUILDERS = {
       { t: 6.15, dir: 'down', speed: 235, color: 'cyan' },
       { t: 6.45, dir: 'up', speed: 235, color: 'cyan' },
       { t: 6.75, dir: 'down', speed: 235, color: 'red' },
-      // Finale: Tight clockwise & counter spin (0.27s spacing)
       { t: 7.35, dir: 'up', speed: 240, color: 'cyan' },
       { t: 7.62, dir: 'right', speed: 240, color: 'cyan' },
       { t: 7.89, dir: 'down', speed: 240, color: 'cyan' },
@@ -2123,7 +2451,7 @@ const ATTACK_BUILDERS = {
     ]);
   },
 
-  // 15. Phase 4 / Secret: Yellow Blaster Breakout (Shooter SOUL vs Multi-HP Walls & Blasters)
+  // 15. Phase 4: Laser Ricochet (Yellow Targets + Bouncing Shards + Lasers)
   yellowBlasterBreakout(a, opts) {
     a.targetBoxW = 240;
     a.targetBoxH = 190;
@@ -2141,37 +2469,33 @@ const ATTACK_BUILDERS = {
 
     a._at(0.05, () => {
       audio.gasterSpeak();
-      a.spawnWarning({ x: L + 20, y: T + 10, w: a.targetBoxW - 40, h: 26, duration: 0.72, color: '#ffe640', label: 'BREAK OUT!' });
+      a.spawnWarning({ x: L + 20, y: T + 10, w: a.targetBoxW - 40, h: 26, duration: 0.72, color: '#ffe640', label: 'BREAK OUT' });
     });
 
-    scheduleCrackedRow(a, opts, 0.50, { count: 7, h: 18, vy: 76, hp: 1 });
+    scheduleCrackedRow(a, opts, 0.50, { count: 7, h: 18, vy: 74, hp: 1 });
 
     a._at(2.45, () => {
-      a.spawnBlaster({ startX: L - 160, startY: T - 140, x: L - 65, y: T - 55, angle: aimAngleTo(L - 65, T - 55, L + 42, B - 24), scale: 0.9, chargeTime: ch(0.76), fireTime: 0.42 });
-      a.spawnBlaster({ startX: R + 160, startY: T - 140, x: R + 65, y: T - 55, angle: aimAngleTo(R + 65, T - 55, R - 42, B - 24), scale: 0.9, chargeTime: ch(0.76), fireTime: 0.42 });
-      for (let i = 0; i < 3; i++) {
-        a.spawnDestructible({ x: L + 20 + i * 72, y: T + 38, w: 34, h: 18, vx: i % 2 === 0 ? 54 : -54, vy: 20, hp: 1, life: 4 });
-      }
+      a.spawnRicochet({ x: L + 22, y: T + 28, vx: 138, vy: 92, bouncesLeft: 4, color: 'orange', life: 4.4 });
+      a.spawnBlaster({ startX: L - 160, startY: T - 140, x: L - 65, y: T - 55, angle: aimAngleTo(L - 65, T - 55, L + 42, B - 24), scale: 0.88, chargeTime: ch(0.76), fireTime: 0.40 });
+      a.spawnBlaster({ startX: R + 160, startY: T - 140, x: R + 65, y: T - 55, angle: aimAngleTo(R + 65, T - 55, R - 42, B - 24), scale: 0.88, chargeTime: ch(0.76), fireTime: 0.40 });
     });
 
-    scheduleCrackedRow(a, opts, 4.55, { count: 4, startX: L + 6, spanW: 132, h: 18, vy: 82, hp: 1 });
-    scheduleCrackedRow(a, opts, 5.45, { count: 4, startX: R - 138, spanW: 132, h: 18, vy: 82, hp: 1 });
+    scheduleCrackedRow(a, opts, 4.65, { count: 4, startX: L + 6, spanW: 132, h: 18, vy: 80, hp: 1 });
+    scheduleCrackedRow(a, opts, 5.55, { count: 4, startX: R - 138, spanW: 132, h: 18, vy: 80, hp: 1 });
 
-    a._at(6.95, () => {
+    a._at(7.10, () => {
       a.spawnBlaster({ startX: R + 160, startY: T + 34, x: R + 72, y: T + 34, angle: Math.PI / 2, scale: 0.88, chargeTime: ch(0.80), fireTime: 0.42 });
     });
-    scheduleCrackedRow(a, opts, 7.15, { count: 4, startX: CX - 72, spanW: 144, y: T + 56, h: 18, vy: 72, hp: 1 });
-
-    a._at(8.55, () => {
+    a._at(8.35, () => {
       a.spawnDestructible({ x: CX - 24, y: T + 6, w: 48, h: 24, vx: 0, vy: 62, hp: 3, life: 5 });
-      a.spawnBlaster({ startX: L + 32, startY: T - 170, x: L + 32, y: T - 68, angle: 0, scale: 0.95, chargeTime: ch(0.82), fireTime: 0.44 });
-      a.spawnBlaster({ startX: R - 32, startY: T - 170, x: R - 32, y: T - 68, angle: 0, scale: 0.95, chargeTime: ch(0.82), fireTime: 0.44 });
+      a.spawnBlaster({ startX: L + 32, startY: T - 170, x: L + 32, y: T - 68, angle: 0, scale: 0.92, chargeTime: ch(0.82), fireTime: 0.42 });
+      a.spawnBlaster({ startX: R - 32, startY: T - 170, x: R - 32, y: T - 68, angle: 0, scale: 0.92, chargeTime: ch(0.82), fireTime: 0.42 });
     });
   },
 
-  // 16. NEW Phase 4: Abyssal Clockwork (4-Wall Clockwise Slams + 5-Spoke Orbiting Wheels + Blaster Sweep)
+  // 16. Phase 4: Flip-Flop Gravity (Gravity Slams -> 180-deg Camera Flip + Pendulum Sweep)
   abyssalClockwork(a, opts) {
-    a.targetBoxW = 200;
+    a.targetBoxW = 210;
     a.targetBoxH = 190;
     a.initialSoulMode = 'blue';
     a.initialGravity = 'down';
@@ -2188,55 +2512,45 @@ const ATTACK_BUILDERS = {
 
     a._at(0.05, () => {
       audio.gasterSpeak();
-      a.setFourthWallMessage('4-WALL SLAMS (BECAUSE WHY NOT)', 2.4);
+      a.setFourthWallMessage('gravity checks are better upside down.', 2.3);
     });
-    a.setBoxTilt((t) => (t > 6.5 ? Math.sin((t - 6.5) * 2.6) * 0.065 : 0));
 
-    const clockSlams = [
-      { t: 0.35, dir: 'down', warn: { x: L + 3, y: B - 28, w: 194, h: 25 } },
+    const slams = [
+      { t: 0.35, dir: 'down', warn: { x: L + 3, y: B - 28, w: 204, h: 25 } },
       { t: 1.75, dir: 'left', warn: { x: L + 3, y: T + 3, w: 25, h: 184 } },
-      { t: 3.15, dir: 'up', warn: { x: L + 3, y: T + 3, w: 194, h: 25 } },
-      { t: 4.55, dir: 'right', warn: { x: R - 28, y: T + 3, w: 25, h: 184 } }
+      { t: 3.15, dir: 'up', warn: { x: L + 3, y: T + 3, w: 204, h: 25 } }
     ];
-
-    for (const s of clockSlams) {
+    for (const s of slams) {
       a._at(s.t, (_, api) => {
         api.slamSoul(s.dir);
         a.spawnWarning({ ...s.warn, duration: 0.56, label: '!' });
       });
       a._at(s.t + 0.58, () => {
-        if (s.dir === 'down') {
-          for (let bx = L + 6; bx < R - 10; bx += 14) a.spawnBone({ x: bx, y: B - 24, w: 9, h: 24, life: 0.25 });
-        } else if (s.dir === 'up') {
-          for (let bx = L + 6; bx < R - 10; bx += 14) a.spawnBone({ x: bx, y: T, w: 9, h: 24, life: 0.25 });
-        } else if (s.dir === 'left') {
-          for (let by = T + 6; by < B - 10; by += 14) a.spawnBone({ x: L, y: by, w: 24, h: 9, orientation: 'horizontal', life: 0.25 });
-        } else {
-          for (let by = T + 6; by < B - 10; by += 14) a.spawnBone({ x: R - 24, y: by, w: 24, h: 9, orientation: 'horizontal', life: 0.25 });
-        }
+        if (s.dir === 'down') for (let bx = L + 6; bx < R - 10; bx += 14) a.spawnBone({ x: bx, y: B - 24, w: 9, h: 24, life: 0.25 });
+        else if (s.dir === 'up') for (let bx = L + 6; bx < R - 10; bx += 14) a.spawnBone({ x: bx, y: T, w: 9, h: 24, life: 0.25 });
+        else for (let by = T + 6; by < B - 10; by += 14) a.spawnBone({ x: L, y: by, w: 24, h: 9, orientation: 'horizontal', life: 0.25 });
       });
     }
 
-    // Switch Red -> Double 5-spoke Void Wheels + Diagonal Aimed Blasters
-    a._at(6.15, (_, api) => {
+    a._at(4.55, (_, api) => {
       api.setSoulMode('red');
-      a.spawnWheel({ x: R + 42, y: CY - 42, vx: -128, radius: 24, vAngle: 3.0, spokes: 5, color: 'purple' });
-      a.spawnWheel({ x: L - 42, y: CY + 42, vx: 128, radius: 24, vAngle: -3.0, spokes: 5, color: 'white' });
+      a.setArenaFlip(true, '▼ FLIP-FLOP! ▼');
+      a.spawnPendulum({ pivotX: CX, pivotY: T, length: 112, maxAngle: 0.72, freq: 2.9, color: 'white', life: 4.5 });
     });
 
-    a._at(8.15, (_, api) => {
-      a.spawnBlaster({ startX: CX - 240, startY: T - 140, x: CX - 140, y: T - 58, angle: aimAngleTo(CX - 140, T - 58, api.soul.x, api.soul.y), scale: 0.96, chargeTime: ch(0.74), fireTime: 0.42 });
-      a.spawnBlaster({ startX: CX + 240, startY: T - 140, x: CX + 140, y: T - 58, angle: aimAngleTo(CX + 140, T - 58, api.soul.x, api.soul.y), scale: 0.96, chargeTime: ch(0.74), fireTime: 0.42 });
+    a._at(7.45, () => {
+      a.setArenaFlip(false, '▲ RIGHT SIDE UP ▲');
     });
 
-    a._at(9.55, () => {
-      a.spawnBlaster({ startX: L - 160, startY: CY, x: L - 72, y: CY, angle: -Math.PI / 2, scale: 0.96, chargeTime: ch(0.72), fireTime: 0.44 });
+    a._at(8.55, (_, api) => {
+      a.spawnBlaster({ startX: CX - 240, startY: T - 140, x: CX - 140, y: T - 58, angle: aimAngleTo(CX - 140, T - 58, api.soul.x, api.soul.y), scale: 0.94, chargeTime: ch(0.74), fireTime: 0.42 });
+      a.spawnBlaster({ startX: CX + 240, startY: T - 140, x: CX + 140, y: T - 58, angle: aimAngleTo(CX + 140, T - 58, api.soul.x, api.soul.y), scale: 0.94, chargeTime: ch(0.74), fireTime: 0.42 });
     });
   },
 
-  // 14. Phase 4 / Secret Climax: Enigmatic Dual Finale (Red -> Green -> Yellow -> Blue -> Red)
+  // 17. Phase 4: Shift Change (4-SOUL Baton Pass)
   gasterDualFinale(a, opts) {
-    a.targetBoxW = 230;
+    a.targetBoxW = 236;
     a.targetBoxH = 180;
     a.initialSoulMode = 'red';
     a.initialGravity = 'down';
@@ -2250,36 +2564,22 @@ const ATTACK_BUILDERS = {
     const CX = a.boxCenterX(opts);
     const CY = a.boxCenterY(opts);
 
-    // Move Battle Box smoothly during Act 1 (0..2.7s), settling back to (0,0) before Green SOUL Act 2
-    a.setBoxMotion((t) => {
-      if (t >= 2.75) return { x: 0, y: 0 };
-      const env = Math.min(1, t / 0.5) * Math.min(1, Math.max(0, (2.75 - t) / 0.5));
-      return {
-        x: Math.sin(t * 2.4) * 20 * env,
-        y: Math.cos(t * 2.0) * 12 * env
-      };
-    });
-
-    // Act 1 (0.0 - 2.8s): Red SOUL + Bone Wheels + Corner Blasters
     a._at(0.05, () => {
       audio.gasterSpeak();
-      a.setFourthWallMessage('⚠ RANDOM GASTER CAMEO ACTIVATED', 2.5);
-      a.spawnWarning({ x: L + 20, y: T + 10, w: a.targetBoxW - 40, h: 24, duration: 0.65, color: '#c480ff', label: 'FINALE' });
-    });
-    a.setBoxTilt((t) => (t < 2.75 || t > 8.95 ? Math.sin(t * 2.8) * 0.07 : 0));
-    a._at(0.45, () => {
-      a.spawnWheel({ x: R + 45, y: CY - 38, vx: -135, radius: 24, vAngle: 2.8, spokes: 4 });
-      a.spawnWheel({ x: L - 45, y: CY + 38, vx: 135, radius: 24, vAngle: -2.8, spokes: 4 });
-    });
-    a._at(1.45, () => {
-      a.spawnBlaster({ startX: CX - 240, startY: T - 140, x: CX - 140, y: T - 60, angle: aimAngleTo(CX - 140, T - 60, CX, CY), scale: 0.95, chargeTime: 0.70, fireTime: 0.40 });
-      a.spawnBlaster({ startX: CX + 240, startY: T - 140, x: CX + 140, y: T - 60, angle: aimAngleTo(CX + 140, T - 60, CX, CY), scale: 0.95, chargeTime: 0.70, fireTime: 0.40 });
+      a.setFourthWallMessage('changing mechanics before you settle in.', 2.4);
+      a.spawnWarning({ x: L + 20, y: T + 10, w: a.targetBoxW - 40, h: 24, duration: 0.65, color: '#c480ff', label: 'SHIFT' });
     });
 
-    // Act 2 (2.85 - 5.4s): Blackout cut -> Green SOUL Spear Volley
+    // Act 1: Red Tide + Ricochet
+    a._at(0.45, () => {
+      a.spawnWaveBones({ edge: 'bottom', startOffset: 6, count: 16, spacing: 14, baseLen: 40, amp: 20, freq: 3.4, waveSpeed: 0.45, color: 'white', life: 2.3 });
+      a.spawnRicochet({ x: R - 20, y: T + 20, vx: -135, vy: 110, bouncesLeft: 3, color: 'orange', life: 2.3 });
+    });
+
+    // Act 2: Green Guard
     a._at(2.85, (_, api) => {
-      a.bones = [];
-      a.wheels = [];
+      a.waveBones = [];
+      a.ricochets = [];
       a.blackoutFlash = 0.12;
       audio.blackout();
       api.setSoulMode('green');
@@ -2293,7 +2593,7 @@ const ATTACK_BUILDERS = {
       { t: 4.80, dir: 'down', speed: 225, dist: 185, color: 'red' }
     ]);
 
-    // Act 3 (5.55 - 7.8s): Blackout cut -> Yellow SOUL Cracked Barrier Breakout
+    // Act 3: Yellow Targets
     a._at(5.55, (_, api) => {
       a.spears = [];
       a.blackoutFlash = 0.12;
@@ -2302,119 +2602,72 @@ const ATTACK_BUILDERS = {
     });
     scheduleCrackedRow(a, opts, 5.75, { count: 6, h: 18, vy: 82, hp: 1 });
 
-    // Act 4 (7.85 - 11.4s): Blue Slam -> Red Dual Sans & Gaster Symmetrical Blasters
+    // Act 4: Blue Slam + Paired Blasters
     a._at(7.85, (_, api) => {
       a.destructibles = [];
       a.blackoutFlash = 0.12;
       audio.blackout();
-      api.setSoulMode('blue', 'down');
       api.slamSoul('down');
       a.spawnWarning({ x: L + 3, y: B - 28, w: a.targetBoxW - 6, h: 25, duration: 0.60, label: '!' });
     });
     a._at(8.47, () => {
-      for (let bx = L + 6; bx < R - 10; bx += 14) {
-        a.spawnBone({ x: bx, y: B - 24, w: 9, h: 24, life: 0.25 });
-      }
+      for (let bx = L + 6; bx < R - 10; bx += 14) a.spawnBone({ x: bx, y: B - 24, w: 9, h: 24, life: 0.25 });
     });
     a._at(9.05, (_, api) => {
       api.setSoulMode('red');
-      audio.gasterSpeak();
-      a.spawnBlaster({ startX: L - 160, startY: CY - 44, x: L - 72, y: CY - 44, angle: -Math.PI / 2, scale: 1.0, chargeTime: 0.72, fireTime: 0.44 });
-      a.spawnBlaster({ startX: R + 160, startY: CY + 44, x: R + 72, y: CY + 44, angle: Math.PI / 2, scale: 1.0, chargeTime: 0.72, fireTime: 0.44 });
-    });
-    a._at(9.95, () => {
-      a.spawnBlaster({ startX: CX - 56, startY: T - 170, x: CX - 56, y: T - 70, angle: 0, scale: 1.05, chargeTime: 0.70, fireTime: 0.48 });
-      a.spawnBlaster({ startX: CX + 56, startY: T - 170, x: CX + 56, y: T - 70, angle: 0, scale: 1.05, chargeTime: 0.70, fireTime: 0.48 });
+      a.spawnBlaster({ startX: CX - 56, startY: T - 170, x: CX - 56, y: T - 70, angle: 0, scale: 1.0, chargeTime: 0.72, fireTime: 0.44 });
+      a.spawnBlaster({ startX: CX + 56, startY: T - 170, x: CX + 56, y: T - 70, angle: 0, scale: 1.0, chargeTime: 0.72, fireTime: 0.44 });
     });
   },
 
-  // 15. Phase 4 / Ultimate: Void Singularity (Yellow Charge -> Green Spears -> Blue Slam -> Red Ring)
+  // 18. Phase 4: Pulse Collapse (Expanding Pulse Rings + Wind Current + Shrinking Box)
   voidSingularity(a, opts) {
-    a.targetBoxW = 224;
-    a.targetBoxH = 180;
-    a.initialSoulMode = 'yellow';
+    a.targetBoxW = 240;
+    a.targetBoxH = 186;
+    a.initialSoulMode = 'red';
     a.initialGravity = 'down';
     a.duration = 11.4;
     a.gasterActive = true;
 
     const L = a.boxLeft(opts);
-    const R = a.boxRight(opts);
     const T = a.boxTop(opts);
-    const B = a.boxBottom(opts);
     const CX = a.boxCenterX(opts);
     const CY = a.boxCenterY(opts);
 
-    // Act 1 (0.0 - 2.8s): Yellow SOUL Charge Shot Breakout
+    a.setBoxSize((t) => {
+      const shrink = Math.min(1, t / 8.5);
+      return { w: Math.round(240 - shrink * 48), h: Math.round(186 - shrink * 36) };
+    });
+    a.setWind((t) => ({ x: Math.sin(t * 0.9) * 58, y: 0 }));
+
     a._at(0.05, () => {
       audio.gasterSpeak();
-      a.setFourthWallMessage('⚠ FAN GAME #4,827: FOUR SOULS AT ONCE', 2.6);
-      a.spawnWarning({ x: L + 18, y: T + 10, w: a.targetBoxW - 36, h: 24, duration: 0.65, color: '#ffef3f', label: 'SINGULARITY' });
-    });
-    a.setBoxTilt((t) => (t < 2.75 || t > 7.85 ? Math.cos(t * 2.5) * 0.06 : 0));
-    scheduleCrackedRow(a, opts, 0.45, {
-      count: 6,
-      h: 18,
-      vy: 74,
-      hpFn: (i) => (i === 2 || i === 3 ? 2 : 1)
-    });
-    scheduleCrackedRow(a, opts, 1.55, { count: 6, h: 18, vy: 76, hp: 1 });
-
-    // Act 2 (2.85 - 5.3s): Blackout -> Green SOUL Spear Storm
-    a._at(2.85, (_, api) => {
-      a.destructibles = [];
-      a.shots = [];
-      a.blackoutFlash = 0.12;
-      audio.blackout();
-      api.setSoulMode('green');
-    });
-    scheduleSpearVolley(a, opts, [
-      { t: 3.10, dir: 'up', speed: 215, dist: 185, color: 'cyan' },
-      { t: 3.45, dir: 'right', speed: 215, dist: 185, color: 'cyan' },
-      { t: 3.80, dir: 'down', speed: 215, dist: 185, color: 'red' },
-      { t: 4.15, dir: 'left', speed: 185, dist: 185, color: 'green' },
-      { t: 4.50, dir: 'up', speed: 215, dist: 185, color: 'red' },
-      { t: 4.85, dir: 'left', speed: 215, dist: 185, color: 'cyan' }
-    ]);
-
-    // Act 3 (5.40 - 7.75s): Blackout -> Blue SOUL Down & Left Slams
-    a._at(5.40, (_, api) => {
-      a.spears = [];
-      a.blackoutFlash = 0.12;
-      audio.blackout();
-      api.slamSoul('down');
-      a.spawnWarning({ x: L + 3, y: B - 28, w: a.targetBoxW - 6, h: 25, duration: 0.62, label: '!' });
-    });
-    a._at(6.04, () => {
-      for (let bx = L + 6; bx < R - 10; bx += 14) {
-        a.spawnBone({ x: bx, y: B - 24, w: 9, h: 24, life: 0.25 });
-      }
-    });
-    a._at(6.55, (_, api) => {
-      api.slamSoul('left');
-      a.spawnWarning({ x: L + 3, y: T + 3, w: 25, h: a.targetBoxH - 6, duration: 0.62, label: '!' });
-    });
-    a._at(7.19, () => {
-      for (let by = T + 6; by < B - 10; by += 14) {
-        a.spawnBone({ x: L, y: by, w: 24, h: 9, orientation: 'horizontal', life: 0.25 });
-      }
+      a.spawnWarning({ x: L + 18, y: T + 10, w: a.targetBoxW - 36, h: 24, duration: 0.65, color: '#e879f9', label: 'COLLAPSE' });
     });
 
-    // Act 4 (7.80 - 11.4s): Red SOUL Paired Gaster Blaster Finish
-    a._at(7.80, (_, api) => {
-      api.setSoulMode('red');
-      audio.gasterSpeak();
+    a._at(0.65, () => {
+      a.spawnPulseRing({ cx: CX, cy: CY, radius: 14, maxRadius: 155, speed: 82, gapAngle: 0, gapWidth: 1.4, rotSpeed: 0.7, color: 'cyan' });
     });
-    a._at(8.05, () => {
-      a.spawnBlaster({ startX: CX - 60, startY: T - 170, x: CX - 60, y: T - 70, angle: 0, scale: 1.0, chargeTime: 0.72, fireTime: 0.44 });
-      a.spawnBlaster({ startX: CX + 60, startY: T - 170, x: CX + 60, y: T - 70, angle: 0, scale: 1.0, chargeTime: 0.72, fireTime: 0.44 });
+    a._at(2.35, () => {
+      a.spawnPulseRing({ cx: CX, cy: CY, radius: 14, maxRadius: 155, speed: 86, gapAngle: Math.PI, gapWidth: 1.35, rotSpeed: -0.7, color: 'white' });
     });
-    a._at(9.25, () => {
-      a.spawnBlaster({ startX: L - 160, startY: CY - 42, x: L - 72, y: CY - 42, angle: -Math.PI / 2, scale: 1.0, chargeTime: 0.72, fireTime: 0.44 });
-      a.spawnBlaster({ startX: R + 160, startY: CY + 42, x: R + 72, y: CY + 42, angle: Math.PI / 2, scale: 1.0, chargeTime: 0.72, fireTime: 0.44 });
+    a._at(4.05, () => {
+      a.spawnPulseRing({ cx: CX, cy: CY, radius: 14, maxRadius: 155, speed: 88, gapAngle: Math.PI / 2, gapWidth: 1.35, rotSpeed: 0.75, color: 'orange' });
+    });
+    a._at(5.85, () => {
+      a.spawnPulseRing({ cx: CX, cy: CY, radius: 14, maxRadius: 155, speed: 92, gapAngle: -Math.PI / 2, gapWidth: 1.35, rotSpeed: -0.75, color: 'cyan' });
+    });
+
+    a._at(7.65, () => {
+      a.spawnBlaster({ startX: CX - 56, startY: T - 170, x: CX - 56, y: T - 70, angle: 0, scale: 0.96, chargeTime: 0.76, fireTime: 0.44 });
+      a.spawnBlaster({ startX: CX + 56, startY: T - 170, x: CX + 56, y: T - 70, angle: 0, scale: 0.96, chargeTime: 0.76, fireTime: 0.44 });
+    });
+    a._at(9.35, () => {
+      a.spawnBlaster({ startX: L - 160, startY: CY, x: L - 72, y: CY, angle: -Math.PI / 2, scale: 0.96, chargeTime: 0.76, fireTime: 0.44 });
     });
   },
 
-  // 16. Phase 5: Purple Web Matrix (3-Line Web Dodging + Rail Blasters)
+  // 19. Phase 5: Web Surf (Purple 3-Rails + Rising Bone Tides)
   purpleWebWeave(a, opts) {
     a.targetBoxW = 330;
     a.targetBoxH = 160;
@@ -2427,8 +2680,7 @@ const ATTACK_BUILDERS = {
     const T = a.boxTop(opts);
     const webY = (railIdx) => T + a.targetBoxH * [0.24, 0.50, 0.76][railIdx];
 
-    a._at(0.25, () => a.setFourthWallMessage('BORROWED MUFFET RAILS ACTIVATED', 2.2));
-    a.setBoxTilt((t) => (t > 6.2 ? Math.sin((t - 6.2) * 2.2) * 0.045 : 0));
+    a._at(0.25, () => a.setFourthWallMessage('spider silks rented out for phase 5.', 2.2));
 
     const spawnRailPack = (railIdx, side, color = 'purple', spd = 175) => {
       const fromLeft = side === 'left';
@@ -2444,14 +2696,12 @@ const ATTACK_BUILDERS = {
       });
     };
 
-    // Act 1: Rhythmic 2-of-3 rail waves (always leaves 1 clean safe rail)
     const waves = [
-      { t: 0.45, safe: 2, side: 'right', spd: 170 },
-      { t: 1.25, safe: 0, side: 'left', spd: 175 },
+      { t: 0.45, safe: 2, side: 'right', spd: 175 },
+      { t: 1.25, safe: 0, side: 'left', spd: 180 },
       { t: 2.05, safe: 1, side: 'right', spd: 185 },
-      { t: 2.85, safe: 2, side: 'left', spd: 185 },
-      { t: 3.65, safe: 0, side: 'right', spd: 195 },
-      { t: 4.45, safe: 1, side: 'left', spd: 195 }
+      { t: 2.85, safe: 2, side: 'left', spd: 188 },
+      { t: 3.65, safe: 0, side: 'right', spd: 192 }
     ];
     for (const w of waves) {
       a._at(w.t, () => {
@@ -2461,28 +2711,32 @@ const ATTACK_BUILDERS = {
       });
     }
 
-    // Mid-pattern healing green bone drifting safely along middle rail
-    a._at(5.25, () => spawnRailPack(1, 'right', 'green', 155));
-
-    // Act 2: Horizontal Rail Blasters + opposite rail sweep
-    a._at(5.85, () => {
-      a.spawnBlaster({ startX: L - 150, startY: webY(0), x: L - 72, y: webY(0), angle: -Math.PI / 2, scale: 0.9, chargeTime: 0.78, fireTime: 0.4 });
-      spawnRailPack(2, 'right', 'purple', 180);
+    // Bottom rail surf tide forcing top/mid rails cleanly
+    a._at(4.55, () => {
+      a.spawnWaveBones({
+        edge: 'bottom',
+        startOffset: 6,
+        count: 23,
+        spacing: 13.8,
+        baseLen: 42,
+        amp: 12,
+        freq: 3.8,
+        waveSpeed: 0.48,
+        color: 'white',
+        life: 3.4
+      });
+      spawnRailPack(0, 'left', 'purple', 182);
     });
+
+    a._at(5.85, () => spawnRailPack(1, 'right', 'green', 165));
+
     a._at(7.15, () => {
-      a.spawnBlaster({ startX: R + 150, startY: webY(2), x: R + 72, y: webY(2), angle: Math.PI / 2, scale: 0.9, chargeTime: 0.78, fireTime: 0.4 });
-      spawnRailPack(0, 'left', 'purple', 185);
-    });
-
-    // Act 3: Final outer rail pincer keeping Rail 1 clean
-    a._at(8.35, () => {
-      a.setFourthWallMessage('PHASE 5 EXISTS FOR NO REASON', 2.0);
-      a.spawnBlaster({ startX: L - 150, startY: webY(0), x: L - 72, y: webY(0), angle: -Math.PI / 2, scale: 0.9, chargeTime: 0.76, fireTime: 0.42 });
-      a.spawnBlaster({ startX: R + 150, startY: webY(2), x: R + 72, y: webY(2), angle: Math.PI / 2, scale: 0.9, chargeTime: 0.76, fireTime: 0.42 });
+      a.spawnBlaster({ startX: L - 150, startY: webY(0), x: L - 72, y: webY(0), angle: -Math.PI / 2, scale: 0.9, chargeTime: 0.78, fireTime: 0.42 });
+      a.spawnBlaster({ startX: R + 150, startY: webY(2), x: R + 72, y: webY(2), angle: Math.PI / 2, scale: 0.9, chargeTime: 0.78, fireTime: 0.42 });
     });
   },
 
-  // 17. Phase 5: Arcane Rune Storm (Purple Web -> Red SOUL Bone Wheels & Crossfire)
+  // 20. Phase 5: Inverted Pendulum (180-deg Flipped Purple Rails + Swinging Pendulums)
   gasterRuneBarrage(a, opts) {
     a.targetBoxW = 310;
     a.targetBoxH = 166;
@@ -2497,16 +2751,14 @@ const ATTACK_BUILDERS = {
     const CY = a.boxCenterY(opts);
     const webY = (railIdx) => T + a.targetBoxH * [0.24, 0.50, 0.76][railIdx];
 
-    a._at(0.2, () => a.setFourthWallMessage('MANDATORY ENTRY 17 QUOTE', 2.4));
-    a.setBoxTilt((t) => Math.sin(t * 2.0) * 0.05);
+    a._at(0.20, () => a.setFourthWallMessage('upside down on puppet strings.', 2.2));
+    a._at(0.65, () => a.setArenaFlip(true, '▼ INVERTED RAILS! ▼'));
 
-    const railWaves = [
+    [
       { t: 0.45, rails: [0, 2], side: 'right', spd: 185 },
-      { t: 1.25, rails: [1], side: 'left', spd: 190 },
-      { t: 2.05, rails: [0, 1], side: 'right', spd: 195 },
-      { t: 2.85, rails: [1, 2], side: 'left', spd: 195 }
-    ];
-    for (const rw of railWaves) {
+      { t: 1.55, rails: [1], side: 'left', spd: 190 },
+      { t: 2.65, rails: [0, 1], side: 'right', spd: 192 }
+    ].forEach((rw) => {
       a._at(rw.t, () => {
         for (const r of rw.rails) {
           const fromLeft = rw.side === 'left';
@@ -2516,81 +2768,33 @@ const ATTACK_BUILDERS = {
             w: 22,
             h: 16,
             vx: fromLeft ? rw.spd : -rw.spd,
-            vy: 0,
             color: r === 1 ? 'white' : 'purple',
             orientation: 'horizontal'
           });
         }
       });
-    }
-
-    a._at(3.65, () => {
-      a.spawnBlaster({ startX: L - 150, startY: webY(1), x: L - 72, y: webY(1), angle: -Math.PI / 2, scale: 0.9, chargeTime: 0.76, fireTime: 0.42 });
     });
 
-    // Act 2: Switch to Red SOUL -> Arcane rotating bone wheels & corner blasters
-    a._at(4.95, (_, api) => {
+    a._at(4.15, (_, api) => {
       a.blackoutFlash = 0.14;
       audio.blackout();
       api.setSoulMode('red');
+      a.spawnPendulum({ pivotX: CX - 65, pivotY: T, length: 108, maxAngle: 0.65, freq: 2.7, phase: 0, color: 'white', life: 5.0 });
+      a.spawnPendulum({ pivotX: CX + 65, pivotY: T, length: 108, maxAngle: 0.65, freq: 2.7, phase: Math.PI, color: 'white', life: 5.0 });
     });
 
-    a._at(5.35, () => {
-      a.spawnWheel({
-        x: R + 45,
-        y: CY - 34,
-        vx: -118,
-        vy: 0,
-        radius: 28,
-        spokes: 4,
-        vAngle: 3.1,
-        color: 'purple',
-        life: 4.5
-      });
-      a.spawnWheel({
-        x: L - 45,
-        y: CY + 34,
-        vx: 118,
-        vy: 0,
-        radius: 28,
-        spokes: 4,
-        vAngle: -3.1,
-        color: 'white',
-        life: 4.5
-      });
-    });
+    a._at(7.35, () => a.setArenaFlip(false, '▲ RIGHT SIDE UP ▲'));
 
-    a._at(7.25, () => {
-      a.spawnBlaster({
-        startX: L - 130,
-        startY: T - 110,
-        x: L - 54,
-        y: T - 46,
-        angle: aimAngleTo(L - 54, T - 46, CX, CY),
-        scale: 0.95,
-        chargeTime: 0.78,
-        fireTime: 0.42
-      });
-    });
-
-    a._at(8.55, () => {
-      a.spawnBlaster({
-        startX: R + 130,
-        startY: T - 110,
-        x: R + 54,
-        y: T - 46,
-        angle: aimAngleTo(R + 54, T - 46, CX, CY),
-        scale: 0.95,
-        chargeTime: 0.78,
-        fireTime: 0.42
-      });
+    a._at(8.25, () => {
+      a.spawnBlaster({ startX: L - 130, startY: T - 110, x: L - 54, y: T - 46, angle: aimAngleTo(L - 54, T - 46, CX, CY), scale: 0.94, chargeTime: 0.78, fireTime: 0.42 });
+      a.spawnBlaster({ startX: R + 130, startY: T - 110, x: R + 54, y: T - 46, angle: aimAngleTo(R + 54, T - 46, CX, CY), scale: 0.94, chargeTime: 0.78, fireTime: 0.42 });
     });
   },
 
-  // 18. Phase 5: Dimensional Shatter (Yellow Charge -> Blue Ceiling Slam -> Purple 3-Rail Finale)
+  // 21. Phase 5: Conveyor Chaos (Wind Current + Yellow Shooter + Purple Rails)
   voidShatterCascade(a, opts) {
     a.targetBoxW = 290;
-    a.targetBoxH = 164;
+    a.targetBoxH = 166;
     a.initialSoulMode = 'yellow';
     a.duration = 11.4;
     a.gasterActive = true;
@@ -2601,88 +2805,62 @@ const ATTACK_BUILDERS = {
     const B = a.boxBottom(opts);
     const webY = (railIdx) => T + a.targetBoxH * [0.24, 0.50, 0.76][railIdx];
 
-    a._at(0.2, () => a.setFourthWallMessage('DEV RAN OUT OF IDEAS AT PHASE 5', 2.4));
+    a.setWind((t) => (t < 7.2 ? { x: Math.cos(t * 1.4) * 65, y: 0 } : { x: 0, y: 0 }));
 
-    // Act 1 (0.4 - 3.6s): Yellow Justice descending cracked walls + upper blaster
+    a._at(0.20, () => a.setFourthWallMessage('strong draft in room 269.', 2.2));
+
     scheduleCrackedRow(a, opts, 0.45, { count: 6, h: 18, vy: 72, hp: 2 });
-    scheduleCrackedRow(a, opts, 1.85, { count: 6, h: 18, vy: 76, hp: 1 });
-    a._at(2.15, () => {
+    a._at(2.10, () => {
+      a.spawnRicochet({ x: L + 22, y: T + 22, vx: 138, vy: 95, bouncesLeft: 3, color: 'white', life: 3.5 });
       a.spawnBlaster({ startX: L - 150, startY: T + 34, x: L - 72, y: T + 34, angle: -Math.PI / 2, scale: 0.88, chargeTime: 0.78, fireTime: 0.4 });
     });
 
-    // Act 2 (3.85 - 7.1s): Blue SOUL Ceiling Slam + Down Slam with warning!
-    a._at(3.85, (_, api) => {
+    a._at(4.05, (_, api) => {
       a.destructibles = [];
+      a.ricochets = [];
       a.shots = [];
       a.blackoutFlash = 0.12;
       audio.blackout();
       api.slamSoul('up');
       a.spawnWarning({ x: L + 3, y: T + 3, w: a.targetBoxW - 6, h: 25, duration: 0.65, label: '!' });
     });
-    a._at(4.52, () => {
-      for (let bx = L + 6; bx < R - 10; bx += 14) {
-        a.spawnBone({ x: bx, y: T, w: 9, h: 22, life: 0.28 });
-      }
+    a._at(4.72, () => {
+      for (let bx = L + 6; bx < R - 10; bx += 14) a.spawnBone({ x: bx, y: T, w: 9, h: 22, life: 0.28 });
     });
-    a._at(5.25, (_, api) => {
+    a._at(5.55, (_, api) => {
       api.slamSoul('down');
       a.spawnWarning({ x: L + 3, y: B - 28, w: a.targetBoxW - 6, h: 25, duration: 0.65, label: '!' });
     });
-    a._at(5.92, () => {
-      for (let bx = L + 6; bx < R - 10; bx += 14) {
-        a.spawnBone({ x: bx, y: B - 22, w: 9, h: 22, life: 0.28 });
-      }
+    a._at(6.22, () => {
+      for (let bx = L + 6; bx < R - 10; bx += 14) a.spawnBone({ x: bx, y: B - 22, w: 9, h: 22, life: 0.28 });
     });
 
-    // Act 3 (7.25 - 11.2s): Purple SOUL 3-rail finale + healing bone
-    a._at(7.25, (_, api) => {
+    a._at(7.35, (_, api) => {
       a.blackoutFlash = 0.12;
       audio.blackout();
       api.setSoulMode('purple');
     });
-    const finalRails = [
-      { t: 7.55, safe: 0, side: 'right' },
-      { t: 8.35, safe: 2, side: 'left' },
-      { t: 9.15, safe: 1, side: 'right' }
-    ];
-    for (const fw of finalRails) {
+    [
+      { t: 7.65, safe: 0, side: 'right' },
+      { t: 8.45, safe: 2, side: 'left' },
+      { t: 9.25, safe: 1, side: 'right' }
+    ].forEach((fw) => {
       a._at(fw.t, () => {
         for (let r = 0; r < 3; r++) {
           if (r === fw.safe) continue;
           const fromLeft = fw.side === 'left';
-          a.spawnBone({
-            x: fromLeft ? L - 26 : R + 8,
-            y: webY(r) - 8,
-            w: 22,
-            h: 16,
-            vx: fromLeft ? 190 : -190,
-            vy: 0,
-            color: r === 1 ? 'white' : 'purple',
-            orientation: 'horizontal'
-          });
+          a.spawnBone({ x: fromLeft ? L - 26 : R + 8, y: webY(r) - 8, w: 22, h: 16, vx: fromLeft ? 190 : -190, color: r === 1 ? 'white' : 'purple', orientation: 'horizontal' });
         }
-      });
-    }
-    a._at(9.85, () => {
-      a.spawnBone({
-        x: R + 8,
-        y: webY(1) - 8,
-        w: 20,
-        h: 16,
-        vx: -165,
-        vy: 0,
-        color: 'green',
-        orientation: 'horizontal'
       });
     });
   },
 
-  // 19. Phase 5: DARKER YET DARKER (5-SOUL Grand Climax vs W.D. Gaster Unbound)
+  // 22. Phase 5: Total Inversion (Double 180-deg Flip + Pulse Rings + Multi-SOUL)
   darkerYetDarker(a, opts) {
-    a.targetBoxW = 300;
+    a.targetBoxW = 290;
     a.targetBoxH = 166;
-    a.initialSoulMode = 'purple';
-    a.duration = 12.6;
+    a.initialSoulMode = 'red';
+    a.duration = 12.4;
     a.gasterActive = true;
 
     const L = a.boxLeft(opts);
@@ -2690,105 +2868,59 @@ const ATTACK_BUILDERS = {
     const T = a.boxTop(opts);
     const B = a.boxBottom(opts);
     const CX = a.boxCenterX(opts);
-    const webY = (railIdx) => T + a.targetBoxH * [0.24, 0.50, 0.76][railIdx];
+    const CY = a.boxCenterY(opts);
 
-    a._at(0.15, () => a.setFourthWallMessage('YES, DARKER YET DARKER. AGAIN.', 2.6));
-    a.setBoxTilt((t) => (t > 8.0 ? Math.sin((t - 8.0) * 2.1) * 0.055 : 0));
+    a._at(0.15, () => a.setFourthWallMessage('yes, it gets flipped twice.', 2.3));
+    a.setBoxTilt((t) => (t > 8.2 ? Math.sin((t - 8.2) * 2.1) * 0.05 : 0));
 
-    // Act 1 (0.35 - 2.7s): Purple 3-rail opening
-    const pOpen = [
-      { t: 0.45, safe: 2, side: 'right' },
-      { t: 1.25, safe: 0, side: 'left' },
-      { t: 2.05, safe: 1, side: 'right' }
-    ];
-    for (const pw of pOpen) {
-      a._at(pw.t, () => {
-        for (let r = 0; r < 3; r++) {
-          if (r === pw.safe) continue;
-          const fromLeft = pw.side === 'left';
-          a.spawnBone({
-            x: fromLeft ? L - 26 : R + 8,
-            y: webY(r) - 8,
-            w: 22,
-            h: 16,
-            vx: fromLeft ? 185 : -185,
-            vy: 0,
-            color: 'purple',
-            orientation: 'horizontal'
-          });
-        }
-      });
-    }
+    a._at(0.45, () => {
+      a.spawnWaveBones({ edge: 'bottom', startOffset: 6, count: 20, spacing: 14, baseLen: 38, amp: 20, freq: 3.4, waveSpeed: 0.45, color: 'white', life: 4.5 });
+      a.spawnPulseRing({ cx: CX, cy: CY, radius: 16, maxRadius: 165, speed: 90, gapAngle: 0, gapWidth: 1.4, color: 'cyan' });
+    });
 
-    // Act 2 (2.85 - 5.2s): Green SOUL Spear Rhythm
-    a._at(2.85, (_, api) => {
-      a.bones = [];
+    a._at(2.15, () => a.setArenaFlip(true, '▼ FLIP #1! ▼'));
+
+    a._at(3.55, (_, api) => {
+      a.waveBones = [];
       a.blackoutFlash = 0.12;
       audio.blackout();
       api.setSoulMode('green');
     });
     scheduleSpearVolley(a, opts, [
-      { t: 3.10, dir: 'up', speed: 220, dist: 190, color: 'cyan' },
-      { t: 3.45, dir: 'left', speed: 220, dist: 190, color: 'red' },
-      { t: 3.80, dir: 'down', speed: 220, dist: 190, color: 'cyan' },
-      { t: 4.15, dir: 'right', speed: 185, dist: 190, color: 'green' },
-      { t: 4.50, dir: 'up', speed: 220, dist: 190, color: 'red' },
-      { t: 4.85, dir: 'right', speed: 220, dist: 190, color: 'cyan' }
+      { t: 3.85, dir: 'up', speed: 220, dist: 190, color: 'cyan' },
+      { t: 4.25, dir: 'left', speed: 220, dist: 190, color: 'red' },
+      { t: 4.65, dir: 'down', speed: 220, dist: 190, color: 'cyan' },
+      { t: 5.05, dir: 'right', speed: 190, dist: 190, color: 'green' }
     ]);
 
-    // Act 3 (5.35 - 7.9s): Yellow SOUL Justice Surge
-    a._at(5.35, (_, api) => {
+    a._at(6.05, (_, api) => {
       a.spears = [];
-      a.blackoutFlash = 0.12;
-      audio.blackout();
+      a.setArenaFlip(false, '▲ FLIP #2! ▲');
       api.setSoulMode('yellow');
     });
-    scheduleCrackedRow(a, opts, 5.55, { count: 6, h: 18, vy: 76, hp: 2 });
-    a._at(6.65, () => {
-      a.spawnBlaster({ startX: L - 150, startY: T + 34, x: L - 72, y: T + 34, angle: -Math.PI / 2, scale: 0.85, chargeTime: 0.78, fireTime: 0.4 });
-    });
+    scheduleCrackedRow(a, opts, 6.65, { count: 6, h: 18, vy: 76, hp: 2 });
 
-    // Act 4 (8.05 - 10.1s): Blue SOUL Dual Slams
-    a._at(8.05, (_, api) => {
+    a._at(8.55, (_, api) => {
       a.destructibles = [];
-      a.shots = [];
-      a.blackoutFlash = 0.12;
-      audio.blackout();
       api.slamSoul('down');
-      a.spawnWarning({ x: L + 3, y: B - 28, w: a.targetBoxW - 6, h: 25, duration: 0.64, label: '!' });
+      a.spawnWarning({ x: L + 3, y: B - 28, w: a.targetBoxW - 6, h: 25, duration: 0.62, label: '!' });
     });
-    a._at(8.71, () => {
-      for (let bx = L + 6; bx < R - 10; bx += 14) {
-        a.spawnBone({ x: bx, y: B - 22, w: 9, h: 22, life: 0.26 });
-      }
+    a._at(9.20, () => {
+      for (let bx = L + 6; bx < R - 10; bx += 14) a.spawnBone({ x: bx, y: B - 22, w: 9, h: 22, life: 0.25 });
     });
-    a._at(9.20, (_, api) => {
-      api.slamSoul('right');
-      a.spawnWarning({ x: R - 28, y: T + 3, w: 25, h: a.targetBoxH - 6, duration: 0.64, label: '!' });
-    });
-    a._at(9.86, () => {
-      for (let by = T + 6; by < B - 10; by += 14) {
-        a.spawnBone({ x: R - 22, y: by, w: 22, h: 9, orientation: 'horizontal', life: 0.26 });
-      }
-    });
-
-    // Act 5 (10.35 - 12.5s): Red SOUL 4-Corner Blaster Finale
-    a._at(10.35, (_, api) => {
+    a._at(10.15, (_, api) => {
       api.setSoulMode('red');
-      a.setFourthWallMessage('TOO MANY TIMELINES! PLAY ORIGINAL!', 2.2);
-    });
-    a._at(10.55, () => {
-      a.spawnBlaster({ startX: CX - 64, startY: T - 170, x: CX - 64, y: T - 70, angle: 0, scale: 0.98, chargeTime: 0.74, fireTime: 0.44 });
-      a.spawnBlaster({ startX: CX + 64, startY: T - 170, x: CX + 64, y: T - 70, angle: 0, scale: 0.98, chargeTime: 0.74, fireTime: 0.44 });
+      a.spawnBlaster({ startX: CX - 64, startY: T - 170, x: CX - 64, y: T - 70, angle: 0, scale: 0.96, chargeTime: 0.74, fireTime: 0.44 });
+      a.spawnBlaster({ startX: CX + 64, startY: T - 170, x: CX + 64, y: T - 70, angle: 0, scale: 0.96, chargeTime: 0.74, fireTime: 0.44 });
     });
   },
 
-  // 23. NEW Phase 5 Final Climax: LAST NIGHT APOCALYPSE (True Hardcore 5-SOUL Gauntlet)
+  // 23. Phase 5 Grand Finale: Still Undercooked (All Mechanics Medley)
   lastNightApocalypse(a, opts) {
-    a.targetBoxW = 310;
-    a.targetBoxH = 166;
-    a.initialSoulMode = 'purple';
-    a.duration = 13.0;
+    a.targetBoxW = 304;
+    a.targetBoxH = 168;
+    a.initialSoulMode = 'red';
+    a.duration = 12.8;
     a.gasterActive = true;
 
     const L = a.boxLeft(opts);
@@ -2798,96 +2930,54 @@ const ATTACK_BUILDERS = {
     const CX = a.boxCenterX(opts);
     const CY = a.boxCenterY(opts);
     const ch = a.diffCharge.bind(a);
-    const webY = (railIdx) => T + a.targetBoxH * [0.24, 0.50, 0.76][railIdx];
 
-    a._at(0.12, () => a.setFourthWallMessage('AU CLICHE SATURATION: 100%', 2.6));
-    a.setBoxTilt((t) => (t < 2.9 || t > 8.1 ? Math.sin(t * 2.5) * 0.065 : 0));
+    a._at(0.15, () => a.setFourthWallMessage('five minutes longer on medium heat.', 2.4));
 
-    // Act 1 (0.3 - 2.8s): Fast Purple 3-rail lightning weave
-    const waves = [
-      { t: 0.35, safe: 0, side: 'right', spd: 205 },
-      { t: 1.05, safe: 2, side: 'left', spd: 210 },
-      { t: 1.75, safe: 1, side: 'right', spd: 215 },
-      { t: 2.35, safe: 0, side: 'left', spd: 215 }
-    ];
-    for (const w of waves) {
-      a._at(w.t, () => {
-        for (let r = 0; r < 3; r++) {
-          if (r === w.safe) continue;
-          const fromLeft = w.side === 'left';
-          a.spawnBone({
-            x: fromLeft ? L - 26 : R + 8,
-            y: webY(r) - 8,
-            w: 22,
-            h: 16,
-            vx: fromLeft ? w.spd : -w.spd,
-            vy: 0,
-            color: r === 1 ? 'white' : 'purple',
-            orientation: 'horizontal'
-          });
-        }
-      });
-    }
+    // Act 1: Waving Ocean + Pendulum + Flip
+    a._at(0.35, () => {
+      a.spawnWaveBones({ edge: 'bottom', startOffset: 6, count: 21, spacing: 14, baseLen: 40, amp: 20, freq: 3.4, waveSpeed: 0.45, color: 'white', life: 3.6 });
+      a.spawnPendulum({ pivotX: CX, pivotY: T, length: 98, maxAngle: 0.7, freq: 2.8, color: 'white', life: 3.6 });
+    });
 
-    // Act 2 (3.0 - 5.3s): Blackout -> High-tempo Green SOUL Spear Barrage
-    a._at(3.0, (_, api) => {
-      a.bones = [];
-      a.blackoutFlash = 0.12;
-      audio.blackout();
+    // Act 2: Green Shield Volleys (Upside Down!)
+    a._at(3.95, (_, api) => {
+      a.waveBones = [];
+      a.pendulums = [];
+      a.setArenaFlip(true, '▼ GRAND FLIP! ▼');
       api.setSoulMode('green');
     });
     scheduleSpearVolley(a, opts, [
-      { t: 3.22, dir: 'up', speed: 245, dist: 190, color: 'cyan' },
-      { t: 3.52, dir: 'right', speed: 245, dist: 190, color: 'red' },
-      { t: 3.82, dir: 'down', speed: 245, dist: 190, color: 'cyan' },
-      { t: 4.12, dir: 'left', speed: 200, dist: 190, color: 'green' },
-      { t: 4.44, dir: 'up', speed: 245, dist: 190, color: 'red' },
-      { t: 4.74, dir: 'left', speed: 245, dist: 190, color: 'cyan' }
+      { t: 4.35, dir: 'up', speed: 235, dist: 190, color: 'cyan' },
+      { t: 4.70, dir: 'right', speed: 235, dist: 190, color: 'red' },
+      { t: 5.05, dir: 'down', speed: 235, dist: 190, color: 'cyan' },
+      { t: 5.40, dir: 'left', speed: 195, dist: 190, color: 'green' },
+      { t: 5.80, dir: 'up', speed: 235, dist: 190, color: 'red' }
     ]);
 
-    // Act 3 (5.4 - 8.0s): Yellow SOUL Dual 2-HP Walls + High Blaster
-    a._at(5.40, (_, api) => {
+    // Act 3: Flip upright -> Yellow Breakout + Ricochet
+    a._at(6.55, (_, api) => {
       a.spears = [];
-      a.blackoutFlash = 0.12;
-      audio.blackout();
+      a.setArenaFlip(false, '▲ UPRIGHT FINALE ▲');
       api.setSoulMode('yellow');
     });
-    scheduleCrackedRow(a, opts, 5.58, { count: 6, h: 18, vy: 78, hp: 2 });
-    a._at(6.65, () => {
-      a.spawnBlaster({ startX: R + 150, startY: T + 34, x: R + 72, y: T + 34, angle: Math.PI / 2, scale: 0.88, chargeTime: ch(0.78), fireTime: 0.40 });
-    });
+    scheduleCrackedRow(a, opts, 7.05, { count: 6, h: 18, vy: 76, hp: 2 });
 
-    // Act 4 (8.1 - 10.3s): Blue SOUL Ceiling & Floor Slams
-    a._at(8.10, (_, api) => {
+    // Act 4: Blue Slam + Paired Diamond Blasters
+    a._at(9.05, (_, api) => {
       a.destructibles = [];
       a.shots = [];
-      a.blackoutFlash = 0.12;
-      audio.blackout();
-      api.slamSoul('up');
-      a.spawnWarning({ x: L + 3, y: T + 3, w: a.targetBoxW - 6, h: 25, duration: 0.60, label: '!' });
-    });
-    a._at(8.72, () => {
-      for (let bx = L + 6; bx < R - 10; bx += 14) a.spawnBone({ x: bx, y: T, w: 9, h: 22, life: 0.25 });
-    });
-    a._at(9.35, (_, api) => {
       api.slamSoul('down');
       a.spawnWarning({ x: L + 3, y: B - 28, w: a.targetBoxW - 6, h: 25, duration: 0.60, label: '!' });
     });
-    a._at(9.97, () => {
+    a._at(9.68, () => {
       for (let bx = L + 6; bx < R - 10; bx += 14) a.spawnBone({ x: bx, y: B - 22, w: 9, h: 22, life: 0.25 });
     });
 
-    // Act 5 (10.5 - 12.9s): Red SOUL Diamond Gaster Blaster Grand Finale
     a._at(10.50, (_, api) => {
       api.setSoulMode('red');
-      a.setFourthWallMessage('NOW GO PLAY THE ORIGINAL 2015 GAME!', 2.3);
-    });
-    a._at(10.75, () => {
-      a.spawnBlaster({ startX: CX - 70, startY: T - 170, x: CX - 70, y: T - 70, angle: 0, scale: 0.98, chargeTime: ch(0.72), fireTime: 0.44 });
-      a.spawnBlaster({ startX: CX + 70, startY: T - 170, x: CX + 70, y: T - 70, angle: 0, scale: 0.98, chargeTime: ch(0.72), fireTime: 0.44 });
-    });
-    a._at(11.65, () => {
-      a.spawnBlaster({ startX: L - 160, startY: CY, x: L - 72, y: CY, angle: -Math.PI / 2, scale: 0.96, chargeTime: ch(0.72), fireTime: 0.44 });
+      a.spawnPulseRing({ cx: CX, cy: CY, radius: 16, maxRadius: 165, speed: 94, gapAngle: Math.PI / 2, gapWidth: 1.45, color: 'cyan' });
+      a.spawnBlaster({ startX: CX - 70, startY: T - 170, x: CX - 70, y: T - 70, angle: 0, scale: 0.98, chargeTime: ch(0.74), fireTime: 0.44 });
+      a.spawnBlaster({ startX: CX + 70, startY: T - 170, x: CX + 70, y: T - 70, angle: 0, scale: 0.98, chargeTime: ch(0.74), fireTime: 0.44 });
     });
   }
 };
