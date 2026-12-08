@@ -315,7 +315,8 @@ export function drawSoul(ctx, x, y, mode = 'red', options = {}) {
     grazeFlash = false,
     skin = 'classic',
     dashing = false,
-    dashReady = false
+    dashReady = false,
+    shieldLockedOut = false
   } = options;
 
   const palSpec = SOUL_MODE_PALS[mode] || SOUL_MODE_PALS.red;
@@ -351,17 +352,28 @@ export function drawSoul(ctx, x, y, mode = 'red', options = {}) {
     ctx.restore();
   }
 
-  // Green Shield Bar rendered around the SOUL before heart rotation
+  // Green Shield Bar rendered around the SOUL before heart rotation (flashes dim red when multi-key jammed)
   if (mode === 'green') {
-    const dirKey = GREEN_SHIELD_GRIDS[shieldDir] ? shieldDir : 'up';
-    const shieldSpr = drawPixelGrid(
-      GREEN_SHIELD_GRIDS[dirKey],
-      GREEN_SHIELD_PAL,
-      1,
-      `soul-shield-${dirKey}`
-    );
-    if (shieldSpr) {
-      ctx.drawImage(shieldSpr, -14, -14);
+    if (shieldLockedOut) {
+      ctx.save();
+      ctx.strokeStyle = '#ff3838';
+      ctx.lineWidth = 2;
+      ctx.globalAlpha = 0.6;
+      ctx.beginPath();
+      ctx.arc(0, 0, 14, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    } else {
+      const dirKey = GREEN_SHIELD_GRIDS[shieldDir] ? shieldDir : 'up';
+      const shieldSpr = drawPixelGrid(
+        GREEN_SHIELD_GRIDS[dirKey],
+        GREEN_SHIELD_PAL,
+        1,
+        `soul-shield-${dirKey}`
+      );
+      if (shieldSpr) {
+        ctx.drawImage(shieldSpr, -14, -14);
+      }
     }
   }
 
@@ -1217,6 +1229,121 @@ const SANS_PIXEL_Z_SMALL = [
   'KKKKK'
 ];
 
+const SANS_PHASE_SPRITE_URLS = {
+  1: 'assets/sans_p1.png?v=lb3',
+  2: 'assets/sans_p2.png?v=lb3',
+  3: 'assets/sans_p3.png?v=lb3',
+  4: 'assets/sans_p4.png?v=lb3'
+};
+const SANS_PHASE_IMAGES = {};
+const SANS_WHITE_MASK_CACHE = new Map();
+
+function getSansPhaseImage(phaseNum) {
+  const key = phaseNum >= 4 ? 4 : phaseNum === 3 ? 3 : phaseNum === 2 ? 2 : 1;
+  if (typeof Image === 'undefined') return null;
+  if (!SANS_PHASE_IMAGES[key]) {
+    const img = new Image();
+    img.src = SANS_PHASE_SPRITE_URLS[key];
+    SANS_PHASE_IMAGES[key] = img;
+  }
+  const img = SANS_PHASE_IMAGES[key];
+  return img && img.complete && img.naturalWidth > 0 ? img : null;
+}
+
+function getWhiteMaskedSprite(img, cacheKey) {
+  if (!img || typeof document === 'undefined') return null;
+  if (SANS_WHITE_MASK_CACHE.has(cacheKey)) {
+    return SANS_WHITE_MASK_CACHE.get(cacheKey);
+  }
+  const c = createOffscreen(img.naturalWidth, img.naturalHeight);
+  if (!c) return null;
+  const octx = c.getContext('2d');
+  if (!octx) return null;
+  octx.imageSmoothingEnabled = false;
+  octx.drawImage(img, 0, 0);
+  octx.globalCompositeOperation = 'source-in';
+  octx.fillStyle = '#ffffff';
+  octx.fillRect(0, 0, c.width, c.height);
+  SANS_WHITE_MASK_CACHE.set(cacheKey, c);
+  return c;
+}
+
+export function drawKnifeSlash(ctx, cx, cy, progress = 0) {
+  const t = Math.max(0, Math.min(1, progress));
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  ctx.translate(Math.round(cx), Math.round(cy));
+  ctx.rotate(-0.62);
+
+  // Classic multi-frame Undertale curved blade arc sweeping across chest
+  const extend = Math.min(1, t / 0.42);
+  const fade = t < 0.55 ? 1 : Math.max(0, 1 - (t - 0.55) / 0.45);
+  const len = 116 * extend;
+  const half = len * 0.5;
+  const thickness = t < 0.35 ? 5 : Math.max(1.5, 6 * fade);
+
+  ctx.globalAlpha = fade;
+  // Red outer scar trail
+  ctx.strokeStyle = '#ff2a2a';
+  ctx.lineWidth = thickness + 4;
+  ctx.beginPath();
+  ctx.moveTo(-half, -6);
+  ctx.quadraticCurveTo(0, 8, half, -6);
+  ctx.stroke();
+
+  // Crisp white Undertale razor core
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = thickness;
+  ctx.beginPath();
+  ctx.moveTo(-half, -6);
+  ctx.quadraticCurveTo(0, 8, half, -6);
+  ctx.stroke();
+
+  // Sharp sparkle flares near impact tip
+  if (t > 0.12 && t < 0.78) {
+    const tipX = -half + len;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(Math.round(tipX - 6), -8, 12, 2);
+    ctx.fillRect(Math.round(tipX - 1), -13, 2, 12);
+  }
+  ctx.restore();
+}
+
+export function drawParryBone(ctx, cx, cy, progress = 0) {
+  const t = Math.max(0, Math.min(1, progress));
+  const fade = t < 0.5 ? 1 : Math.max(0, 1 - (t - 0.5) / 0.5);
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  ctx.globalAlpha = fade;
+  ctx.translate(Math.round(cx), Math.round(cy));
+
+  // Crisp tilted defending bone blocking the blade mid-chest
+  ctx.save();
+  ctx.rotate(0.58 + Math.sin(t * 24) * 0.04);
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(-36, -6, 72, 12);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(-34, -4, 68, 8);
+  // Bone knobs on both ends
+  for (const ex of [-34, 28]) {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(ex - 2, -8, 8, 6);
+    ctx.fillRect(ex - 2, 2, 8, 6);
+  }
+  ctx.restore();
+
+  // Metallic * CLANG! spark rays radiating outward
+  const sparkDist = 14 + t * 44;
+  for (let i = 0; i < 8; i++) {
+    const ang = (i * Math.PI) / 4 + 0.25;
+    const sx = Math.round(Math.cos(ang) * sparkDist);
+    const sy = Math.round(Math.sin(ang) * sparkDist);
+    ctx.fillStyle = i % 2 === 0 ? '#ffef3f' : '#ffffff';
+    ctx.fillRect(sx - 2, sy - 2, 4, 4);
+  }
+  ctx.restore();
+}
+
 export function drawSansBattle(ctx, cx, baseY, options = {}) {
   const {
     time = 0,
@@ -1226,171 +1353,141 @@ export function drawSansBattle(ctx, cx, baseY, options = {}) {
     dodgeOffsetX = 0,
     flashAlpha = 0,
     hurtShake = 0,
-    sweat = false
+    sweat = false,
+    parryAlpha = 0
   } = options;
 
   const isSleeping = expression === 'sleeping';
-  const breathSpeed = phase >= 2 ? 4.4 : 2.8;
-  const torsoBobY = isSleeping ? Math.sin(time * 1.8) * 1.5 : Math.sin(time * breathSpeed) * 2.0;
-  const headBobY = isSleeping ? Math.sin(time * 1.8) * 2.0 : Math.sin(time * breathSpeed - 0.5) * 2.5;
-  const swayX = isSleeping ? 0 : Math.cos(time * (breathSpeed * 0.5)) * 1.2;
+  const breathSpeed = phase >= 3 ? 5.2 : phase === 2 ? 3.8 : 2.6;
+  const bobY = isSleeping
+    ? Math.sin(time * 1.8) * 1.6
+    : Math.sin(time * breathSpeed) * (phase >= 3 ? 2.2 : 1.6);
+  const swayX = isSleeping ? 0 : Math.cos(time * (breathSpeed * 0.5)) * (phase >= 3 ? 1.5 : 1.0);
+  const tremorX = phase >= 3 && !isSleeping && Math.sin(time * 29) > 0.92 ? (Math.sin(time * 71) > 0 ? 1 : -1) : 0;
   const shakeX = hurtShake > 0 ? (Math.random() - 0.5) * hurtShake : 0;
 
-  const x = Math.round(cx + dodgeOffsetX + shakeX);
-  const y = Math.round(baseY);
-  const scale = 2;
+  const x = Math.round(cx + dodgeOffsetX + shakeX + swayX + tremorX);
+  const y = Math.round(baseY + bobY);
 
   ctx.save();
   ctx.imageSmoothingEnabled = false;
 
-  // 1. Classic Shorts & Wide White Slippers (44x16 @ 2x = 88x32)
+  const spritePhase = expression === 'cracked' && phase < 2 ? 2 : phase;
+  const phaseImg = getSansPhaseImage(spritePhase);
+
+  if (phaseImg) {
+    // Authentic 152x168 (2x pixel-perfect) Undertale / Last Breath sprite anchored at feet
+    const drawX = x - 76;
+    const drawY = y - 160;
+    ctx.drawImage(phaseImg, drawX, drawY);
+
+    // Phase 1 live eye socket expression overlays (dark / closed / wide / blueEye)
+    const eyeLX = x - 14;
+    const eyeRX = x + 10;
+    const eyeY = drawY + 42;
+    if (spritePhase === 1) {
+      if (expression === 'dark') {
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(eyeLX - 2, eyeY - 2, 10, 10);
+        ctx.fillRect(eyeRX - 2, eyeY - 2, 10, 10);
+      } else if (expression === 'closed' || isSleeping || ((expression === 'normal' || expression === 'tired') && (time % 4.6) > 4.46)) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(eyeLX - 2, eyeY - 2, 10, 10);
+        ctx.fillRect(eyeRX - 2, eyeY - 2, 10, 10);
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(eyeLX - 2, eyeY + 4, 10, 2);
+        ctx.fillRect(eyeRX - 2, eyeY + 4, 10, 2);
+      } else if (expression === 'blueEye') {
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(eyeLX - 2, eyeY - 2, 10, 10);
+        const isYellow = Math.floor(time * 16) % 2 === 0;
+        const eyeMain = isYellow ? '#ffff00' : '#2ce8f5';
+        ctx.fillStyle = eyeMain;
+        ctx.fillRect(eyeRX - 4, eyeY + 1, 14, 2);
+        ctx.fillRect(eyeRX + 2, eyeY - 5, 2, 14);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(eyeRX + 1, eyeY, 4, 4);
+      }
+    } else if (expression === 'blueEye') {
+      // Phase 2/3/4 intense telekinesis eye flare
+      const isYellow = Math.floor(time * 16) % 2 === 0;
+      const eyeMain = spritePhase >= 3 ? (isYellow ? '#ff2a2a' : '#ffffff') : isYellow ? '#ffff00' : '#2ce8f5';
+      ctx.fillStyle = eyeMain;
+      ctx.fillRect(eyeRX - 4, eyeY + 2, 14, 2);
+      ctx.fillRect(eyeRX + 2, eyeY - 4, 2, 14);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(eyeRX + 1, eyeY + 1, 4, 4);
+    }
+
+    // Subtle telekinesis hand bracket cue when slamming SOUL
+    if (pose === 'slamUp' || pose === 'slamDown' || pose === 'slamLeft' || pose === 'slamRight') {
+      const mClr = phase >= 3 ? '#ff3838' : '#2ce8f5';
+      const indX = pose === 'slamLeft' ? x - 62 : pose === 'slamRight' ? x + 50 : x + 46;
+      const indY = pose === 'slamUp' ? drawY + 72 : pose === 'slamDown' ? drawY + 112 : drawY + 92;
+      ctx.strokeStyle = mClr;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(indX - 6, indY - 6, 12, 12);
+    }
+
+    if (sweat || (phase >= 3 && !isSleeping && expression !== 'dark')) {
+      const dropStep = Math.floor(((time * 18) % 8) / 2) * 2;
+      const sweatSpr = drawPixelGrid(SANS_SWEAT_GRID, SANS_PAL, 2, 'sans-b-sweat-ut1');
+      if (sweatSpr) {
+        ctx.drawImage(sweatSpr, x + 22, drawY + 28 + dropStep);
+      }
+    }
+
+    if (isSleeping) {
+      const zSprBig = drawPixelGrid(SANS_PIXEL_Z_BIG, SANS_PAL, 2, 'sans-z-big-ut1');
+      const zSprSm = drawPixelGrid(SANS_PIXEL_Z_SMALL, SANS_PAL, 2, 'sans-z-sm-ut1');
+      const zFloat = (time * 18) % 24;
+      if (zSprBig) {
+        ctx.globalAlpha = Math.max(0.15, 1 - zFloat / 24);
+        ctx.drawImage(zSprBig, Math.round(x + 30 + zFloat * 0.5), Math.round(drawY + 12 - zFloat));
+      }
+      if (zSprSm) {
+        ctx.globalAlpha = 0.85;
+        ctx.drawImage(zSprSm, Math.round(x + 46 + zFloat * 0.3), Math.round(drawY + 2 - zFloat * 0.6));
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    if (parryAlpha > 0) {
+      drawParryBone(ctx, x, drawY + 96, 1 - parryAlpha);
+    }
+
+    if (flashAlpha > 0) {
+      const wMask = getWhiteMaskedSprite(phaseImg, `p${spritePhase}`);
+      if (wMask) {
+        ctx.globalAlpha = Math.min(1, flashAlpha);
+        ctx.drawImage(wMask, drawX, drawY);
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    ctx.restore();
+    return;
+  }
+
+  // Headless Node / fallback procedural 1-bit grid renderer
+  const scale = 2;
+  const torsoBobY = bobY;
+  const headBobY = bobY * 1.1;
   const legsX = x - 44;
   const legsY = y - 32;
   const legsSpr = drawPixelGrid(SANS_LEGS_GRID, SANS_PAL, scale, 'sans-b-legs-ut1');
-  if (legsSpr) {
-    ctx.drawImage(legsSpr, legsX, legsY);
-  }
+  if (legsSpr) ctx.drawImage(legsSpr, legsX, legsY);
 
-  // 2. Clean 1-Bit Monochrome Jacket & White Tee Torso (52x26 @ 2x = 104x52)
-  const tx = Math.round(x + swayX * 0.6);
+  const tx = x;
   const ty = Math.round(y - 70 + torsoBobY);
-  const torsoX = tx - 52;
+  const torsoGrid = phase >= 3 ? SANS_TORSO_SCAR_P3 : pose === 'shrug' ? SANS_TORSO_SHRUG : SANS_TORSO_POCKETS;
+  const torsoSpr = drawPixelGrid(torsoGrid, SANS_PAL, scale, `sans-b-torso-fb-${phase}`);
+  if (torsoSpr) ctx.drawImage(torsoSpr, tx - 52, ty);
 
-  let torsoGrid = SANS_TORSO_POCKETS;
-  let torsoKey = 'pockets-ut1';
-  if (pose === 'damaged' || phase >= 3) {
-    torsoGrid = SANS_TORSO_SCAR_P3;
-    torsoKey = 'scar-p3-ut1';
-  } else if (pose === 'shrug') {
-    torsoGrid = SANS_TORSO_SHRUG;
-    torsoKey = 'shrug-ut1';
-  }
-
-  const torsoSpr = drawPixelGrid(torsoGrid, SANS_PAL, scale, `sans-b-torso-${torsoKey}`);
-  if (torsoSpr) {
-    ctx.drawImage(torsoSpr, torsoX, ty);
-  }
-
-  // Pose-specific extended limbs (monochrome + quiet thin telekinesis bracket)
-  let magicHandPos = null;
-  if (pose === 'shrug' && phase < 3) {
-    const lh = drawPixelGrid(SANS_SHRUG_HAND_LEFT, SANS_PAL, scale, 'sans-shrug-l-ut1');
-    const rh = drawPixelGrid(SANS_SHRUG_HAND_RIGHT, SANS_PAL, scale, 'sans-shrug-r-ut1');
-    if (lh) ctx.drawImage(lh, tx - 48, ty + 6);
-    if (rh) ctx.drawImage(rh, tx + 28, ty + 6);
-  } else if (pose === 'slamUp') {
-    const upArm = drawPixelGrid(SANS_HAND_UP_GRID, SANS_PAL, scale, 'sans-arm-up-ut1');
-    if (upArm) ctx.drawImage(upArm, tx + 32, ty - 22);
-    magicHandPos = { hx: tx + 46, hy: ty - 22 };
-  } else if (pose === 'slamDown') {
-    const downArm = drawPixelGrid(SANS_ARM_DOWN_GRID, SANS_PAL, scale, 'sans-arm-down-ut1');
-    if (downArm) ctx.drawImage(downArm, tx + 32, ty + 18);
-    magicHandPos = { hx: tx + 46, hy: ty + 44 };
-  } else if (pose === 'slamRight') {
-    const rArm = drawPixelGrid(SANS_ARM_RIGHT_GRID, SANS_PAL, scale, 'sans-arm-right-ut1');
-    if (rArm) ctx.drawImage(rArm, tx + 32, ty + 10);
-    magicHandPos = { hx: tx + 72, hy: ty + 16 };
-  } else if (pose === 'slamLeft') {
-    const lArm = drawPixelGrid(SANS_ARM_LEFT_GRID, SANS_PAL, scale, 'sans-arm-left-ut1');
-    if (lArm) ctx.drawImage(lArm, tx - 74, ty + 10);
-    magicHandPos = { hx: tx - 72, hy: ty + 16 };
-  }
-
-  if (magicHandPos) {
-    ctx.strokeStyle = phase >= 4 ? '#e879f9' : '#2ce8f5';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(magicHandPos.hx - 8, magicHandPos.hy - 8, 16, 16);
-  }
-
-  // 3. Authentic Wide 1-Bit Undertale Sans Skull (32x22 @ 2x = 64x44)
-  const hx = Math.round(x + swayX);
   const hy = Math.round(y - 104 + headBobY);
-  const headX = hx - 32;
-
-  let headKey = expression;
-  if (expression === 'blueEye') {
-    const isYellow = Math.floor(time * 16) % 2 === 0;
-    headKey = isYellow ? 'blueEyeYellow' : 'blueEyeCyan';
-  } else if ((expression === 'normal' || expression === 'tired') && (time % 4.6) > 4.46) {
-    headKey = 'closed';
-  } else if (!SANS_HEAD_VARIANTS[headKey]) {
-    headKey = 'normal';
-  }
-
-  const headGrid = SANS_HEAD_VARIANTS[headKey];
-  const headSpr = drawPixelGrid(headGrid, SANS_PAL, scale, `sans-b-head-ut1-${headKey}`);
-  if (headSpr) {
-    ctx.drawImage(headSpr, headX, hy);
-  }
-
-  // Subtle classic pupil tracking in idle normal expression
-  if (headKey === 'normal') {
-    const lookShift = Math.round(Math.sin(time * 1.2)) * 2;
-    if (lookShift !== 0) {
-      ctx.fillStyle = '#000000';
-      ctx.fillRect(headX + 20, hy + 14, 4, 4);
-      ctx.fillRect(headX + 40, hy + 14, 4, 4);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(headX + 20 + lookShift, hy + 14, 4, 4);
-      ctx.fillRect(headX + 40 + lookShift, hy + 14, 4, 4);
-    }
-  }
-
-  // Jagged forehead crack on upper-left brow in Phase 3+
-  if (phase >= 3 && expression !== 'cracked' && !isSleeping) {
-    const crackSpr = drawPixelGrid(SANS_CRACK_OVERLAY, SANS_PAL, scale, 'sans-b-crack-ut1');
-    if (crackSpr) {
-      ctx.drawImage(crackSpr, headX, hy);
-    }
-  }
-
-  // Crisp cyan/yellow pixel eye glint on blueEye (no oversized screen bloom)
-  if (expression === 'blueEye') {
-    const isYellow = Math.floor(time * 16) % 2 === 0;
-    const eyeMain = isYellow ? '#ffff00' : '#2ce8f5';
-    ctx.fillStyle = eyeMain;
-    ctx.fillRect(hx + 6, hy + 15, 12, 2);
-    ctx.fillRect(hx + 11, hy + 10, 2, 12);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(hx + 10, hy + 14, 4, 4);
-  }
-
-  // Classic crisp sweat drop when tired/sweating
-  if (sweat || (phase >= 3 && !isSleeping && expression !== 'dark')) {
-    const dropStep = Math.floor(((time * 18) % 8) / 2) * 2;
-    const sweatSpr = drawPixelGrid(SANS_SWEAT_GRID, SANS_PAL, scale, 'sans-b-sweat-ut1');
-    if (sweatSpr) {
-      ctx.drawImage(sweatSpr, headX + 8, hy + 6 + dropStep);
-    }
-  }
-
-  // Floating Zzz when sleeping
-  if (isSleeping) {
-    const zSprBig = drawPixelGrid(SANS_PIXEL_Z_BIG, SANS_PAL, scale, 'sans-z-big-ut1');
-    const zSprSm = drawPixelGrid(SANS_PIXEL_Z_SMALL, SANS_PAL, scale, 'sans-z-sm-ut1');
-    const zFloat = (time * 18) % 24;
-    if (zSprBig) {
-      ctx.globalAlpha = Math.max(0.15, 1 - zFloat / 24);
-      ctx.drawImage(zSprBig, Math.round(hx + 26 + zFloat * 0.5), Math.round(hy - 4 - zFloat));
-    }
-    if (zSprSm) {
-      ctx.globalAlpha = 0.85;
-      ctx.drawImage(zSprSm, Math.round(hx + 42 + zFloat * 0.3), Math.round(hy - 16 - zFloat * 0.6));
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  // Solid white flash on hit
-  if (flashAlpha > 0) {
-    const whitePal = makeWhiteSilhouettePalette(SANS_PAL);
-    ctx.globalAlpha = Math.min(1, flashAlpha);
-    const wLegs = drawPixelGrid(SANS_LEGS_GRID, whitePal, scale, 'sans-w-legs-ut1');
-    const wTorso = drawPixelGrid(torsoGrid, whitePal, scale, `sans-w-torso-ut1-${torsoKey}`);
-    const wHead = drawPixelGrid(headGrid, whitePal, scale, `sans-w-head-ut1-${headKey}`);
-    if (wLegs) ctx.drawImage(wLegs, legsX, legsY);
-    if (wTorso) ctx.drawImage(wTorso, torsoX, ty);
-    if (wHead) ctx.drawImage(wHead, headX, hy);
-  }
+  const headGrid = SANS_HEAD_VARIANTS[expression] || SANS_HEAD_VARIANTS.normal;
+  const headSpr = drawPixelGrid(headGrid, SANS_PAL, scale, `sans-b-head-fb-${expression}`);
+  if (headSpr) ctx.drawImage(headSpr, x - 32, hy);
 
   ctx.restore();
 }

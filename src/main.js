@@ -2,23 +2,12 @@
 
 import { ATTACK_META } from './attacks.js';
 import { TRACK_CATALOG, audio } from './audio.js';
-import { AU_BINGO_DEFS, ACHIEVEMENT_DEFS, BattleEngine, DIFFICULTIES } from './battle.js';
+import { ACHIEVEMENT_DEFS, BattleEngine, DIFFICULTIES } from './battle.js';
 import { ARMORS, WEAPONS } from './equipment.js';
 import { SOUL_SKINS, drawSansBattle, drawSoul } from './sprites.js';
 
 const MODIFIERS_STORAGE_KEY = 'undercooked_modifiers_v1';
 const PROFILE_STORAGE_KEY = 'undercooked_profile_v1';
-
-const AU_SUBTITLES = [
-  'NOBODY ASKED FOR AU #4,827',
-  "PLEASE DON'T OPEN FIVE MORE PHASES",
-  'THE 2015 ORIGINAL WAS RIGHT THERE',
-  'WE LEFT IT ON THE STOVE TOO LONG',
-  'EVEN THE BONES ARE GETTING SEASICK',
-  'NOW WITH 180 DEGREES OF REGRET',
-  'ZERO TP BARS WERE HARMED THIS BUILD',
-  'WHO INVITED MYSTERY MAN TO PHASE FIVE'
-];
 
 class InputManager {
   constructor() {
@@ -385,43 +374,25 @@ export class UndercookedGame {
     this._onHudSync?.();
   }
 
-  rerollAuSubtitle() {
-    this.auSubtitleIdx = (this.auSubtitleIdx + 1) % AU_SUBTITLES.length;
-    audio.menuMove();
-    return AU_SUBTITLES[this.auSubtitleIdx];
-  }
-
-  openSkipManifesto() {
-    audio.ensureContext();
-    audio.setTempoMult?.(1.0);
-    if (audio.ctx && audio.ctx.state === 'running') {
-      audio.playBGM('victory');
-    }
-    this.battle.unlockAchievement('True Original Fan');
-    this.skipChoiceIdx = 0;
-    this.mode = 'SKIP_MANIFESTO';
-    this._onHudSync?.();
-  }
-
   getTitleOptions() {
     return [
-      { label: 'PLAY', action: () => this.jumpToBattlePhase(1) },
+      { label: 'FIGHT', action: () => this.jumpToBattlePhase(1) },
       { label: 'PRACTICE', action: () => this.openAttackSelect() },
       { label: 'MODES', action: () => this.openModesMenu() },
-      { label: 'SKIP GAME', action: () => this.openSkipManifesto() }
+      { label: 'CONTROLS', action: () => { this.mode = 'CONTROLS_LORE'; this._onHudSync?.(); } }
     ];
   }
 
   getModesMenuOptions() {
     return [
-      { label: 'Phase 1: Warm-Up', action: () => this.jumpToBattlePhase(1) },
-      { label: 'Phase 2: Waving Bone Tide', action: () => this.jumpToBattlePhase(2) },
-      { label: 'Phase 3: Burners & Slash', action: () => this.jumpToBattlePhase(3) },
-      { label: 'Phase 4: Upside-Down Logic', action: () => this.jumpToBattlePhase(4) },
-      { label: 'Phase 5: Mystery Man', action: () => this.jumpToBattlePhase(5) },
+      { label: 'Phase 1: First Verdict', action: () => this.jumpToBattlePhase(1) },
+      { label: 'Phase 2: Shattered Resolve', action: () => this.jumpToBattlePhase(2) },
+      { label: 'Phase 3: Last Fracture', action: () => this.jumpToBattlePhase(3) },
+      { label: 'Phase 4: Wait... Again?', action: () => this.jumpToBattlePhase(4) },
+      { label: 'Phase 5: Still Undercooked', action: () => this.jumpToBattlePhase(5) },
       { label: `Boss Rush (${ATTACK_META.length} Attacks)`, action: () => this.startBossRush() },
-      { label: 'Endless Leftovers Mode', action: () => this.startEndlessBattle() },
-      { label: 'Controls & Kitchen Notes', action: () => { this.mode = 'CONTROLS_LORE'; this._onHudSync?.(); } },
+      { label: 'Endless Mode', action: () => this.startEndlessBattle() },
+      { label: 'Controls', action: () => { this.mode = 'CONTROLS_LORE'; this._onHudSync?.(); } },
       { label: 'Back to Title', action: () => this.returnToTitle() }
     ];
   }
@@ -474,11 +445,6 @@ export class UndercookedGame {
 
   handleCanvasClick(x, y) {
     if (this.mode === 'TITLE') {
-      const sr = this._auSubRect;
-      if (sr && x >= sr.x && x <= sr.x + sr.w && y >= sr.y && y <= sr.y + sr.h) {
-        this.rerollAuSubtitle();
-        return;
-      }
       for (const r of this._titleRects) {
         if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) {
           this.titleIndex = r.idx;
@@ -552,8 +518,6 @@ export class UndercookedGame {
                  this.input.justPressed('ArrowDown') || this.input.justPressed('KeyS')) {
         this.titleIndex = this.titleIndex ^ 2;
         audio.menuMove();
-      } else if (this.input.justPressed('KeyR')) {
-        this.rerollAuSubtitle();
       } else if (this.input.justPressed('KeyZ') || this.input.justPressed('Enter')) {
         audio.menuSelect();
         opts[this.titleIndex]?.action();
@@ -698,14 +662,24 @@ export class UndercookedGame {
     ctx.fillStyle = '#ffffff';
     ctx.fillText('UNDERCOOKED', 320, 62);
 
-    const subText = AU_SUBTITLES[this.auSubtitleIdx] || AU_SUBTITLES[0];
-    this._auSubRect = { x: 48, y: 74, w: 544, h: 24 };
-    ctx.fillStyle = '#ffef3f';
-    ctx.font = 'bold 10px "Press Start 2P", monospace';
-    ctx.fillText(`${subText}  [R]`, 320, 92);
+    // Razor-thin crimson fracture line beneath title
+    ctx.strokeStyle = '#dc2626';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(190, 72);
+    ctx.lineTo(295, 72);
+    ctx.lineTo(306, 75);
+    ctx.lineTo(318, 70);
+    ctx.lineTo(332, 73);
+    ctx.lineTo(450, 72);
+    ctx.stroke();
 
-    // Classic 1-bit Undertale monochrome Sans standing on pure black
-    drawSansBattle(ctx, 320, 286, {
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = 'bold 10px "Press Start 2P", monospace';
+    ctx.fillText('IT DOES NOT END IN ONE BLOW.', 320, 94);
+
+    // Classic 1-bit Undertale monochrome Sans standing silently on darkness
+    drawSansBattle(ctx, 320, 294, {
       time: this.time,
       expression: 'normal',
       pose: 'pockets',
@@ -738,9 +712,9 @@ export class UndercookedGame {
     });
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = '#64748b';
     ctx.font = '9px "Press Start 2P", monospace';
-    ctx.fillText('[Z] / Click: Select   •   [R] Subtitle   •   [M] Mute', 320, 452);
+    ctx.fillText('[Z] / Click: Select   •   [M] Mute', 320, 452);
     ctx.restore();
   }
 
@@ -1113,26 +1087,25 @@ export class UndercookedGame {
     ctx.textAlign = 'center';
     ctx.fillStyle = '#ffef3f';
     ctx.font = '15px "Press Start 2P", monospace';
-    ctx.fillText('CONTROLS & KITCHEN NOTES', 320, 62);
+    ctx.fillText('CONTROLS & SURVIVAL GUIDE', 320, 62);
 
     ctx.textAlign = 'left';
     ctx.font = '9px "Press Start 2P", monospace';
     const rows = [
-      { c: '#4ade80', t: 'RULE ZERO:     The 2015 original is better. Still, have fun!' },
       { c: '#ffffff', t: 'MOVE / SHIELD: Arrows / WASD / D-Pad / Stick / Arena Drag' },
-      { c: '#ffef3f', t: 'FIGHT & ITEMS: Center [Z] bar = CRIT. 5 Item Attacks!' },
+      { c: '#ffef3f', t: 'FIGHT & ITEMS: Strike on center [Z]. Use tactical Items!' },
       { c: '#2ce8f5', t: 'DASH / GRAZE:  [X]/[Shift] i-frame dash (-0.12s per graze)' },
-      { c: '#38bdf8', t: 'SCREEN FLIP:   At 180 deg upside-down, steering inverts too!' },
+      { c: '#38bdf8', t: 'INVERSION:     At 180 deg flip, steering reverses cleanly' },
       { c: '#94a3b8', t: 'PAUSE / MUTE:  [P] or [Esc] to pause  |  [M] toggle audio' },
-      { c: '#2ce8f5', t: 'BLUE / ORANGE: Blue = stand still! Orange = keep moving!' },
-      { c: '#4ade80', t: 'GREEN/YELLOW:  Face spears to block / Hold [Z] for Big Shots' },
-      { c: '#e879f9', t: 'PURPLE RAILS:  Hop between 3 glowing rails ([Up]/[Down])' },
+      { c: '#2ce8f5', t: 'CYAN / ORANGE: Cyan = hold still!  Orange = keep moving!' },
+      { c: '#4ade80', t: 'GREEN/YELLOW:  Block spears / Hold [Z] for Charged Shot' },
+      { c: '#e879f9', t: 'PURPLE RAILS:  Switch between 3 silk rails ([Up]/[Down])' },
       { c: '#c084fc', t: 'TOUCH PC MODE: Click [Touch PC] top-right for side docks' }
     ];
 
     rows.forEach((r, idx) => {
       ctx.fillStyle = r.c;
-      ctx.fillText(r.t, 44, 102 + idx * 30);
+      ctx.fillText(r.t, 44, 108 + idx * 32);
     });
 
     ctx.textAlign = 'center';
@@ -1578,7 +1551,6 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       }
     };
     bindDrawerJump('btnDrawerPlay', () => game.jumpToBattlePhase(1));
-    bindDrawerJump('btnDrawerSkip', () => game.openSkipManifesto());
     bindDrawerJump('btnDrawerP2', () => game.jumpToBattlePhase(2));
     bindDrawerJump('btnDrawerP3', () => game.jumpToBattlePhase(3));
     bindDrawerJump('btnDrawerP4', () => game.jumpToBattlePhase(4));
@@ -1680,7 +1652,6 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     const weaponsGrid = document.getElementById('weaponsGrid');
     const armorsGrid = document.getElementById('armorsGrid');
     const modGrid = document.getElementById('modifiersGrid');
-    const skinsGrid = document.getElementById('skinsGrid');
     const lbList = document.getElementById('leaderboardList');
     const inpPlayerName = document.getElementById('inpPlayerName');
     const btnSavePlayerName = document.getElementById('btnSavePlayerName');
@@ -1775,23 +1746,6 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
           modGrid.appendChild(btn);
         }
       }
-      if (skinsGrid) {
-        skinsGrid.innerHTML = '';
-        for (const sk of Object.values(SOUL_SKINS)) {
-          const selected = game.profile.soulSkin === sk.id;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = `skin-card${selected ? ' selected' : ''}`;
-          btn.innerHTML = `<div class="skin-title" style="color:${sk.trim || '#ffef3f'}">${selected ? '♥ ' : ''}${sk.name}</div><div class="skin-desc">${sk.desc}</div>`;
-          btn.addEventListener('click', () => {
-            game.profile.soulSkin = sk.id;
-            game.saveProfile();
-            audio.save();
-            renderModifiersModal();
-          });
-          skinsGrid.appendChild(btn);
-        }
-      }
       if (lbList) {
         lbList.innerHTML = '';
         const board = game.battle.endlessLeaderboard || [];
@@ -1829,10 +1783,9 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       }
     });
 
-    // Trophies & Cliché Bingo Modal
+    // Trophies Modal
     const achModal = document.getElementById('achievementsModal');
     const achGrid = document.getElementById('achGrid');
-    const bingoGrid = document.getElementById('bingoGrid');
     const achSummary = document.getElementById('achSummary');
     const achCountEl = document.getElementById('achCount');
     const btnAchievements = document.getElementById('btnAchievements');
@@ -1841,19 +1794,8 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     const renderAchievementsModal = () => {
       if (!achGrid || !achSummary) return;
       const unlocked = game.battle.unlockedAchievements;
-      const bingo = game.battle.bingoChecked || new Set();
       const noHitCount = game.battle.noHitAttacks.size;
-      achSummary.textContent = `Trophies: ${unlocked.size}/${ACHIEVEMENT_DEFS.length}  •  Bingo: ${bingo.size}/${AU_BINGO_DEFS.length}  •  No-Hit: ${noHitCount}/${ATTACK_META.length}  •  Endless: W${game.battle.endlessBestWave}`;
-      if (bingoGrid) {
-        bingoGrid.innerHTML = '';
-        for (const b of AU_BINGO_DEFS) {
-          const hit = bingo.has(b.id);
-          const cell = document.createElement('div');
-          cell.className = `bingo-cell${hit ? ' checked' : ''}`;
-          cell.textContent = `${hit ? '☑ ' : '☐ '}${b.label}`;
-          bingoGrid.appendChild(cell);
-        }
-      }
+      achSummary.textContent = `Trophies: ${unlocked.size}/${ACHIEVEMENT_DEFS.length}  •  No-Hit: ${noHitCount}/${ATTACK_META.length}  •  Endless Best: W${game.battle.endlessBestWave}`;
       achGrid.innerHTML = '';
       for (const def of ACHIEVEMENT_DEFS) {
         const isUnlocked = unlocked.has(def.id);
@@ -1925,7 +1867,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
             document.title = `UNDERCOOKED — Phase ${game.battle.phase}`;
           }
         } else {
-          document.title = 'UNDERCOOKED — An Undertale Fan-Game Parody';
+          document.title = 'UNDERCOOKED';
         }
       }
 

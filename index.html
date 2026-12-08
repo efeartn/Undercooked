@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>UNDERCOOKED — An Undertale Fan-Game Parody</title>
-  <meta name="description" content="UNDERCOOKED — classic 1-bit Undertale parody with waving bone oceans, 180-degree screen flips, item attacks, and Touchscreen School PC support.">
+  <title>UNDERCOOKED</title>
+  <meta name="description" content="UNDERCOOKED — A dark, five-phase Undertale encounter featuring crimson bone tides, inverted gravity, bone parries, and Touchscreen School PC support.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
@@ -12,13 +12,13 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="UNDERCOOKED — An Undertale Fan-Game Parody">
-  <meta property="og:description" content="Nobody asked for AU #4,827—especially when the 2015 original is right there. Survive waving bones, 180-degree flips, and item attacks.">
-  <meta property="og:url" content="https://efeartn.github.io/UndertaleLastNight/">
-  <meta property="og:image" content="https://efeartn.github.io/UndertaleLastNight/assets/og-preview.png">
+  <meta property="og:title" content="UNDERCOOKED">
+  <meta property="og:description" content="A relentless five-phase Undertale encounter in darkness. Play on Desktop, Mobile, or Touchscreen School PC.">
+  <meta property="og:url" content="https://efeartn.github.io/UndertaleNAFG/">
+  <meta property="og:image" content="https://efeartn.github.io/UndertaleNAFG/assets/og-preview.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="UNDERCOOKED — An Undertale Fan-Game Parody">
-  <meta property="twitter:image" content="https://efeartn.github.io/UndertaleLastNight/assets/og-preview.png">
+  <meta name="twitter:title" content="UNDERCOOKED">
+  <meta property="twitter:image" content="https://efeartn.github.io/UndertaleNAFG/assets/og-preview.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
@@ -107,11 +107,10 @@
         <div class="drawer-title">PLAY &amp; MODES</div>
         <div class="drawer-grid">
           <button id="btnDrawerPlay" class="hud-btn" type="button">▶ Play (P1)</button>
-          <button id="btnDrawerSkip" class="hud-btn skip-btn" type="button">⏭ Skip Game</button>
           <button id="btnDrawerP2" class="hud-btn" type="button">Phase 2</button>
           <button id="btnDrawerP3" class="hud-btn" type="button">Phase 3</button>
           <button id="btnDrawerP4" class="hud-btn" type="button">Phase 4</button>
-          <button id="btnDrawerP5" class="hud-btn" type="button">⚡ Phase 5</button>
+          <button id="btnDrawerP5" class="hud-btn" type="button">Phase 5</button>
           <button id="btnDrawerAttacks" class="hud-btn" type="button">🎯 Attacks (24)</button>
           <button id="btnDrawerRush" class="hud-btn" type="button">🔥 Boss Rush</button>
           <button id="btnDrawerEndless" class="hud-btn" type="button">∞ Endless</button>
@@ -146,7 +145,7 @@
   <div id="jukeboxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="jukeboxModalTitle">
     <div class="modal-box">
       <div class="modal-header">
-        <h2 id="jukeboxModalTitle">🎵 SOUND TEST (10)</h2>
+        <h2 id="jukeboxModalTitle">🎵 SOUND TEST (8)</h2>
         <button id="btnCloseJukebox" class="hud-btn hud-btn-sm" type="button" aria-label="Close">✕</button>
       </div>
       <div id="jukeboxNowPlaying" class="ach-summary">Select a track to play synthesized audio.</div>
@@ -181,24 +180,19 @@
       <div id="armorsGrid" class="skin-grid"></div>
       <div class="mod-section-title">CHALLENGE MODIFIERS</div>
       <div id="modifiersGrid" class="mod-grid"></div>
-      <div class="mod-section-title">SOUL SKINS</div>
-      <div id="skinsGrid" class="skin-grid"></div>
       <div class="mod-section-title">ENDLESS LEADERBOARD (TOP 5)</div>
       <div id="leaderboardList" class="leaderboard-list"></div>
     </div>
   </div>
 
-  <!-- Trophies & Achievements Modal -->
+  <!-- Trophies Modal -->
   <div id="achievementsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="achModalTitle">
     <div class="modal-box">
       <div class="modal-header">
-        <h2 id="achModalTitle">★ FAN-GAME BINGO &amp; TROPHIES</h2>
+        <h2 id="achModalTitle">★ TROPHIES</h2>
         <button id="btnCloseAchievements" class="hud-btn hud-btn-sm" type="button" aria-label="Close">✕</button>
       </div>
       <div id="achSummary" class="ach-summary"></div>
-      <div class="mod-section-title">FAN-GAME CLICHE BINGO (3x3)</div>
-      <div id="bingoGrid" class="bingo-grid"></div>
-      <div class="mod-section-title">TROPHIES (18)</div>
       <div id="achGrid" class="ach-grid"></div>
     </div>
   </div>

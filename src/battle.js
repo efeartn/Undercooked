@@ -11,6 +11,7 @@ import {
   drawGasterBlaster,
   drawGasterOverlay,
   drawGasterUnbound,
+  drawKnifeSlash,
   drawSansBattle,
   drawSoul,
   drawSoulShard,
@@ -82,81 +83,81 @@ export const DIFFICULTIES = {
 };
 
 export const ACHIEVEMENT_DEFS = [
-  { id: 'Wave Rider', title: 'Wave Rider', desc: 'Surf close past bone hazards to shave Dash cooldown.' },
-  { id: 'Shield Master', title: 'Shield Master', desc: 'Block 4+ spears without dropping the green kettle lid.' },
-  { id: 'Sharpshooter', title: 'Sharpshooter', desc: 'Pop 3+ targets cleanly in Yellow shooter waves.' },
-  { id: 'Untouchable Turn', title: 'Untouchable Turn', desc: 'Survive any single pattern without getting scratched.' },
-  { id: 'Phase 1 Cleared', title: 'Phase 1 Cleared', desc: 'Reach Phase 2, right where someone lost the timer.' },
-  { id: 'Gaster Challenger', title: 'Gaster Challenger', desc: 'Run into the guy nobody invited to this plot.' },
-  { id: 'Dawn Savior', title: 'Dawn Savior', desc: 'Finish the parody and go replay original Undertale.' },
-  { id: 'Master of the Night', title: 'Master of the Night', desc: 'No-Hit 5 patterns or survive all 24 in Boss Rush.' },
-  { id: 'Web Dancer', title: 'Web Dancer', desc: 'Clear a Purple 3-rail pattern without taking a hit.' },
-  { id: 'Style Legend', title: 'Style Legend', desc: 'Reach Style Rank S or SS just for the bragging rights.' },
-  { id: 'Void Sovereign', title: 'Void Sovereign', desc: 'Outlast the burnt-bottom Phase 5 finale.' },
-  { id: 'Ironman Legend', title: 'Ironman Legend', desc: 'Beat a turn at 1 HP in Ironman mode.' },
-  { id: 'Hardcore Survivor', title: 'Hardcore Survivor', desc: 'Finish any run on HARD or NIGHTMARE heat.' },
+  { id: 'Wave Rider', title: 'Wave Rider', desc: 'Graze past bone hazards closely to shave Dash cooldown.' },
+  { id: 'Shield Master', title: 'Shield Master', desc: 'Block 4+ incoming spears cleanly in Green mode.' },
+  { id: 'Sharpshooter', title: 'Sharpshooter', desc: 'Shatter 3+ barricades in Yellow shooter waves.' },
+  { id: 'Untouchable Turn', title: 'Untouchable Turn', desc: 'Survive any single attack pattern without taking damage.' },
+  { id: 'Phase 1 Cleared', title: 'Phase 1 Cleared', desc: 'Break through his first guard.' },
+  { id: 'Gaster Challenger', title: 'Cracks in the Script', desc: 'Reach the uninvited fourth phase.' },
+  { id: 'Dawn Savior', title: 'Back to 2015', desc: 'Finish the parody and remember the original.' },
+  { id: 'Master of the Night', title: 'Master of the Corridor', desc: 'No-Hit 5 patterns or survive all 24 in Boss Rush.' },
+  { id: 'Web Dancer', title: 'Thread Walker', desc: 'Clear a Purple 3-rail wave without getting hit.' },
+  { id: 'Style Legend', title: 'Precision Edge', desc: 'Reach Style Rank S or SS during battle.' },
+  { id: 'Void Sovereign', title: 'Too Many Phases', desc: 'Outlast Phase 5.' },
+  { id: 'Ironman Legend', title: 'Ironman Legend', desc: 'Survive an attack at 1 HP in Ironman mode.' },
+  { id: 'Hardcore Survivor', title: 'Hardcore Survivor', desc: 'Finish any run on HARD or NIGHTMARE.' },
   { id: 'Nightmare Sovereign', title: 'Nightmare Sovereign', desc: 'Finish NIGHTMARE difficulty cleanly.' },
-  { id: 'Perfect Striker', title: 'Perfect Striker', desc: 'Land dead-center CRIT on the FIGHT bar.' },
-  { id: 'Topsy-Turvy', title: 'Topsy-Turvy', desc: 'Survive a full 180-degree screen flip cleanly without damage.' },
-  { id: 'True Original Fan', title: 'True Original Fan', desc: 'Hit Skip Game. Honestly, deeply relatable.' },
-  { id: 'AU Bingo Master', title: 'AU Bingo Master', desc: 'Complete any 3-in-a-row Cliche Bingo line.' }
+  { id: 'Perfect Striker', title: 'Perfect Striker', desc: 'Land a dead-center strike on the FIGHT reticle.' },
+  { id: 'Topsy-Turvy', title: 'Broken Horizon', desc: 'Survive a full 180-degree inversion without damage.' },
+  { id: 'True Original Fan', title: 'Knows When to Stop', desc: 'Walk away cleanly through Mercy.' },
+  { id: 'AU Bingo Master', title: 'Pattern Observer', desc: 'Witness all core mechanics across the encounter.' }
 ];
 
 const FLAVOR_TEXTS = {
   1: [
-    '* It smells faintly of lukewarm soup and borrowed tilemaps.',
-    '* Sans looks like he would also rather be doing anything else.',
-    '* Yellow hall lighting. Bold, unprecedented architectural direction.',
-    '* Originality gauge sits politely near room temperature.'
+    '* You feel your sins crawling on your back.',
+    '* Darkness settles heavily over the corridor.',
+    '* His expression never moves. His eye watches every twitch.',
+    '* Nothing about this gaze expects mercy.'
   ],
   2: [
-    '* Phase 2 arrived early and still forgot half the instructions.',
-    '* Someone dropped the camera controls somewhere near Turn 6.',
-    '* The green spear script wandered in looking for Undyne.',
-    '* Even Toby Fox knew when to turn off the burner.'
+    '* Blood stains his coat, yet he still refuses to fall.',
+    '* His cracked skull leaks a hollow, uneven breathing.',
+    '* The air grows suffocatingly heavy.',
+    '* Every parry rings sharper than the last.'
   ],
   3: [
-    '* Sans gained a neat dramatic line. He insists it is ketchup.',
-    '* Yellow laser mode loaded in without a single explanation.',
-    '* The battle box is slowly developing opinions of its own.'
+    '* Half his face is gone. Whatever stands before you is only malice.',
+    '* A cracked human SOUL trembles in his grip.',
+    '* The battle box itself shudders under unseen pressure.'
   ],
   4: [
-    '* The Void cameo has no dialogue budget left for subtlety.',
-    '* Four different SOUL colors scheduled for the same lunch shift.',
-    '* At least nobody tacked on a crafting system.'
+    '* ...Wait. Phase four? Really? Does anyone know when to stop?',
+    '* Four SOUL modes in one fight. Somebody definitely skipped balancing.',
+    '* At least original Undertale ended cleanly after one battle.'
   ],
   5: [
-    '* Everything left in the pantry got dumped onto one baking sheet.',
-    '* Five phases deep for a joke about skipping extra phases.',
-    '* Survive this course and go play original 2015 Undertale.'
+    '* Five phases deep for what started as one hallway encounter.',
+    '* Survive the final course and go replay 2015 Undertale.',
+    '* Everything left in the pantry got dumped onto one screen.'
   ]
 };
 
 const SANS_SPEECH_BY_TURN = [
-  "heya. welcome to undercooked. i would offer a deep premise, but we're still preheating the oven.",
-  "starting simple: waving bone tides. try not to get seasick in a hallway.",
-  "pendulums! nothing says 'carefully balanced boss design' like giant ceiling clocks.",
-  "bouncy crystal shards! i swept these behind the fridge back in 2016.",
-  "four-way gravity plus a shrinking box. yeah, the rent went up halfway through turn five.",
-  "hold onto your keyboard. someone knocked the camera off its tripod.",
-  "wait, did you bring undyne's kettle lid to my fight? alright, suit yourself.",
-  "strong horizontal draft in here. guess whoever coded this forgot to close the window.",
-  "two pendulums AND expanding rings. sure, let's see what happens if we stir them together.",
-  "oops, breaker tripped again. dodge first, pay the electric bill later.",
-  "mettaton lent me his laser phone accessory. no, the warranty doesn't cover hallway fights.",
-  "firing lasers upside down. honestly, this belongs on a resume under 'questionable choices'.",
-  "alright, the box borders are walking around by themselves now. not my department.",
-  "huff... okay, my shift ended twelve minutes ago. waking up for a Phase 4 would be ridiculous...",
-  "huh. woke up anyway. guess someone left the kitchen timer running.",
-  "armored walls plus ricochets! Toby finished his whole game before you reached this sentence.",
-  "gravity slams upside down. notice how original Undertale is looking better by the second?",
-  "four soul colors in eleven seconds. whichever dev did this clearly skipped lunch.",
-  "shrink ray and shockwaves... unless you brought that suspicious key from room 269.",
+  "turn back now, anomaly. i won't let you tear down this timeline again.",
+  "the corridor remembers every reset you left behind.",
+  "try to keep your footing. the floor won't stay beneath you for long.",
+  "nowhere left to hide in a box this small.",
+  "you want a real fight? then survive what's coming.",
+  "you kept swinging... didn't you. look what's left of my skull.",
+  "not even the blade gets through anymore. hold your ground.",
+  "the wind in here cuts straight through bone.",
+  "don't blink. one mistake ends everything you built.",
+  "every light goes out eventually. including yours.",
+  "shatter your own way out if you can still aim.",
+  "even upside down... i am still watching you.",
+  "there is nothing left holding this world together.",
+  "...huff... wait. is there really a phase four queued after this?",
+  "...yep. phase four. nobody ever knows how to finish a fan game.",
+  "armored walls plus ricochets! Toby finished original Undertale faster than this fight.",
+  "gravity slams upside down. missing the 2015 original yet?",
+  "four SOUL colors in eleven seconds. whoever coded this never tested it.",
+  "shrink ray and shockwaves... unless someone left a spare phase five behind the door.",
   "...MY APPEARANCE HERE WAS CONTRACTUALLY OBLIGATED.",
   "...HANGING PURPLE WEBS UPSIDE DOWN WAS NOT IN MY JOB DESCRIPTION.",
   "...A CROSSWIND IN THE VOID?! DO YOU KNOW WHAT THIS DOES TO MY COAT?",
   "...TWO SCREEN FLIPS IN ONE TURN. AT LEAST WE REMOVED THE TP BAR.",
-  "...STILL UNDERCOOKED! CONGRATULATIONS. PLEASE GO PLAY THE ORIGINAL GAME NOW."
+  "...STILL UNDERCOOKED. CONGRATULATIONS. PLEASE GO PLAY THE ORIGINAL GAME NOW."
 ];
 
 export class BattleEngine {
@@ -533,6 +534,7 @@ export class BattleEngine {
       dodgeTimer: 0,
       flashAlpha: 0,
       hurtShake: 0,
+      parryTimer: 0,
       sweat: startPhase >= 2,
       sleeping: false,
       defeated: false
@@ -573,7 +575,10 @@ export class BattleEngine {
       grazeFlashTimer: 0,
       grounded: false,
       speed: 172,
-      inputMoving: false
+      inputMoving: false,
+      slamJumpLock: 0,
+      requireFreshJump: false,
+      shieldLockedOut: false
     };
 
     // Menu Navigation
@@ -783,6 +788,8 @@ export class BattleEngine {
     this.runner.currentSoulMode = 'blue';
     this.soul.gravity = effDir;
     this.soul.grounded = false;
+    this.soul.slamJumpLock = 0.09;
+    this.soul.requireFreshJump = true;
     const slamSpeed = 620;
     if (effDir === 'down') {
       this.soul.vy = slamSpeed;
@@ -915,6 +922,9 @@ export class BattleEngine {
     if (this.soul.shotCooldown > 0) {
       this.soul.shotCooldown = Math.max(0, this.soul.shotCooldown - dt);
     }
+    if (this.soul.slamJumpLock > 0) {
+      this.soul.slamJumpLock = Math.max(0, this.soul.slamJumpLock - dt);
+    }
     if (this.phaseBannerTimer > 0) {
       this.phaseBannerTimer = Math.max(0, this.phaseBannerTimer - rawDt);
     }
@@ -958,6 +968,9 @@ export class BattleEngine {
     }
     if (this.sans.hurtShake > 0) {
       this.sans.hurtShake = Math.max(0, this.sans.hurtShake - dt * 30);
+    }
+    if (this.sans.parryTimer > 0) {
+      this.sans.parryTimer = Math.max(0, this.sans.parryTimer - rawDt);
     }
     if (this.fightBar.damageTimer > 0) {
       this.fightBar.damageTimer -= dt;
@@ -1204,10 +1217,10 @@ export class BattleEngine {
       audio.slash();
       this.slashArcs.push({
         x: this.sans.x,
-        y: this.sans.y - 60,
-        timer: 0.34,
-        maxTimer: 0.34,
-        color: this.phase >= 5 ? '#e879f9' : '#2ce8f5'
+        y: this.sans.y - 68,
+        timer: 0.42,
+        maxTimer: 0.42,
+        color: this.phase >= 5 ? '#e879f9' : '#ff2a2a'
       });
       if (this.sans.sleeping) {
         if (
@@ -1216,7 +1229,7 @@ export class BattleEngine {
           !this.endlessMode &&
           this.practiceAttackIndex === null
         ) {
-          // Phase 3 climax interrupted by W.D. Gaster's Void Intervention -> Phase 4!
+          // Phase 3 climax interrupted by Void Intervention -> Phase 4
           this.sans.pose = 'damaged';
           this.sans.expression = 'gaster';
           this.sans.hurtShake = 14;
@@ -1224,11 +1237,10 @@ export class BattleEngine {
           this.sans.sleeping = false;
           this.sans.defeated = false;
           this.voidInterventionPending = true;
-          this.fightBar.damageText = 'VOID BLOCKED';
+          this.fightBar.damageText = 'BLOCKED';
           this.fightBar.showMiss = true;
           this.fightBar.damageTimer = 1.2;
           this.fightBar.slashTimer = 0.95;
-          this.addPopup(this.sans.x, this.sans.y - 76, 'GASTER INTERVENED!', '#c084fc');
           audio.gasterSpeak();
         } else if (
           this.phase === 4 &&
@@ -1237,7 +1249,7 @@ export class BattleEngine {
           !this.endlessMode &&
           this.practiceAttackIndex === null
         ) {
-          // Secret Void Key shatters Phase 4's ending -> Phase 5 Gaster Unbound!
+          // Secret Void Key shatters Phase 4 -> Phase 5
           this.sans.pose = 'damaged';
           this.sans.expression = 'cracked';
           this.sans.hurtShake = 18;
@@ -1245,7 +1257,7 @@ export class BattleEngine {
           this.sans.sleeping = false;
           this.sans.defeated = false;
           this.voidUnboundPending = true;
-          this.fightBar.damageText = 'VOID SHATTERED';
+          this.fightBar.damageText = 'SHATTERED';
           this.fightBar.showMiss = true;
           this.fightBar.damageTimer = 1.3;
           this.fightBar.slashTimer = 1.05;
@@ -1269,31 +1281,50 @@ export class BattleEngine {
         }
       } else {
         const isPerfectCrit = Math.abs(this.fightBar.pos) <= 0.11;
-        this.sans.dodgeTimer = 0.55;
-        this.sans.pose = 'shrug';
         if (isPerfectCrit) {
-          this.sans.expression = 'tired';
-          this.sans.sweat = true;
-          this.sans.hurtShake = 10;
-          this.sans.flashAlpha = 0.55;
           this.breatheCooldown = 0;
           this.soul.dashCooldown = 0;
-          this.styleScore += 250;
+          this.styleScore += 220;
           this._refreshStyleRank();
-          this.itemDurationMult = Math.min(this.itemDurationMult, 0.88);
-          this.hitstopTimer = 0.045;
-          this._spawnParticles(this.sans.x, this.sans.y - 54, '#ffef3f', 14, 155);
-          audio.critSlash?.();
-          this.fightBar.damageText = 'GRAZED!';
-          this.fightBar.showMiss = true;
-          this.fightBar.damageTimer = 1.05;
-          this.addPopup(this.sans.x, this.sans.y - 84, 'PERFECT CRIT! -12% WAVE', '#ffef3f');
+          this.itemDurationMult = Math.min(this.itemDurationMult, 0.90);
           this.unlockAchievement('Perfect Striker');
+        }
+
+        if (this.phase === 2) {
+          // Authentic Last Breath Phase 2 Bone-Parry * CLANG!
+          this.sans.parryTimer = 0.68;
+          this.sans.hurtShake = 7;
+          this.sans.flashAlpha = 0.32;
+          this.sans.expression = 'blueEye';
+          this.hitstopTimer = 0.045;
+          this.addScreenShake(6);
+          this._spawnParticles(this.sans.x, this.sans.y - 64, '#ffef3f', 12, 155);
+          audio.parryClang?.();
+          this.fightBar.damageText = 'BLOCKED';
+          this.fightBar.showMiss = true;
+          this.fightBar.damageTimer = 0.95;
+          this.fightBar.slashTimer = 0.72;
+        } else if (this.phase >= 3) {
+          // Phase 3+ Tense Bone Parry / Glancing Evade
+          this.sans.parryTimer = 0.56;
+          this.sans.hurtShake = 9;
+          this.sans.flashAlpha = 0.36;
+          this.hitstopTimer = 0.04;
+          this.addScreenShake(5);
+          this._spawnParticles(this.sans.x, this.sans.y - 64, '#ff3838', 10, 145);
+          audio.parryClang?.();
+          this.fightBar.damageText = this.phase === 3 ? 'DEFLECTED' : 'MISS';
+          this.fightBar.showMiss = true;
+          this.fightBar.damageTimer = 0.95;
+          this.fightBar.slashTimer = 0.7;
         } else {
-          this.sans.expression = 'wink';
+          // Phase 1 Classic Undertale Sidestep MISS (clean, serious, zero arcade cheese)
+          this.sans.dodgeTimer = 0.55;
+          this.sans.pose = 'pockets';
+          this.sans.expression = isPerfectCrit ? 'dark' : 'normal';
           this.fightBar.damageText = 'MISS';
           this.fightBar.showMiss = true;
-          this.fightBar.damageTimer = 0.9;
+          this.fightBar.damageTimer = 0.95;
         }
       }
     } else {
@@ -1333,7 +1364,7 @@ export class BattleEngine {
   }
 
   _updateActMenu(input) {
-    const acts = ['Check', 'Talk', 'Breathe', 'Rush Along'];
+    const acts = ['Check', 'Talk', 'Breathe', 'Press On'];
     if (input.justPressed('KeyX') || input.justPressed('Escape')) {
       audio.menuMove();
       this._enterPlayerMenu();
@@ -1354,13 +1385,16 @@ export class BattleEngine {
       const act = acts[this.subIndex];
       if (act === 'Check') {
         audio.menuSelect();
-        const modeTag = this.endlessMode
-          ? `Endless Wave #${this.endlessWave}`
-          : this.practiceAttackIndex !== null
-            ? `Practice #${this.practiceAttackIndex + 1}`
-            : `Phase ${this.phase}/5 | Skip: ${this.trucePoints}/3`;
+        const atk = this.phase >= 3 ? '99' : '1';
+        const def = this.phase >= 2 ? '?' : '1';
+        const flavorCheck =
+          this.phase <= 2
+            ? '* The easiest enemy. Will not let you leave here alive.'
+            : this.phase === 3
+              ? '* Holding on by nothing but fractured bones and a stolen SOUL.'
+              : '* Honestly, someone bolted way too many phases onto one fight.';
         this._showBoxDialogue(
-          `* SANS  1 ATK  1 DEF  |  ${modeTag}\n* Recipe Status: Undercooked.${this.shieldBarrier ? '  [GUARD ON]' : ''}\n* Weak to someone just booting up original Undertale.`,
+          `* SANS  ${atk} ATK  ${def} DEF${this.shieldBarrier ? '  [GUARD]' : ''}\n${flavorCheck}`,
           () => this._enterPlayerMenu()
         );
       } else if (act === 'Talk') {
@@ -1369,15 +1403,21 @@ export class BattleEngine {
           this.stats.hp = Math.min(this.stats.maxHp, this.stats.hp + 5);
           this.stats.kr = Math.max(0, this.stats.kr - 4);
           this._showBoxDialogue(
-            '* You politely ask why every fan game needs five phases.\n* Sans shrugs: "keeps the thumbnail artist employed." (+5 HP)',
+            '* You ask why there is no end to this.\n* Sans says nothing... (+5 HP)',
+            () => this._advanceTurnAfterAction(1)
+          );
+        } else if (this.phase <= 3) {
+          this.trucePoints += 1;
+          this._showBoxDialogue(
+            '* You try to speak.\n* He stares straight through you in dead silence.',
             () => this._advanceTurnAfterAction(1)
           );
         } else {
           this.trucePoints += 1;
           const line =
             this.trucePoints >= 3
-              ? '* You swear original Undertale is still undefeated.\n* Sans nods slowly... MERCY -> Skip Game is ready!'
-              : `* You suggest wrapping up before the kitchen catches fire.\n* "tempting," Sans mutters. (Agreement ${this.trucePoints}/3)`;
+              ? '* You admit original 2015 Undertale is still undefeated.\n* Sans nods slowly... MERCY -> Skip Parody is unlocked!'
+              : `* You ask why every fan game needs five phases.\n* "keeps the thumbnail artist busy," Sans mutters. (${this.trucePoints}/3)`;
           this._showBoxDialogue(line, () => this._advanceTurnAfterAction(1));
         }
       } else if (act === 'Breathe') {
@@ -1419,11 +1459,13 @@ export class BattleEngine {
             () => this._enterPlayerMenu()
           );
         }
-      } else if (act === 'Rush Along') {
+      } else if (act === 'Press On') {
         audio.menuSelect();
         this.tauntSpeedBoost = true;
         this._showBoxDialogue(
-          '* You tap your wristwatch impatiently.\n* Sans skips ahead slightly faster just to wrap up (+2 turns).',
+          this.phase <= 3
+            ? '* You refuse to slow down.\n* His eye flares colder (+2 turns).'
+            : '* You tap your wristwatch at the extra phases.\n* Sans speeds things along (+2 turns).',
           () => this._advanceTurnAfterAction(2)
         );
       }
@@ -1666,22 +1708,25 @@ export class BattleEngine {
       const canSpare =
         !this.endlessMode &&
         this.practiceAttackIndex === null &&
-        (this.trucePoints >= 3 ||
+        ((this.phase >= 4 && this.trucePoints >= 3) ||
           this.sans.sleeping ||
           (this.phase === 4 && this.turnIndex >= 18 && !this.hasVoidKey) ||
           this.turnIndex >= ATTACK_NAMES.length - 1);
       if (canSpare) {
+        this.unlockAchievement('True Original Fan');
         this._showBoxDialogue(
-          '* You agree to skip the extra courses and play the real game.\n* Sans tips an invisible chef hat: "solid call, pal."',
+          '* You stop indulging five-phase fan-game escalation and step away.\n* Sans lowers his hand: "smart call. go play the 2015 original."',
           () => this._finishVictory('truce')
         );
       } else {
-        this.sans.expression = 'wink';
-        this.sans.pose = 'shrug';
+        this.sans.expression = this.phase <= 3 ? 'dark' : 'wink';
+        this.sans.pose = 'pockets';
         this._pendingTurnAdvance = 1;
         const msg = this.endlessMode
-          ? "spare endless mode? sorry pal, somebody bolted the kitchen door shut."
-          : this._pickFourthWallSpeech("want to wrap this up cleanly? chat with me 3x under ACT -> Talk first.");
+          ? "no mercy here."
+          : this.phase <= 3
+            ? "sparing me won't erase what you did."
+            : this._pickFourthWallSpeech("want out? agree with me 3x under ACT -> Talk first.");
         this._showSansSpeech(msg, () => this._startDefendAttack());
       }
     }
@@ -1742,9 +1787,9 @@ export class BattleEngine {
       const bgmMap = { 1: 'phase1', 2: 'phase2', 3: 'phase3', 4: 'phase4', 5: 'phase5' };
       audio.transitionToBGM?.(bgmMap[this.phase] || 'phase3') || audio.playBGM(bgmMap[this.phase] || 'phase3');
       const bannerByPhase = {
-        2: 'PHASE 2: BOILING OVER',
-        3: 'PHASE 3: SLIGHTLY SCORCHED',
-        4: 'PHASE 4: THE KITCHEN SINK',
+        2: 'PHASE 2: SHATTERED RESOLVE',
+        3: 'PHASE 3: LAST FRACTURE',
+        4: 'PHASE 4: WAIT... AGAIN?!',
         5: 'PHASE 5: STILL UNDERCOOKED'
       };
       this.phaseBannerText = bannerByPhase[this.phase] || 'PHASE SHIFT';
@@ -1754,6 +1799,7 @@ export class BattleEngine {
   }
 
   _pickFourthWallSpeech(baseSpeech) {
+    if (this.phase <= 3) return baseSpeech;
     if (!this.metaCalloutsUsed) this.metaCalloutsUsed = new Set();
     if (this.assistMode && !this.metaCalloutsUsed.has('assist') && this.turnsTaken >= 1) {
       this.metaCalloutsUsed.add('assist');
@@ -2237,6 +2283,10 @@ export class BattleEngine {
     const rawRight = input.isDown('ArrowRight') || input.isDown('KeyD');
     const rawUp = input.isDown('ArrowUp') || input.isDown('KeyW');
     const rawDown = input.isDown('ArrowDown') || input.isDown('KeyS');
+    const hConflict = rawLeft && rawRight;
+    const vConflict = rawUp && rawDown;
+    const multiDirConflict = hConflict || vConflict;
+    const heldDirCount = (rawLeft ? 1 : 0) + (rawRight ? 1 : 0) + (rawUp ? 1 : 0) + (rawDown ? 1 : 0);
     const isFlipped = Math.abs(this.arenaFlipAngle || 0) > Math.PI * 0.5;
     const hFlip = Boolean(this.modifiers?.mirrorBox) !== isFlipped;
     const left = hFlip ? rawRight : rawLeft;
@@ -2313,46 +2363,52 @@ export class BattleEngine {
     }
 
     if (this.soul.mode === 'green') {
-      const rawUpJ = input.justPressed('ArrowUp') || input.justPressed('KeyW');
-      const rawDownJ = input.justPressed('ArrowDown') || input.justPressed('KeyS');
-      const rawLeftJ = input.justPressed('ArrowLeft') || input.justPressed('KeyA');
-      const rawRightJ = input.justPressed('ArrowRight') || input.justPressed('KeyD');
-      const upJust = isFlipped ? rawDownJ : rawUpJ;
-      const downJust = isFlipped ? rawUpJ : rawDownJ;
-      const leftJust = hFlip ? rawRightJ : rawLeftJ;
-      const rightJust = hFlip ? rawLeftJ : rawRightJ;
+      // Conflicting / mashed 3-4 direction keys lock out Green Shield blocking!
+      if (multiDirConflict || heldDirCount >= 3) {
+        this.soul.shieldLockedOut = true;
+      } else {
+        this.soul.shieldLockedOut = false;
+        const rawUpJ = input.justPressed('ArrowUp') || input.justPressed('KeyW');
+        const rawDownJ = input.justPressed('ArrowDown') || input.justPressed('KeyS');
+        const rawLeftJ = input.justPressed('ArrowLeft') || input.justPressed('KeyA');
+        const rawRightJ = input.justPressed('ArrowRight') || input.justPressed('KeyD');
+        const upJust = isFlipped ? rawDownJ : rawUpJ;
+        const downJust = isFlipped ? rawUpJ : rawDownJ;
+        const leftJust = hFlip ? rawRightJ : rawLeftJ;
+        const rightJust = hFlip ? rawLeftJ : rawRightJ;
 
-      if (upJust) {
-        this.soul.shieldDir = 'up';
-      } else if (downJust) {
-        this.soul.shieldDir = 'down';
-      } else if (leftJust) {
-        this.soul.shieldDir = 'left';
-      } else if (rightJust) {
-        this.soul.shieldDir = 'right';
-      } else if (hasAnalog) {
-        const ax = (input.analogX || 0) * hSign;
-        const ay = (input.analogY || 0) * vSign;
-        if (Math.hypot(ax, ay) > 0.18) {
-          this.soul.shieldDir = Math.abs(ax) >= Math.abs(ay)
-            ? (ax >= 0 ? 'right' : 'left')
-            : (ay >= 0 ? 'down' : 'up');
-        }
-      } else if (!this.touchDrag?.active) {
-        const activeDirs = [];
-        if (up) activeDirs.push('up');
-        if (down) activeDirs.push('down');
-        if (left) activeDirs.push('left');
-        if (right) activeDirs.push('right');
-        if (activeDirs.length === 1) {
-          this.soul.shieldDir = activeDirs[0];
-        } else if (activeDirs.length >= 2 && !activeDirs.includes(this.soul.shieldDir)) {
-          this.soul.shieldDir = activeDirs[0];
+        if (upJust) {
+          this.soul.shieldDir = 'up';
+        } else if (downJust) {
+          this.soul.shieldDir = 'down';
+        } else if (leftJust) {
+          this.soul.shieldDir = 'left';
+        } else if (rightJust) {
+          this.soul.shieldDir = 'right';
+        } else if (hasAnalog) {
+          const ax = (input.analogX || 0) * hSign;
+          const ay = (input.analogY || 0) * vSign;
+          if (Math.hypot(ax, ay) > 0.18) {
+            this.soul.shieldDir = Math.abs(ax) >= Math.abs(ay)
+              ? (ax >= 0 ? 'right' : 'left')
+              : (ay >= 0 ? 'down' : 'up');
+          }
+        } else if (!this.touchDrag?.active) {
+          const activeDirs = [];
+          if (up) activeDirs.push('up');
+          if (down) activeDirs.push('down');
+          if (left) activeDirs.push('left');
+          if (right) activeDirs.push('right');
+          if (activeDirs.length === 1) {
+            this.soul.shieldDir = activeDirs[0];
+          } else if (activeDirs.length >= 2 && !activeDirs.includes(this.soul.shieldDir)) {
+            this.soul.shieldDir = activeDirs[0];
+          }
         }
       }
       this.soul.vx = 0;
       this.soul.vy = 0;
-      this.soul.inputMoving = false;
+      this.soul.inputMoving = multiDirConflict;
       this.soul.x = this.box.x + this.box.w / 2;
       this.soul.y = this.box.y + this.box.h / 2;
     } else if (this.soul.mode === 'purple') {
@@ -2363,10 +2419,10 @@ export class BattleEngine {
       const railDownJust = isFlipped
         ? (input.justPressed('ArrowUp') || input.justPressed('KeyW'))
         : (input.justPressed('ArrowDown') || input.justPressed('KeyS'));
-      if (railUpJust && this.soul.webLine > 0) {
+      if (!multiDirConflict && railUpJust && this.soul.webLine > 0) {
         this.soul.webLine -= 1;
         audio.webMove?.();
-      } else if (railDownJust && this.soul.webLine < 2) {
+      } else if (!multiDirConflict && railDownJust && this.soul.webLine < 2) {
         this.soul.webLine += 1;
         audio.webMove?.();
       }
@@ -2376,12 +2432,13 @@ export class BattleEngine {
       this.soul.vx = moveX * 190;
       this.soul.vy = 0;
       this.soul.x += this.soul.vx * dt;
-      this.soul.inputMoving = Math.abs(moveX) > 0.05 || Boolean(this.touchDrag?.active);
+      this.soul.inputMoving = Math.abs(moveX) > 0.05 || multiDirConflict || Boolean(this.touchDrag?.active);
     } else if (this.soul.mode === 'red' || this.soul.mode === 'yellow') {
       const spd = this.soul.speed;
       this.soul.vx = moveX * spd;
       this.soul.vy = moveY * spd;
-      this.soul.inputMoving = Math.abs(moveX) > 0.05 || Math.abs(moveY) > 0.05 || Boolean(this.touchDrag?.active);
+      this.soul.inputMoving =
+        Math.abs(moveX) > 0.05 || Math.abs(moveY) > 0.05 || multiDirConflict || Boolean(this.touchDrag?.active);
       this.soul.x += this.soul.vx * dt;
       this.soul.y += this.soul.vy * dt;
 
@@ -2421,17 +2478,26 @@ export class BattleEngine {
         }
       }
     } else {
-      // BLUE SOUL 4-direction gravity & variable-height jump!
+      // BLUE SOUL 4-direction gravity & variable-height jump (opposing/4-key conflict locked!)
       const grav = this.soul.gravity;
       const gravityAccel = 920;
       const jumpSpeed = 335;
       const latSpeed = 165;
 
-      this.soul.inputMoving = Boolean(this.touchDrag?.active);
+      this.soul.inputMoving = multiDirConflict || Boolean(this.touchDrag?.active);
+      const conflictDisablesJump = multiDirConflict || heldDirCount >= 3;
 
       if (grav === 'down' || grav === 'up') {
         const gDir = grav === 'down' ? 1 : -1;
-        const jumpKey = grav === 'down' ? effUp : effDown;
+        const jumpRaw = grav === 'down' ? effUp : effDown;
+        if (!jumpRaw && !conflictDisablesJump) {
+          this.soul.requireFreshJump = false;
+        }
+        const jumpKey =
+          jumpRaw &&
+          !conflictDisablesJump &&
+          this.soul.slamJumpLock <= 0 &&
+          !this.soul.requireFreshJump;
 
         this.soul.vx = moveX * latSpeed;
         if (Math.abs(moveX) > 0.05) this.soul.inputMoving = true;
@@ -2471,7 +2537,15 @@ export class BattleEngine {
         }
       } else {
         const gDir = grav === 'right' ? 1 : -1;
-        const jumpKey = grav === 'right' ? effLeft : effRight;
+        const jumpRaw = grav === 'right' ? effLeft : effRight;
+        if (!jumpRaw && !conflictDisablesJump) {
+          this.soul.requireFreshJump = false;
+        }
+        const jumpKey =
+          jumpRaw &&
+          !conflictDisablesJump &&
+          this.soul.slamJumpLock <= 0 &&
+          !this.soul.requireFreshJump;
 
         this.soul.vy = moveY * latSpeed;
         if (Math.abs(moveY) > 0.05) this.soul.inputMoving = true;
@@ -2886,24 +2960,16 @@ export class BattleEngine {
           dodgeOffsetX: this.sans.dodgeOffsetX,
           flashAlpha: this.sans.flashAlpha,
           hurtShake: this.sans.hurtShake,
-          sweat: this.sans.sweat
+          sweat: this.sans.sweat,
+          parryAlpha: Math.max(0, Math.min(1, (this.sans.parryTimer || 0) / 0.68))
         });
       }
     }
 
-    // Crisp Slash Arc VFX across the Boss
+    // Crisp Undertale Knife Slash VFX across the Boss
     for (const sa of this.slashArcs) {
       const p = 1 - sa.timer / sa.maxTimer;
-      ctx.save();
-      ctx.strokeStyle = '#ffffff';
-      ctx.shadowColor = sa.color;
-      ctx.shadowBlur = 10;
-      ctx.lineWidth = Math.max(1, (1 - p) * 6);
-      ctx.beginPath();
-      ctx.moveTo(sa.x - 36, sa.y - 28);
-      ctx.lineTo(sa.x - 36 + 76 * Math.min(1, p * 1.6), sa.y - 28 + 64 * Math.min(1, p * 1.6));
-      ctx.stroke();
-      ctx.restore();
+      drawKnifeSlash(ctx, sa.x, sa.y, p);
     }
 
     // Tactical / Attack Item projectile & blast VFX (per-effect ctx.save/restore preserves transforms!)
@@ -2971,15 +3037,15 @@ export class BattleEngine {
       }
     }
 
-    // MISS, GRAZED!, or 9999999 Damage Popup
+    // MISS, BLOCKED, DEFLECTED, or 9999999 Damage Popup
     if (this.fightBar.showMiss) {
       ctx.save();
-      ctx.font = 'bold 24px "Press Start 2P", monospace';
+      ctx.font = 'bold 22px "Press Start 2P", monospace';
       ctx.textAlign = 'center';
       ctx.fillStyle =
         this.fightBar.damageText === 'MISS'
           ? '#d4d4e0'
-          : this.fightBar.damageText === 'GRAZED!'
+          : this.fightBar.damageText === 'BLOCKED' || this.fightBar.damageText === 'DEFLECTED'
             ? '#ffef3f'
             : '#ff2a2a';
       ctx.strokeStyle = '#000000';
@@ -3051,7 +3117,8 @@ export class BattleEngine {
         grazeFlash: this.soul.grazeFlashTimer > 0,
         skin: this.soulSkin,
         dashing: this.soul.dashTimer > 0,
-        dashReady: this.soul.dashCooldown <= 0
+        dashReady: this.soul.dashCooldown <= 0,
+        shieldLockedOut: Boolean(this.soul.shieldLockedOut)
       });
       // Render combat particles inside Battle Box
       for (const p of this.particles) {
@@ -3177,11 +3244,8 @@ export class BattleEngine {
       ctx.restore();
     }
 
-    // Mode Badge (Endless Wave / Boss Rush / Practice Attack) & Story Boss Stamina HUD & Style Rank
+    // Mode Badge only in Endless / Boss Rush / Practice; clean unobstructed black top framing in Story Battle!
     this._renderModeHudBadge(ctx);
-    this._renderBossHud(ctx);
-    this._renderDiffSoulBadge(ctx);
-    this._renderStyleRankBadge(ctx);
     this._renderPopups(ctx);
 
     // Chromatic glitch border flash on damage or Void Unbound transition
@@ -3301,19 +3365,19 @@ export class BattleEngine {
 
     ctx.save();
     const bx = 14;
-    const by = 72;
-    const bw = 78;
-    const bh = 18;
-    ctx.fillStyle = 'rgba(8, 8, 16, 0.85)';
+    const by = 374;
+    const bw = 74;
+    const bh = 16;
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.85)';
     ctx.fillRect(bx, by, bw, bh);
     ctx.strokeStyle = ready ? '#2ce8f5' : '#475569';
     ctx.lineWidth = 1.5;
     ctx.strokeRect(bx, by, bw, bh);
     ctx.fillStyle = ready ? '#2ce8f5' : '#64748b';
-    ctx.fillRect(bx + 2, by + 12, Math.round((bw - 4) * pct), 4);
+    ctx.fillRect(bx + 2, by + 11, Math.round((bw - 4) * pct), 3);
     ctx.font = '7px "Press Start 2P", monospace';
     ctx.fillStyle = ready ? '#ffef3f' : '#94a3b8';
-    ctx.fillText(ready ? 'DASH [X]' : 'RECHARG', bx + 6, by + 10);
+    ctx.fillText(ready ? 'DASH[X]' : 'WAIT..', bx + 5, by + 9);
     ctx.restore();
   }
 
@@ -3588,58 +3652,74 @@ export class BattleEngine {
   _renderFightTarget(ctx) {
     const cx = this.box.x + this.box.w / 2;
     const cy = this.box.y + this.box.h / 2;
+    const rx = 248;
+    const ry = 54;
 
-    // Target ellipse oval grid
     ctx.save();
-    ctx.fillStyle = 'rgba(255, 239, 63, 0.14)';
-    ctx.fillRect(cx - 26, this.box.y + 14, 52, this.box.h - 28);
-    ctx.strokeStyle = 'rgba(255, 239, 63, 0.45)';
-    ctx.lineWidth = 1;
-    ctx.strokeRect(cx - 26, this.box.y + 14, 52, this.box.h - 28);
+    ctx.imageSmoothingEnabled = false;
 
-    ctx.strokeStyle = '#48b848';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.ellipse(cx, cy, 240, 56, 0, 0, Math.PI * 2);
-    ctx.stroke();
-
-    ctx.strokeStyle = '#ffef3f';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(cx, this.box.y + 16);
-    ctx.lineTo(cx, this.box.y + this.box.h - 16);
-    ctx.stroke();
-
-    ctx.fillStyle = '#ffef3f';
-    ctx.font = '8px "Press Start 2P", monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText('CRIT', cx, this.box.y + 24);
-
-    // Moving strike bar
-    const barX = cx + this.fightBar.pos * 240;
-    const blink = this.state === 'FIGHT_SLASH' && Math.floor(this.time * 24) % 2 === 0;
-    ctx.fillStyle = blink ? '#ff2a2a' : '#ffffff';
-    ctx.fillRect(barX - 5, this.box.y + 12, 10, this.box.h - 24);
-    ctx.strokeStyle = '#000000';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(barX - 5, this.box.y + 12, 10, this.box.h - 24);
-
-    // Slash arc over Sans during FIGHT_SLASH
-    if (this.state === 'FIGHT_SLASH') {
-      const p = 1 - Math.max(0, this.fightBar.slashTimer / 0.65);
-      ctx.strokeStyle = '#ff3838';
-      ctx.lineWidth = 6;
+    // Authentic Undertale curved eye-shaped multicolored target reticle clipped smoothly
+    const traceEyePath = () => {
       ctx.beginPath();
-      ctx.moveTo(this.sans.x - 48, 86);
-      ctx.lineTo(this.sans.x - 48 + p * 96, 86 + p * 102);
-      ctx.stroke();
+      ctx.moveTo(cx - rx, cy);
+      ctx.quadraticCurveTo(cx, cy - ry * 1.48, cx + rx, cy);
+      ctx.quadraticCurveTo(cx, cy + ry * 1.48, cx - rx, cy);
+      ctx.closePath();
+    };
+
+    ctx.save();
+    traceEyePath();
+    ctx.clip();
+
+    // Vertical accuracy bands from outer red -> amber -> yellow -> crisp center green
+    const bands = [
+      { halfW: rx, color: '#b91c1c' },
+      { halfW: 190, color: '#ea580c' },
+      { halfW: 118, color: '#eab308' },
+      { halfW: 54, color: '#84cc16' },
+      { halfW: 20, color: '#22c55e' }
+    ];
+    for (const b of bands) {
+      ctx.fillStyle = b.color;
+      ctx.fillRect(cx - b.halfW, cy - ry - 6, b.halfW * 2, ry * 2 + 12);
     }
+
+    // Dark geometric grid crosslines & crisp white vertical scale ticks
+    ctx.strokeStyle = 'rgba(0, 0, 0, 0.42)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx - rx, cy);
+    ctx.lineTo(cx + rx, cy);
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    for (const tickOff of [-200, -160, -120, -80, -40, 40, 80, 120, 160, 200]) {
+      ctx.fillRect(cx + tickOff - 1, cy - 36, 2, 72);
+    }
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(cx - 2, cy - 46, 4, 92);
+    ctx.restore();
+
+    // Crisp white Undertale outer eye rim
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 3;
+    traceEyePath();
+    ctx.stroke();
+
+    // Moving strike bar (flashes black/white on impact during FIGHT_SLASH)
+    const barX = Math.round(cx + this.fightBar.pos * 238);
+    const blinkInvert = this.state === 'FIGHT_SLASH' && Math.floor(this.time * 24) % 2 === 0;
+    ctx.fillStyle = blinkInvert ? '#000000' : '#ffffff';
+    ctx.fillRect(barX - 6, this.box.y + 10, 12, this.box.h - 20);
+    ctx.strokeStyle = blinkInvert ? '#ffffff' : '#000000';
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(barX - 6, this.box.y + 10, 12, this.box.h - 20);
     ctx.restore();
   }
 
   _renderActMenu(ctx) {
     const breatheLbl = this.breatheCooldown > 0 ? `Breathe (CD ${this.breatheCooldown})` : 'Breathe (+14HP)';
-    const acts = ['Check', 'Talk', breatheLbl, 'Rush Along'];
+    const acts = ['Check', 'Talk', breatheLbl, 'Press On'];
     ctx.save();
     ctx.font = '13px "Press Start 2P", monospace';
     acts.forEach((act, idx) => {
@@ -3736,22 +3816,24 @@ export class BattleEngine {
     const ready =
       !this.endlessMode &&
       this.practiceAttackIndex === null &&
-      (this.trucePoints >= 3 ||
+      ((this.phase >= 4 && this.trucePoints >= 3) ||
         this.sans.sleeping ||
         (this.phase === 4 && this.turnIndex >= 18 && !this.hasVoidKey) ||
         this.turnIndex >= ATTACK_NAMES.length - 1);
     drawSoul(ctx, this.box.x + 52, this.box.y + 48, 'red', { scale: 0.9 });
     ctx.fillStyle = ready ? '#ffef3f' : '#ffffff';
     ctx.font = '15px "Press Start 2P", monospace';
-    ctx.fillText('* Skip Game', this.box.x + 74, this.box.y + 54);
+    ctx.fillText(this.phase >= 4 || ready ? '* Skip Parody' : '* Spare', this.box.x + 74, this.box.y + 54);
 
     ctx.fillStyle = ready ? '#4ade80' : '#9090a8';
     ctx.font = '10px "Press Start 2P", monospace';
     const subMsg = this.endlessMode
-      ? 'Endless kitchen shift cannot be skipped.'
-      : ready
-        ? 'Sans agrees — original Undertale awaits.'
-        : `Use ACT -> Talk (${this.trucePoints}/3) to wrap up peacefully.`;
+      ? 'No mercy in endless mode.'
+      : this.phase <= 3 && !ready
+        ? 'His resolve has not broken.'
+        : ready
+          ? 'Stop adding phases. Go play original Undertale.'
+          : `Use ACT -> Talk (${this.trucePoints}/3) to wrap up early.`;
     ctx.fillText(subMsg, this.box.x + 36, this.box.y + 114);
     ctx.restore();
   }
@@ -3762,11 +3844,11 @@ export class BattleEngine {
     ctx.fillStyle = '#ffef3f';
     ctx.font = '9px "Press Start 2P", monospace';
     ctx.textAlign = 'center';
-    ctx.fillText('HE FELL ASLEEP MID-SHIFT!', cx, this.box.y + 24);
+    ctx.fillText(this.phase <= 3 ? 'HIS STRENGTH FINALLY GAVE OUT...' : 'HE QUIT MID-SHIFT AGAIN.', cx, this.box.y + 24);
     ctx.fillStyle = '#ffffff';
-    ctx.fillText('<- LEFT: SLASH (SPOILER)', cx, this.box.y + 124);
-    ctx.fillStyle = '#4ade80';
-    ctx.fillText('RIGHT: WALK OUT CLEAN ->', cx, this.box.y + 144);
+    ctx.fillText('<- LEFT: DELIVER THE FINAL BLOW', cx, this.box.y + 124);
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText('RIGHT: WALK AWAY ->', cx, this.box.y + 144);
     ctx.restore();
   }
 
@@ -3856,10 +3938,10 @@ export class BattleEngine {
       ctx.fillStyle = '#e0e0ec';
       if (this.endlessMode) {
         ctx.fillText(`SURVIVED ${this.endlessWave} WAVES | BEST ${this.endlessBestWave}`, 320, 224);
-        ctx.fillText('Honestly, the original game respects your free time more.', 320, 260);
+        ctx.fillText('The silence returns to the corridor.', 320, 260);
       } else {
-        ctx.fillText(`${this.stats.name}! Left a little too long on the burner.`, 320, 232);
-        ctx.fillText('Original Undertale is still a solid backup plan.', 320, 266);
+        ctx.fillText(`${this.stats.name}... stay determined.`, 320, 232);
+        ctx.fillText(this.phase >= 4 ? 'Seriously, original Undertale is right there.' : 'Do not let this be how it ends.', 320, 266);
       }
 
       if (go.timer >= 1.5) {
@@ -3872,9 +3954,7 @@ export class BattleEngine {
               : `Retry Phase ${this.phase}`;
         const exitLabel = this.practiceAttackIndex !== null
           ? 'Attack Select'
-          : this.endlessMode || this.bossRushMode
-            ? 'Return to Title'
-            : 'Return to Antechamber';
+          : 'Return to Title';
         const opts = [
           { label: retryLabel, x: 170 },
           { label: exitLabel, x: 458 }

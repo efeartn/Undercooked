@@ -8,44 +8,37 @@
 
 # UNDERCOOKED
 
-**Yet another 5-phase Undertale AU boss fight—self-aware enough to tell you the 2015 original is still better.**
+**A relentless, five-phase Undertale encounter shrouded in darkness—with escalating pixel art, orchestral-rock music, and twenty-four high-stakes attack patterns.**
 
 Play directly in your browser (PC, Touchscreen School PC, or Mobile):
-**[https://efeartn.github.io/Undercooked/](https://efeartn.github.io/Undercooked/)**
+**[https://efeartn.github.io/UndertaleNAFG/](https://efeartn.github.io/UndertaleNAFG/)**
 
 </div>
 
 ---
 
-## What It Is
-
-Every indie game eventually inspires ten thousand fan fights with five extra phases and a hallway. **`UNDERCOOKED`** skips the hallway completely and drops you straight onto a minimalist `#000000` Undertale battle stage—with crisp 1-bit monochrome pixel art, dry humor, a `SKIP GAME` option right on the title screen, and **24 redesigned attack patterns across 5 phases**.
-
----
-
 ## Features
 
-- **Authentic 1-Bit Undertale Art & Minimalist UI**:
-  - Pure `#000000` black stage with crisp `#FFFFFF`/`#000000` 1-bit Sans, Gaster Blaster skulls, Mystery Man sprites, and flat classic `FIGHT` / `ACT` / `ITEM` / `MERCY` buttons.
-  - Classic 4-option title screen (`PLAY`, `PRACTICE`, `MODES`, `SKIP GAME`) and a clean 4-button top bar + slide-out drawer with zero clutter.
-- **Zero TP Bar — Focused Dodge & Item Offense**:
-  - **Dash (`X` / `Shift`)**: Brief i-frame burst whose cooldown shaves `-0.12s` every time you graze near hazards cleanly.
-  - **Free `Breathe` ACT**: Heals `+14 HP` (or grants a 1-hit barrier at full HP) on a 2-turn cooldown (`Perfect Crit` on the FIGHT bar resets both Dash & Breathe cooldowns).
-  - **5 Upgraded Item Attacks** (alongside 5 classic heals):
-    - **Burnt Pan** — Clangs off Sans, delays the opening wave, and drops 3 green `+5 HP` crumbs.
-    - **Cold Pasta** — Heals `+20 HP`, purges KARMA, and slows the next wave (`0.74x`).
-    - **Hot Dog Stack** — Arms a 4-charge Head Shield that vaporizes incoming non-color bones.
-    - **Ketchup** — Heals `+25 HP`, clears KR, awards `+1` Mercy, and trims next turn duration (`0.80x`).
-    - **Toy Boomerang** — Banks off-screen to skip `+2` turns and shorten the next wave by `25%`.
-- **24 Non-Repetitive Attack Mechanics (Phases 1–5)**:
-  - **Waving Bone Oceans**, **Smooth 180° Screen Flips** (with matching visual-relative steering inversion), **Swinging Pendulums**, **Wall-Bouncing Ricochets**, **Expanding Gap Pulse Rings**, **Directional Wind Currents**, **Dynamically Morphing Boxes**, plus **Blue**, **Green**, **Yellow (Charge Shot)**, and **Purple 3-Rail** SOUL modes.
+- **Custom Scary Multi-Phase Undertale Pixel Art**:
+  - Hand-crafted `152×168` (`2x` crisp pixel scale) battle sprites escalating from cold monochrome Phase 1 Sans to skull-cracked, blood-slashed Phase 2, and full flaking cranium / fractured chest / cracked held SOUL horror in Phases 3–4, rendered on an unobstructed `#000000` battle stage.
+- **Classic Undertale `FIGHT` Reticle & Bone-Parry Reactions**:
+  - Curved multicolored eye-shaped target reticle, multi-frame pixel knife slash arcs, stoic Phase 1 sidestep `MISS`, and dramatic Phase 2+ bone-blocking `* CLANG!` parries with spark bursts and screen shake.
+- **Original Non-8-Bit Orchestral & Rock Soundtrack**:
+  - 8 legato-sequenced WebAudio arrangements powered by custom `PeriodicWave` grand piano, bowed string ensembles, vocal formant choir pads, tube-amped overdriven electric guitars, acoustic rock drums, and orchestral timpani routed through a `2.3s` stereo hall reverb.
+- **Zero TP Bar — Pure Dodge, Dash, & Tactical Item Attacks**:
+  - **Dash (`X` / `Shift`)**: Short i-frame burst whose cooldown shaves `-0.12s` on close grazes (`Wave Rider`).
+  - **Free `Breathe` ACT**: Heals `+14 HP` (or grants a 1-hit barrier at full HP) on a 2-turn cooldown.
+  - **5 Tactical Item Attacks** (alongside classic heals):
+    - **Burnt Pan** — Delays the opening wave and scatters 3 green `+5 HP` crumbs.
+    - **Cold Pasta** — Heals `+20 HP`, purges KARMA, and slows the upcoming pattern (`0.74x`).
+    - **Hot Dog Stack** — Arms a 4-charge Head Shield that vaporizes close non-color bones.
+    - **Ketchup** — Heals `+25 HP`, clears KARMA, and trims the next turn (`0.80x`).
+    - **Toy Boomerang** — Skips `+2` turns ahead and trims the next wave by `25%`.
+- **24 Upgraded Attack Patterns Across 5 Phases (4-Key Exploit Fixed)**:
+  - **Blaster Pinwheel Rings**, **6-Wall Telekinetic Slam Chains**, **Waving Bone Oceans**, **Rapid Blackout Jump-Cuts**, **Smooth 180° Screen Inversions**, **Pendulum Scythes**, **Ricochet Shards**, **Pulse Shockwaves**, **Yellow Charge-Shot Barricades**, **Green Rhythm Spears**, and **Purple 3-Rail Webs**—with simultaneous opposing-key / 4-key hold exploits hardened against Blue auto-jumps, Cyan stillness spoofing, and Green shield mashing.
 - **Touchscreen School PC Mode & Handheld Layouts**:
-  - **Touch PC Mode (`👆 Touch PC` top button or tap touchscreen)**: Side-docks ergonomic controls symmetrically beside the `4:3` stage, with 3 cycleable input styles (`✚ D-Pad` → `🕹 Stick` → `👆 Drag`) including **Direct-Drag SOUL** right on the Battle Box.
-  - **Mobile Portrait & Landscape**: Adapts cleanly into a Game Boy vertical shell (portrait) or Switch side-grip (landscape).
-- **Extras in `☰ Menu`**:
-  - **Practice Select (24 Patterns)** with `0.75x–1.5x` speed multiplier & `NORMAL / HARD / NIGHTMARE` heat.
-  - **Boss Rush (All 24 Attacks)** & **Endless Mode** (local Top 5).
-  - **Sound Test / Jukebox** (10 multi-instrument WebAudio tracks + live FFT visualizer), **Loadout & Challenge Modifiers**, and **Fan-Game Bingo (3×3) + 18 Trophies**.
+  - **Touch PC Mode (`👆 Touch PC` top button or tap screen)**: Side-docks ergonomic controls beside the `4:3` stage, with cycleable `✚ D-Pad` / `🕹 Stick` / `👆 Direct Arena Drag`.
+  - **Mobile Portrait & Landscape**: Cleanly adapts into a Game Boy handheld (portrait) or Switch side-grip (landscape) layout.
 
 ---
 
@@ -54,10 +47,9 @@ Every indie game eventually inspires ten thousand fan fights with five extra pha
 | Action | Keyboard | Touch / Handheld |
 | :--- | :--- | :--- |
 | Move / Block / Rails | `Arrow Keys` or `W A S D` | Slide Cross D-Pad, Floating Stick, or Direct Battle Box Drag |
-| Confirm / Shoot / Hold Big Shot | `Z` or `Enter` | `A` Button / Tap menus |
+| Confirm / Shoot / Hold Charged Shot | `Z` or `Enter` | `A` Button / Tap menus |
 | Dash (i-frames) / Back | `X` or `Shift` | `B` Button |
-| Pause / Field Options | `P` / `Esc` | `☰ Menu` / `C` |
-| Reroll Title Tagline | `R` | Tap yellow tagline |
+| Pause / Drawer Menu | `P` / `Esc` | `☰ Menu` / `C` |
 | Mute Audio | `M` | `🔊` Header Button |
 
 ---
@@ -71,4 +63,4 @@ python -m http.server 8089
 # Open http://localhost:8089
 ```
 
-Runs offline with zero runtime dependencies.
+Runs completely offline with zero runtime dependencies.

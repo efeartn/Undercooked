@@ -39,128 +39,128 @@ export const ATTACK_META = [
   {
     id: 'openingBadTime',
     index: 0,
-    title: 'Opening Act',
+    title: 'First Verdict',
     phase: 1,
     soulMode: 'blue',
     stars: 3,
-    desc: 'Classic slam, low bone surf, and polite corner blaster greeting.'
+    desc: 'Telekinetic floor slam, fast bone corridor hops, and crossfire blasters.'
   },
   {
     id: 'blueStopSigns',
     index: 1,
-    title: 'Bone Tide',
+    title: 'Drowning Bones',
     phase: 1,
     soulMode: 'blue',
     stars: 3,
-    desc: 'Rippling wave-bone ocean with crisp blue and orange crests.'
+    desc: 'Oppressive waving bone walls crossed by cyan and orange sweeps.'
   },
   {
     id: 'platformPeril',
     index: 2,
-    title: 'Pendulum Drift',
+    title: 'Pendulum Gallows',
     phase: 1,
     soulMode: 'blue',
-    stars: 3,
-    desc: 'Floating green decks weaving past swinging bone pendulums.'
+    stars: 4,
+    desc: 'Narrow moving footholds beneath swinging bone pendulums and sniper fire.'
   },
   {
     id: 'blasterCarousel',
     index: 3,
-    title: 'Ricochet Room',
+    title: 'Blaster Pinwheel',
     phase: 1,
     soulMode: 'red',
     stars: 4,
-    desc: 'Wall-bouncing bone shards, an expanding ring, and corner lasers.'
+    desc: 'Clockwise Gaster Blaster ring, ricochet shards, and closing pulses.'
   },
   {
     id: 'fourWaySlam',
     index: 4,
-    title: 'Gravity Check',
+    title: 'Six-Wall Slam',
     phase: 1,
     soulMode: 'blue',
     stars: 4,
-    desc: 'Four-wall telekinesis while the box quietly shrinks inward.'
+    desc: 'Six relentless wall slams as the arena walls crush inward.'
   },
   {
     id: 'sineBoneTunnel',
     index: 5,
-    title: 'Upside-Down Shift',
+    title: 'Broken Horizon',
     phase: 2,
     soulMode: 'red',
     stars: 4,
-    desc: 'Smooth 180-degree screen flip inside an opposing bone tide.'
+    desc: 'Sudden 180-degree world inversion inside a tight serrated bone corridor.'
   },
   {
     id: 'greenShieldBarrage',
     index: 6,
-    title: 'Rhythm Guard',
+    title: 'Crimson Volleys',
     phase: 2,
     soulMode: 'green',
     stars: 4,
-    desc: 'Beat-synced spear volleys with crisp reverse-angle feints.'
+    desc: 'Accelerating spear rhythms with deceptive reverse-angle feints.'
   },
   {
     id: 'boneWheelLab',
     index: 7,
-    title: 'Conveyor Belt',
+    title: 'Gale & Bonework',
     phase: 2,
     soulMode: 'red',
     stars: 4,
-    desc: 'Horizontal wind current pushing past counter-spinning bone gears.'
+    desc: 'Heavy directional wind dragging you toward serrated spinning wheels.'
   },
   {
     id: 'crimsonSawmill',
     index: 8,
-    title: 'Twin Pendulums',
+    title: 'Twin Scythes',
     phase: 2,
     soulMode: 'red',
     stars: 4,
-    desc: 'Counter-swinging ceiling pendulums crossing expanding pulse waves.'
+    desc: 'Counter-swinging blades intersecting rapid expanding shockwaves.'
   },
   {
     id: 'blackoutCuts',
     index: 9,
-    title: 'Power Outage',
+    title: 'Lights Out',
     phase: 2,
     soulMode: 'red',
-    stars: 4,
-    desc: 'Brief breaker trips between ricochet bursts and a pulsing ring.'
+    stars: 5,
+    desc: 'Sudden pitch-black cuts leaping straight into slams, waves, and lasers.'
   },
   {
     id: 'yellowShooterCorridor',
     index: 10,
-    title: 'Target Practice',
+    title: 'Shattered Sight',
     phase: 3,
     soulMode: 'yellow',
-    stars: 4,
-    desc: 'Shoot fragile walls inside a slowly breathing battle box.'
+    stars: 5,
+    desc: 'Blast through closing barricades inside an unstable, breathing vessel.'
   },
   {
     id: 'shatterPrism',
     index: 11,
-    title: 'Inverted Shot',
+    title: 'Inverted Judgment',
     phase: 3,
     soulMode: 'yellow',
     stars: 5,
-    desc: 'Fire upside down during a smooth 180-degree monitor flip.'
+    desc: 'Fight upside-down gravity and blind spots while under laser fire.'
   },
   {
     id: 'gasterHandMatrix',
     index: 12,
-    title: 'Box Hijack',
+    title: 'Seized Vessel',
     phase: 3,
     soulMode: 'red',
     stars: 5,
-    desc: 'Two disembodied hands steer and tilt the arena across bone waves.'
+    desc: 'Unseen hands wrench and tilt the battle box through bone tides.'
   },
   {
     id: 'finalGambitAndSleep',
     index: 13,
-    title: 'Nap Break',
+    title: 'Last Ounce',
     phase: 3,
     soulMode: 'blue',
-    stars: 4,
-    desc: 'Brisk waving sprint right before Sans abruptly checks out.'
+    stars: 5,
+    desc: 'Everything left thrown in silence... wait—did someone leave a Phase 4 on?'
   },
   {
     id: 'greenShieldStorm',
@@ -1304,7 +1304,7 @@ export class AttackRunner {
     for (const sp of this.spears) {
       if (sp.blocked || sp.hit) continue;
       const dist = Math.hypot(sp.x - sx, sp.y - sy);
-      if (soul.mode === 'green' && sp.dir === soul.shieldDir && dist <= 32) {
+      if (soul.mode === 'green' && !soul.shieldLockedOut && sp.dir === soul.shieldDir && dist <= 32) {
         sp.blocked = true;
         blocked += 1;
         audio.shieldBlock();
@@ -1661,13 +1661,13 @@ function scheduleCrackedRow(a, opts, timeSec, cfg = {}) {
 // --- 24 DISTINCT ATTACK PATTERNS ---
 
 const ATTACK_BUILDERS = {
-  // 0. Phase 1: Opening Act (Slam -> Gentle Waving Bone Tide -> Corner Blasters)
+  // 0. Phase 1: Opening Act (Slam -> Bone Hop Wave -> Twin + Cross Blasters)
   openingBadTime(a, opts) {
     a.targetBoxW = 240;
     a.targetBoxH = 166;
     a.initialSoulMode = 'blue';
     a.initialGravity = 'down';
-    a.duration = 9.8;
+    a.duration = 10.2;
 
     const L = a.boxLeft(opts);
     const R = a.boxRight(opts);
@@ -1677,49 +1677,52 @@ const ATTACK_BUILDERS = {
     const CY = a.boxCenterY(opts);
     const ch = a.diffCharge.bind(a);
 
-    a._at(0.14, (_, api) => {
+    a._at(0.12, (_, api) => {
       api.slamSoul('down');
-      a.spawnWarning({ x: L + 4, y: B - 28, w: a.targetBoxW - 8, h: 24, duration: 0.60, label: '!' });
+      a.spawnWarning({ x: L + 4, y: B - 30, w: a.targetBoxW - 8, h: 26, duration: 0.54, label: '!' });
     });
-    a._at(0.76, () => {
-      for (let bx = L + 6; bx < R - 10; bx += 14) {
-        a.spawnBone({ x: bx, y: B - 24, w: 9, h: 24, life: 0.25 });
+    a._at(0.68, () => {
+      for (let bx = L + 6; bx < R - 10; bx += 13) {
+        a.spawnBone({ x: bx, y: B - 26, w: 9, h: 26, life: 0.28 });
       }
     });
 
-    // Switch Red -> Flowing bottom bone wave tide while weaving between gaps
-    a._at(1.65, (_, api) => {
+    // Swift floor-to-ceiling bone corridor hops
+    a._at(1.35, (_, api) => {
       api.setSoulMode('red');
       a.spawnWaveBones({
         edge: 'bottom',
         startOffset: 6,
         count: 17,
         spacing: 13.5,
-        baseLen: 46,
-        amp: 26,
-        freq: 3.4,
-        waveSpeed: 0.48,
+        baseLen: 50,
+        amp: 28,
+        freq: 3.7,
+        waveSpeed: 0.56,
         color: 'white',
-        life: 3.8
+        life: 3.9
       });
+      a.spawnBone({ x: R + 12, y: T + 6, w: 11, h: a.targetBoxH - 12, vx: -175, color: 'blue' });
     });
 
-    a._at(5.65, (_, api) => {
-      a.spawnBlaster({ startX: CX - 270, startY: CY - 220, x: CX - 165, y: CY - 140, angle: aimAngleTo(CX - 165, CY - 140, api.soul.x, api.soul.y), chargeTime: ch(0.76), fireTime: 0.42 });
-      a.spawnBlaster({ startX: CX + 270, startY: CY - 220, x: CX + 165, y: CY - 140, angle: aimAngleTo(CX + 165, CY - 140, api.soul.x, api.soul.y), chargeTime: ch(0.76), fireTime: 0.42 });
+    a._at(5.35, (_, api) => {
+      a.spawnBlaster({ startX: CX - 270, startY: CY - 220, x: CX - 165, y: CY - 140, angle: aimAngleTo(CX - 165, CY - 140, api.soul.x, api.soul.y), chargeTime: ch(0.68), fireTime: 0.42 });
+      a.spawnBlaster({ startX: CX + 270, startY: CY - 220, x: CX + 165, y: CY - 140, angle: aimAngleTo(CX + 165, CY - 140, api.soul.x, api.soul.y), chargeTime: ch(0.68), fireTime: 0.42 });
     });
-    a._at(7.20, (_, api) => {
-      a.spawnBlaster({ startX: L - 150, startY: CY, x: L - 72, y: CY, angle: aimAngleTo(L - 72, CY, api.soul.x, api.soul.y), chargeTime: ch(0.74), fireTime: 0.42 });
+    a._at(6.65, () => {
+      a.spawnBlaster({ startX: CX - 260, startY: CY + 210, x: CX - 165, y: CY + 135, angle: aimAngleTo(CX - 165, CY + 135, CX, CY), chargeTime: ch(0.68), fireTime: 0.42 });
+      a.spawnBlaster({ startX: CX + 260, startY: CY + 210, x: CX + 165, y: CY + 135, angle: aimAngleTo(CX + 165, CY + 135, CX, CY), chargeTime: ch(0.68), fireTime: 0.42 });
     });
-    a._at(8.35, () => {
-      a.spawnBlaster({ startX: CX, startY: T - 170, x: CX, y: T - 70, angle: 0, scale: 1.05, chargeTime: ch(0.72), fireTime: 0.44 });
+    a._at(8.05, (_, api) => {
+      a.spawnBlaster({ startX: L - 150, startY: CY, x: L - 72, y: CY, angle: aimAngleTo(L - 72, CY, api.soul.x, api.soul.y), chargeTime: ch(0.66), fireTime: 0.42 });
+      a.spawnBlaster({ startX: CX, startY: T - 170, x: CX, y: T - 70, angle: 0, scale: 1.05, chargeTime: ch(0.66), fireTime: 0.44 });
     });
   },
 
-  // 1. Phase 1: Bone Tide (Opposing Wave Ocean + Blue/Orange Color Crests)
+  // 1. Phase 1: Bone Tide (Faster Wave Ocean + Cyan/Orange Gates)
   blueStopSigns(a, opts) {
     a.targetBoxW = 300;
-    a.targetBoxH = 162;
+    a.targetBoxH = 160;
     a.initialSoulMode = 'red';
     a.initialGravity = 'down';
     a.duration = 10.2;
@@ -1727,41 +1730,42 @@ const ATTACK_BUILDERS = {
     const L = a.boxLeft(opts);
     const R = a.boxRight(opts);
     const T = a.boxTop(opts);
-    const spdBoost = a.isNightmare ? 22 : a.isHard ? 12 : 0;
+    const spdBoost = a.isNightmare ? 34 : a.isHard ? 22 : 8;
 
-    a._at(0.25, () => {
+    a._at(0.22, () => {
       a.spawnWaveBones({
         edge: 'bottom',
         startOffset: 6,
         count: 21,
         spacing: 13.8,
-        baseLen: 36,
-        amp: 20,
-        freq: 3.1,
-        waveSpeed: 0.44,
+        baseLen: 40,
+        amp: 21,
+        freq: 3.4,
+        waveSpeed: 0.52,
         color: 'white',
-        life: 8.2
+        life: 8.6
       });
       a.spawnWaveBones({
         edge: 'top',
         startOffset: 6,
         count: 21,
         spacing: 13.8,
-        baseLen: 34,
-        amp: 18,
-        freq: 3.1,
-        waveSpeed: 0.44,
+        baseLen: 38,
+        amp: 20,
+        freq: 3.4,
+        waveSpeed: 0.52,
         phaseOffset: Math.PI,
         color: 'white',
-        life: 8.2
+        life: 8.6
       });
     });
 
     const gates = [
-      { t: 1.40, side: 'right', color: 'blue', spd: 170 + spdBoost },
-      { t: 3.30, side: 'left', color: 'orange', spd: 172 + spdBoost },
-      { t: 5.20, side: 'right', color: 'orange', spd: 175 + spdBoost },
-      { t: 7.05, side: 'left', color: 'blue', spd: 178 + spdBoost }
+      { t: 1.25, side: 'right', color: 'cyan', spd: 185 + spdBoost },
+      { t: 2.95, side: 'left', color: 'orange', spd: 190 + spdBoost },
+      { t: 4.65, side: 'right', color: 'orange', spd: 195 + spdBoost },
+      { t: 6.30, side: 'left', color: 'cyan', spd: 200 + spdBoost },
+      { t: 7.95, side: 'right', color: 'cyan', spd: 205 + spdBoost }
     ];
     for (const g of gates) {
       a._at(g.t, () => {
@@ -1854,13 +1858,13 @@ const ATTACK_BUILDERS = {
     });
   },
 
-  // 3. Phase 1: Ricochet Room (Bouncing Shards + Expanding Pulse Ring + Cross Blaster)
+  // 3. Phase 1: Gaster Pinwheel & Ricochets (Sweeping Blaster Pinwheel + Shards + Pulse Rings)
   blasterCarousel(a, opts) {
     a.targetBoxW = 216;
     a.targetBoxH = 190;
     a.initialSoulMode = 'red';
     a.initialGravity = 'down';
-    a.duration = 9.8;
+    a.duration = 10.4;
 
     const L = a.boxLeft(opts);
     const R = a.boxRight(opts);
@@ -1870,62 +1874,80 @@ const ATTACK_BUILDERS = {
     const CY = a.boxCenterY(opts);
     const ch = a.diffCharge.bind(a);
 
-    a._at(0.15, () => {
-      a.spawnWarning({ x: L + 8, y: T + 8, w: a.targetBoxW - 16, h: 22, duration: 0.55, color: '#38bdf8', label: 'RICOCHET' });
+    a._at(0.12, () => {
+      a.spawnWarning({ x: L + 8, y: T + 8, w: a.targetBoxW - 16, h: 22, duration: 0.50, color: '#38bdf8', label: 'CROSSFIRE' });
     });
 
-    // Wall-bouncing diamond shards (spawn at corners cleanly away from center)
-    a._at(0.45, () => {
-      a.spawnRicochet({ x: L + 18, y: T + 18, vx: 135, vy: 115, bouncesLeft: 5, color: 'white', life: 4.4 });
-      a.spawnRicochet({ x: R - 18, y: B - 18, vx: -135, vy: -115, bouncesLeft: 5, color: 'white', life: 4.4 });
+    // Wall-bouncing diamond shards
+    a._at(0.42, () => {
+      a.spawnRicochet({ x: L + 18, y: T + 18, vx: 152, vy: 126, bouncesLeft: 5, color: 'white', life: 3.3 });
+      a.spawnRicochet({ x: R - 18, y: B - 18, vx: -152, vy: -126, bouncesLeft: 5, color: 'white', life: 3.3 });
     });
 
-    a._at(2.45, () => {
-      a.spawnPulseRing({ cx: CX, cy: CY, radius: 18, maxRadius: 145, speed: 84, gapAngle: 0, gapWidth: 1.35, rotSpeed: 0.65, color: 'cyan' });
-    });
-    a._at(4.35, () => {
-      a.spawnPulseRing({ cx: CX, cy: CY, radius: 18, maxRadius: 145, speed: 88, gapAngle: Math.PI, gapWidth: 1.35, rotSpeed: -0.65, color: 'white' });
+    a._at(2.00, () => {
+      a.spawnPulseRing({ cx: CX, cy: CY, radius: 18, maxRadius: 145, speed: 94, gapAngle: 0, gapWidth: 1.32, rotSpeed: 0.72, color: 'cyan' });
     });
 
-    if (a.isHard) {
-      a._at(5.15, () => {
-        a.spawnRicochet({ x: R - 18, y: T + 18, vx: -145, vy: 120, bouncesLeft: 4, color: 'orange', life: 3.8 });
+    // Rotating 6-Blaster Clockwise Pinwheel Sequence (crisp avoidable rhythm)
+    for (let k = 0; k < 6; k++) {
+      const ang = (k * Math.PI) / 3;
+      const gx = CX + Math.cos(ang) * 184;
+      const gy = CY + Math.sin(ang) * 162;
+      a._at(3.65 + k * 0.50, (_, api) => {
+        a.spawnBlaster({
+          startX: CX + Math.cos(ang) * 280,
+          startY: CY + Math.sin(ang) * 240,
+          x: gx,
+          y: gy,
+          angle: aimAngleTo(gx, gy, api.soul.x, api.soul.y),
+          scale: 0.78,
+          chargeTime: ch(0.70),
+          fireTime: 0.34
+        });
       });
     }
 
-    a._at(6.90, () => {
-      a.spawnBlaster({ startX: CX - 260, startY: CY - 42, x: CX - 165, y: CY - 42, angle: -Math.PI / 2, chargeTime: ch(0.76), fireTime: 0.42 });
-      a.spawnBlaster({ startX: CX + 42, startY: CY - 250, x: CX + 42, y: CY - 155, angle: 0, chargeTime: ch(0.76), fireTime: 0.42 });
+    if (a.isHard) {
+      a._at(6.95, () => {
+        a.spawnRicochet({ x: R - 18, y: T + 18, vx: -155, vy: 128, bouncesLeft: 4, color: 'orange', life: 3.2 });
+      });
+    }
+
+    a._at(7.80, () => {
+      a.spawnBlaster({ startX: CX - 260, startY: CY - 42, x: CX - 165, y: CY - 42, angle: -Math.PI / 2, chargeTime: ch(0.70), fireTime: 0.42 });
+      a.spawnBlaster({ startX: CX + 42, startY: CY - 250, x: CX + 42, y: CY - 155, angle: 0, chargeTime: ch(0.70), fireTime: 0.42 });
+      a.spawnBlaster({ startX: CX + 260, startY: CY + 42, x: CX + 165, y: CY + 42, angle: Math.PI / 2, chargeTime: ch(0.70), fireTime: 0.42 });
     });
   },
 
-  // 4. Phase 1: Gravity Check (4-Wall Telekinesis + Box Compressing Inward)
+  // 4. Phase 1 Finale: 6-Slam Telekinesis Chain + Compression
   fourWaySlam(a, opts) {
     a.targetBoxW = 205;
     a.targetBoxH = 195;
     a.initialSoulMode = 'blue';
     a.initialGravity = 'down';
-    a.duration = 9.8;
+    a.duration = 10.8;
 
     const L = a.boxLeft(opts);
     const R = a.boxRight(opts);
     const T = a.boxTop(opts);
     const B = a.boxBottom(opts);
     const CX = a.boxCenterX(opts);
-    const warnDur = a.isHard ? 0.58 : 0.65;
+    const warnDur = a.isNightmare ? 0.48 : a.isHard ? 0.52 : 0.60;
 
-    // Box gently shrinks vertically mid-turn after the 4 slams finish
     a.setBoxSize((t) => {
-      if (t < 6.1) return { w: 205, h: 195 };
-      const k = Math.min(1, (t - 6.1) / 1.5);
-      return { w: Math.round(205 - k * 45), h: Math.round(195 - k * 45) };
+      if (t < 7.2) return { w: 205, h: 195 };
+      const k = Math.min(1, (t - 7.2) / 1.4);
+      return { w: Math.round(205 - k * 46), h: Math.round(195 - k * 46) };
     });
 
     const slams = [
-      { t: 0.35, dir: 'down', warn: { x: L + 3, y: B - 28, w: 199, h: 25 } },
-      { t: 1.85, dir: 'left', warn: { x: L + 3, y: T + 3, w: 25, h: 189 } },
-      { t: 3.35, dir: 'up', warn: { x: L + 3, y: T + 3, w: 199, h: 25 } },
-      { t: 4.85, dir: 'right', warn: { x: R - 28, y: T + 3, w: 25, h: 189 } }
+      { t: 0.30, dir: 'down', warn: { x: L + 3, y: B - 28, w: 199, h: 25 } },
+      { t: 1.45, dir: 'left', warn: { x: L + 3, y: T + 3, w: 25, h: 189 } },
+      { t: 2.60, dir: 'up', warn: { x: L + 3, y: T + 3, w: 199, h: 25 } },
+      { t: 3.75, dir: 'right', warn: { x: R - 28, y: T + 3, w: 25, h: 189 } },
+      { t: 4.90, dir: 'down', warn: { x: L + 3, y: B - 28, w: 199, h: 25 } },
+      { t: 6.05, dir: 'up', warn: { x: L + 3, y: T + 3, w: 199, h: 25 } }
     ];
 
     for (const s of slams) {
@@ -1935,23 +1957,24 @@ const ATTACK_BUILDERS = {
       });
       a._at(s.t + warnDur + 0.02, () => {
         if (s.dir === 'down') {
-          for (let bx = L + 6; bx < R - 10; bx += 14) a.spawnBone({ x: bx, y: B - 24, w: 9, h: 24, life: 0.25 });
+          for (let bx = L + 6; bx < R - 10; bx += 13) a.spawnBone({ x: bx, y: B - 25, w: 9, h: 25, life: 0.24 });
         } else if (s.dir === 'up') {
-          for (let bx = L + 6; bx < R - 10; bx += 14) a.spawnBone({ x: bx, y: T, w: 9, h: 24, life: 0.25 });
+          for (let bx = L + 6; bx < R - 10; bx += 13) a.spawnBone({ x: bx, y: T, w: 9, h: 25, life: 0.24 });
         } else if (s.dir === 'left') {
-          for (let by = T + 6; by < B - 10; by += 14) a.spawnBone({ x: L, y: by, w: 24, h: 9, orientation: 'horizontal', life: 0.25 });
+          for (let by = T + 6; by < B - 10; by += 13) a.spawnBone({ x: L, y: by, w: 25, h: 9, orientation: 'horizontal', life: 0.24 });
         } else {
-          for (let by = T + 6; by < B - 10; by += 14) a.spawnBone({ x: R - 24, y: by, w: 24, h: 9, orientation: 'horizontal', life: 0.25 });
+          for (let by = T + 6; by < B - 10; by += 13) a.spawnBone({ x: R - 25, y: by, w: 25, h: 9, orientation: 'horizontal', life: 0.24 });
         }
       });
     }
 
-    a._at(6.45, (_, api) => {
+    a._at(7.35, (_, api) => {
       api.setSoulMode('red');
-      a.spawnRicochet({ x: L + 22, y: T + 22, vx: 130, vy: 110, bouncesLeft: 3, color: 'white', life: 3.2 });
+      a.spawnRicochet({ x: L + 22, y: T + 22, vx: 150, vy: 122, bouncesLeft: 4, color: 'white', life: 3.3 });
     });
-    a._at(7.90, (_, api) => {
-      a.spawnBlaster({ startX: CX - 220, startY: T - 140, x: CX - 135, y: T - 60, angle: aimAngleTo(CX - 135, T - 60, api.soul.x, api.soul.y), scale: 0.90, chargeTime: a.diffCharge(0.78), fireTime: 0.40 });
+    a._at(8.55, (_, api) => {
+      a.spawnBlaster({ startX: CX - 220, startY: T - 140, x: CX - 135, y: T - 60, angle: aimAngleTo(CX - 135, T - 60, api.soul.x, api.soul.y), scale: 0.90, chargeTime: a.diffCharge(0.68), fireTime: 0.40 });
+      a.spawnBlaster({ startX: CX + 220, startY: T - 140, x: CX + 135, y: T - 60, angle: aimAngleTo(CX + 135, T - 60, api.soul.x, api.soul.y), scale: 0.90, chargeTime: a.diffCharge(0.68), fireTime: 0.40 });
     });
   },
 
@@ -1997,8 +2020,8 @@ const ATTACK_BUILDERS = {
     });
 
     a._at(2.45, () => {
-      a.setFourthWallMessage('oops. dropped the monitor upside down.', 2.2);
-      a.setArenaFlip(true, '▼ UPSIDE DOWN! ▼');
+      a.setFourthWallMessage('THE FLOOR IS NO LONGER BELOW YOU.', 2.2);
+      a.setArenaFlip(true, '▼ INVERTED ▼');
     });
 
     a._at(4.15, () => {
@@ -2138,67 +2161,75 @@ const ATTACK_BUILDERS = {
     });
   },
 
-  // 9. Phase 2: Power Outage (Flicker Cuts Between Ricochets, Pulse Ring & Blasters)
+  // 9. Phase 2: Blackout Cuts (5 Rapid Jump-Cut Hazards like Last Breath)
   blackoutCuts(a, opts) {
     a.targetBoxW = 212;
     a.targetBoxH = 172;
     a.initialSoulMode = 'red';
     a.initialGravity = 'down';
-    a.duration = 10.2;
+    a.duration = 10.6;
 
     const L = a.boxLeft(opts);
     const R = a.boxRight(opts);
     const T = a.boxTop(opts);
+    const B = a.boxBottom(opts);
     const CX = a.boxCenterX(opts);
     const CY = a.boxCenterY(opts);
     const ch = a.diffCharge.bind(a);
 
-    a._at(0.28, () => {
+    a._at(0.24, () => {
       a.blackoutFlash = 0.14;
       audio.blackout();
     });
-    a._at(0.45, () => {
-      a.spawnRicochet({ x: L + 20, y: T + 20, vx: 155, vy: 120, bouncesLeft: 3, color: 'white', life: 2.3 });
-      a.spawnRicochet({ x: R - 20, y: T + 20, vx: -155, vy: 120, bouncesLeft: 3, color: 'orange', life: 2.3 });
+    a._at(0.42, () => {
+      a.spawnRicochet({ x: L + 20, y: T + 20, vx: 168, vy: 132, bouncesLeft: 4, color: 'white', life: 2.2 });
+      a.spawnRicochet({ x: R - 20, y: T + 20, vx: -168, vy: 132, bouncesLeft: 4, color: 'orange', life: 2.2 });
     });
 
-    a._at(2.70, () => {
+    a._at(2.55, (_, api) => {
       a.ricochets = [];
       a.blackoutFlash = 0.14;
       audio.blackout();
+      api.slamSoul('down');
+      a.spawnWarning({ x: L + 4, y: B - 28, w: a.targetBoxW - 8, h: 24, duration: 0.50, label: '!' });
     });
-    a._at(2.88, () => {
-      a.spawnPulseRing({ cx: CX, cy: CY, radius: 18, maxRadius: 145, speed: 92, gapAngle: 0.3, gapWidth: 1.35, color: 'cyan' });
-      a.spawnBlaster({ x: CX - 160, y: CY - 135, angle: aimAngleTo(CX - 160, CY - 135, CX, CY), chargeTime: ch(0.68), fireTime: 0.40 });
+    a._at(3.08, () => {
+      for (let bx = L + 6; bx < R - 10; bx += 13) a.spawnBone({ x: bx, y: B - 24, w: 9, h: 24, life: 0.25 });
+    });
+    a._at(3.45, (_, api) => {
+      api.setSoulMode('red');
+      a.spawnPulseRing({ cx: CX, cy: CY, radius: 18, maxRadius: 145, speed: 98, gapAngle: 0.3, gapWidth: 1.32, color: 'cyan' });
+      a.spawnBlaster({ x: CX - 160, y: CY - 135, angle: aimAngleTo(CX - 160, CY - 135, CX, CY), chargeTime: ch(0.64), fireTime: 0.40 });
     });
 
-    a._at(5.15, () => {
+    a._at(5.30, () => {
       a.blackoutFlash = 0.14;
       audio.blackout();
     });
-    a._at(5.32, () => {
+    a._at(5.48, () => {
       a.spawnWaveBones({
         edge: 'bottom',
         startOffset: 6,
         count: 15,
         spacing: 13.5,
-        baseLen: 46,
-        amp: 24,
-        freq: 3.8,
-        waveSpeed: 0.45,
+        baseLen: 48,
+        amp: 25,
+        freq: 4.0,
+        waveSpeed: 0.54,
         color: 'white',
-        life: 2.2
+        life: 2.25
       });
     });
 
-    a._at(7.65, () => {
+    a._at(7.75, () => {
       a.waveBones = [];
       a.blackoutFlash = 0.14;
       audio.blackout();
     });
-    a._at(7.82, (_, api) => {
-      a.spawnBlaster({ x: L - 70, y: CY, angle: aimAngleTo(L - 70, CY, api.soul.x, api.soul.y), scale: 1.0, chargeTime: ch(0.64), fireTime: 0.44 });
-      a.spawnBlaster({ x: R + 70, y: CY, angle: aimAngleTo(R + 70, CY, api.soul.x, api.soul.y), scale: 1.0, chargeTime: ch(0.64), fireTime: 0.44 });
+    a._at(7.92, (_, api) => {
+      a.spawnBlaster({ x: L - 70, y: CY, angle: aimAngleTo(L - 70, CY, api.soul.x, api.soul.y), scale: 1.0, chargeTime: ch(0.62), fireTime: 0.42 });
+      a.spawnBlaster({ x: R + 70, y: CY, angle: aimAngleTo(R + 70, CY, api.soul.x, api.soul.y), scale: 1.0, chargeTime: ch(0.62), fireTime: 0.42 });
+      a.spawnBlaster({ x: CX, startY: T - 150, y: T - 68, angle: 0, scale: 0.94, chargeTime: ch(0.68), fireTime: 0.42 });
     });
   },
 
@@ -2260,7 +2291,7 @@ const ATTACK_BUILDERS = {
 
     a._at(0.08, () => {
       audio.gasterSpeak();
-      a.setFourthWallMessage('aiming upside down costs extra.', 2.2);
+      a.setFourthWallMessage('EVEN YOUR AIM IS TURNED AGAINST YOU.', 2.2);
       a.spawnWarning({ x: L + 24, y: T + 10, w: a.targetBoxW - 48, h: 24, duration: 0.72, color: '#ffe640', label: 'INVERT' });
     });
 
@@ -2310,8 +2341,8 @@ const ATTACK_BUILDERS = {
 
     a._at(0.05, () => {
       audio.gasterSpeak();
-      a.setFourthWallMessage('someone grabbed the window borders.', 2.2);
-      a.spawnWarning({ x: L + 18, y: T + 10, w: a.targetBoxW - 36, h: 24, duration: 0.72, color: '#c480ff', label: 'HIJACK' });
+      a.setFourthWallMessage('NO BORDER CAN PROTECT YOU NOW.', 2.2);
+      a.spawnWarning({ x: L + 18, y: T + 10, w: a.targetBoxW - 36, h: 24, duration: 0.72, color: '#c480ff', label: 'SEIZED' });
     });
 
     a._at(0.65, () => {
