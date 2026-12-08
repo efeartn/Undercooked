@@ -1230,23 +1230,42 @@ const SANS_PIXEL_Z_SMALL = [
 ];
 
 const SANS_PHASE_SPRITE_URLS = {
-  1: 'assets/sans_p1.png?v=lb4',
-  2: 'assets/sans_p2.png?v=lb4',
-  3: 'assets/sans_p3.png?v=lb4',
-  4: 'assets/sans_p4.png?v=lb4'
+  1: 'assets/sans_p1.png?v=lb5',
+  2: 'assets/sans_p2.png?v=lb5',
+  3: 'assets/sans_p3.png?v=lb5',
+  4: 'assets/sans_p4.png?v=lb5'
 };
 const SANS_PHASE_IMAGES = {};
+const SANS_RETRY_COUNTS = {};
 const SANS_WHITE_MASK_CACHE = new Map();
+
+function loadSansPhaseImage(key) {
+  if (typeof Image === 'undefined') return null;
+  const img = new Image();
+  img.onerror = () => {
+    const tries = SANS_RETRY_COUNTS[key] || 0;
+    if (tries < 3) {
+      SANS_RETRY_COUNTS[key] = tries + 1;
+      setTimeout(() => {
+        img.src = `${SANS_PHASE_SPRITE_URLS[key]}&r=${tries + 1}`;
+      }, 150 * (tries + 1));
+    }
+  };
+  img.src = SANS_PHASE_SPRITE_URLS[key];
+  SANS_PHASE_IMAGES[key] = img;
+  return img;
+}
+
+if (typeof Image !== 'undefined') {
+  for (const k of [1, 2, 3, 4]) {
+    loadSansPhaseImage(k);
+  }
+}
 
 function getSansPhaseImage(phaseNum) {
   const key = phaseNum >= 4 ? 4 : phaseNum === 3 ? 3 : phaseNum === 2 ? 2 : 1;
   if (typeof Image === 'undefined') return null;
-  if (!SANS_PHASE_IMAGES[key]) {
-    const img = new Image();
-    img.src = SANS_PHASE_SPRITE_URLS[key];
-    SANS_PHASE_IMAGES[key] = img;
-  }
-  const img = SANS_PHASE_IMAGES[key];
+  const img = SANS_PHASE_IMAGES[key] || loadSansPhaseImage(key);
   return img && img.complete && img.naturalWidth > 0 ? img : null;
 }
 
@@ -1376,9 +1395,9 @@ export function drawSansBattle(ctx, cx, baseY, options = {}) {
   const phaseImg = getSansPhaseImage(spritePhase);
 
   if (phaseImg) {
-    // Authentic 168x168 (2x pixel-perfect) Undertale / Last Breath sprite anchored at feet
+    // Authentic 168x168 (2x pixel-perfect) Undertale / Last Breath sprite anchored neatly above battle box
     const drawX = x - 84;
-    const drawY = y - 162;
+    const drawY = y - 148;
     ctx.drawImage(phaseImg, drawX, drawY);
 
     // Measured pixel centers of eye sockets in 168x168 sprites
