@@ -1230,10 +1230,10 @@ const SANS_PIXEL_Z_SMALL = [
 ];
 
 const SANS_PHASE_SPRITE_URLS = {
-  1: 'assets/sans_p1.png?v=lb5',
-  2: 'assets/sans_p2.png?v=lb5',
-  3: 'assets/sans_p3.png?v=lb5',
-  4: 'assets/sans_p4.png?v=lb5'
+  1: 'assets/sans_p1.png?v=lb6',
+  2: 'assets/sans_p2.png?v=lb6',
+  3: 'assets/sans_p3.png?v=lb6',
+  4: 'assets/sans_p4.png?v=lb6'
 };
 const SANS_PHASE_IMAGES = {};
 const SANS_RETRY_COUNTS = {};
@@ -1400,42 +1400,45 @@ export function drawSansBattle(ctx, cx, baseY, options = {}) {
     const drawY = y - 148;
     ctx.drawImage(phaseImg, drawX, drawY);
 
-    // Measured pixel centers of eye sockets in 168x168 sprites
-    const eyeLX = x - 17;
-    const eyeRX = x + 13;
-    const eyeY = drawY + (spritePhase >= 3 ? 48 : 45);
+    // Measured pixel centers of separated Undertale eye sockets in 168x168 sprites
+    const eyeLBoxX = x - 19;
+    const eyeRBoxX = x + 7;
+    const eyeRCx = x + 13;
+    const eyeTopY = drawY + 42;
+    const eyeCY = drawY + (spritePhase >= 3 ? 49 : 46);
     if (spritePhase === 1) {
       if (expression === 'dark') {
         ctx.fillStyle = '#000000';
-        ctx.fillRect(eyeLX - 2, eyeY - 2, 10, 8);
-        ctx.fillRect(eyeRX - 2, eyeY - 2, 10, 8);
+        ctx.fillRect(eyeLBoxX, eyeTopY, 12, 10);
+        ctx.fillRect(eyeRBoxX, eyeTopY, 12, 10);
       } else if (expression === 'closed' || isSleeping || ((expression === 'normal' || expression === 'tired') && (time % 4.6) > 4.46)) {
-        ctx.fillStyle = '#000000';
-        ctx.fillRect(eyeLX - 2, eyeY - 2, 10, 8);
-        ctx.fillRect(eyeRX - 2, eyeY - 2, 10, 8);
         ctx.fillStyle = '#ffffff';
-        ctx.fillRect(eyeLX - 2, eyeY + 2, 10, 2);
-        ctx.fillRect(eyeRX - 2, eyeY + 2, 10, 2);
+        ctx.fillRect(eyeLBoxX, eyeTopY, 12, 10);
+        ctx.fillRect(eyeRBoxX, eyeTopY, 12, 10);
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(eyeLBoxX, eyeTopY + 4, 12, 2);
+        ctx.fillRect(eyeRBoxX, eyeTopY + 4, 12, 2);
       } else if (expression === 'blueEye') {
         ctx.fillStyle = '#000000';
-        ctx.fillRect(eyeLX - 2, eyeY - 2, 10, 8);
+        ctx.fillRect(eyeLBoxX, eyeTopY, 12, 10);
+        ctx.fillRect(eyeRBoxX, eyeTopY, 12, 10);
         const isYellow = Math.floor(time * 16) % 2 === 0;
         const eyeMain = isYellow ? '#ffff00' : '#2ce8f5';
         ctx.fillStyle = eyeMain;
-        ctx.fillRect(eyeRX - 4, eyeY + 1, 14, 2);
-        ctx.fillRect(eyeRX + 2, eyeY - 5, 2, 14);
+        ctx.fillRect(eyeRCx - 6, eyeCY - 1, 12, 2);
+        ctx.fillRect(eyeRCx - 1, eyeCY - 6, 2, 12);
         ctx.fillStyle = '#ffffff';
-        ctx.fillRect(eyeRX + 1, eyeY, 4, 4);
+        ctx.fillRect(eyeRCx - 2, eyeCY - 2, 4, 4);
       }
     } else if (expression === 'blueEye') {
       // Phase 2/3/4 intense telekinesis eye flare
       const isYellow = Math.floor(time * 16) % 2 === 0;
       const eyeMain = spritePhase >= 3 ? (isYellow ? '#ff2a2a' : '#ffffff') : isYellow ? '#ffff00' : '#2ce8f5';
       ctx.fillStyle = eyeMain;
-      ctx.fillRect(eyeRX - 4, eyeY + 1, 14, 2);
-      ctx.fillRect(eyeRX + 2, eyeY - 5, 2, 14);
+      ctx.fillRect(eyeRCx - 6, eyeCY - 1, 12, 2);
+      ctx.fillRect(eyeRCx - 1, eyeCY - 6, 2, 12);
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(eyeRX + 1, eyeY, 4, 4);
+      ctx.fillRect(eyeRCx - 2, eyeCY - 2, 4, 4);
     }
 
     // Subtle telekinesis hand bracket cue when slamming SOUL
