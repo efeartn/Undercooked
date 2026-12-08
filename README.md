@@ -11,7 +11,7 @@
 **A relentless, five-phase Undertale encounter shrouded in darkness—with escalating pixel art, orchestral-rock music, and twenty-four high-stakes attack patterns.**
 
 Play directly in your browser (PC, Touchscreen School PC, or Mobile):
-**[https://efeartn.github.io/UndertaleNAFG/](https://efeartn.github.io/UndertaleNAFG/)**
+**[https://efeartn.github.io/Undercooked/](https://efeartn.github.io/Undercooked/)**
 
 </div>
 
