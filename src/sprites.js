@@ -1230,10 +1230,10 @@ const SANS_PIXEL_Z_SMALL = [
 ];
 
 const SANS_PHASE_SPRITE_URLS = {
-  1: 'assets/sans_p1.png?v=lb3',
-  2: 'assets/sans_p2.png?v=lb3',
-  3: 'assets/sans_p3.png?v=lb3',
-  4: 'assets/sans_p4.png?v=lb3'
+  1: 'assets/sans_p1.png?v=lb4',
+  2: 'assets/sans_p2.png?v=lb4',
+  3: 'assets/sans_p3.png?v=lb4',
+  4: 'assets/sans_p4.png?v=lb4'
 };
 const SANS_PHASE_IMAGES = {};
 const SANS_WHITE_MASK_CACHE = new Map();
@@ -1376,30 +1376,30 @@ export function drawSansBattle(ctx, cx, baseY, options = {}) {
   const phaseImg = getSansPhaseImage(spritePhase);
 
   if (phaseImg) {
-    // Authentic 152x168 (2x pixel-perfect) Undertale / Last Breath sprite anchored at feet
-    const drawX = x - 76;
-    const drawY = y - 160;
+    // Authentic 168x168 (2x pixel-perfect) Undertale / Last Breath sprite anchored at feet
+    const drawX = x - 84;
+    const drawY = y - 162;
     ctx.drawImage(phaseImg, drawX, drawY);
 
-    // Phase 1 live eye socket expression overlays (dark / closed / wide / blueEye)
-    const eyeLX = x - 14;
-    const eyeRX = x + 10;
-    const eyeY = drawY + 42;
+    // Measured pixel centers of eye sockets in 168x168 sprites
+    const eyeLX = x - 17;
+    const eyeRX = x + 13;
+    const eyeY = drawY + (spritePhase >= 3 ? 48 : 45);
     if (spritePhase === 1) {
       if (expression === 'dark') {
         ctx.fillStyle = '#000000';
-        ctx.fillRect(eyeLX - 2, eyeY - 2, 10, 10);
-        ctx.fillRect(eyeRX - 2, eyeY - 2, 10, 10);
+        ctx.fillRect(eyeLX - 2, eyeY - 2, 10, 8);
+        ctx.fillRect(eyeRX - 2, eyeY - 2, 10, 8);
       } else if (expression === 'closed' || isSleeping || ((expression === 'normal' || expression === 'tired') && (time % 4.6) > 4.46)) {
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(eyeLX - 2, eyeY - 2, 10, 10);
-        ctx.fillRect(eyeRX - 2, eyeY - 2, 10, 10);
         ctx.fillStyle = '#000000';
-        ctx.fillRect(eyeLX - 2, eyeY + 4, 10, 2);
-        ctx.fillRect(eyeRX - 2, eyeY + 4, 10, 2);
+        ctx.fillRect(eyeLX - 2, eyeY - 2, 10, 8);
+        ctx.fillRect(eyeRX - 2, eyeY - 2, 10, 8);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(eyeLX - 2, eyeY + 2, 10, 2);
+        ctx.fillRect(eyeRX - 2, eyeY + 2, 10, 2);
       } else if (expression === 'blueEye') {
         ctx.fillStyle = '#000000';
-        ctx.fillRect(eyeLX - 2, eyeY - 2, 10, 10);
+        ctx.fillRect(eyeLX - 2, eyeY - 2, 10, 8);
         const isYellow = Math.floor(time * 16) % 2 === 0;
         const eyeMain = isYellow ? '#ffff00' : '#2ce8f5';
         ctx.fillStyle = eyeMain;
@@ -1413,10 +1413,10 @@ export function drawSansBattle(ctx, cx, baseY, options = {}) {
       const isYellow = Math.floor(time * 16) % 2 === 0;
       const eyeMain = spritePhase >= 3 ? (isYellow ? '#ff2a2a' : '#ffffff') : isYellow ? '#ffff00' : '#2ce8f5';
       ctx.fillStyle = eyeMain;
-      ctx.fillRect(eyeRX - 4, eyeY + 2, 14, 2);
-      ctx.fillRect(eyeRX + 2, eyeY - 4, 2, 14);
+      ctx.fillRect(eyeRX - 4, eyeY + 1, 14, 2);
+      ctx.fillRect(eyeRX + 2, eyeY - 5, 2, 14);
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(eyeRX + 1, eyeY + 1, 4, 4);
+      ctx.fillRect(eyeRX + 1, eyeY, 4, 4);
     }
 
     // Subtle telekinesis hand bracket cue when slamming SOUL
