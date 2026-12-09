@@ -1230,10 +1230,10 @@ const SANS_PIXEL_Z_SMALL = [
 ];
 
 const SANS_PHASE_SPRITE_URLS = {
-  1: 'assets/sans_p1.png?v=lb6',
-  2: 'assets/sans_p2.png?v=lb6',
-  3: 'assets/sans_p3.png?v=lb6',
-  4: 'assets/sans_p4.png?v=lb6'
+  1: 'assets/sans_p1.png?v=lb7',
+  2: 'assets/sans_p2.png?v=lb7',
+  3: 'assets/sans_p3.png?v=lb7',
+  4: 'assets/sans_p4.png?v=lb7'
 };
 const SANS_PHASE_IMAGES = {};
 const SANS_RETRY_COUNTS = {};
@@ -1400,28 +1400,16 @@ export function drawSansBattle(ctx, cx, baseY, options = {}) {
     const drawY = y - 148;
     ctx.drawImage(phaseImg, drawX, drawY);
 
-    // Measured pixel centers of separated Undertale eye sockets in 168x168 sprites
-    const eyeLBoxX = x - 19;
-    const eyeRBoxX = x + 7;
-    const eyeRCx = x + 13;
-    const eyeTopY = drawY + 42;
-    const eyeCY = drawY + (spritePhase >= 3 ? 49 : 46);
+    // Measured pixel centers of dark Last Breath eye sockets in 168x168 sprites
+    const eyeLCx = x - 16;
+    const eyeRCx = x + 14;
+    const eyeCY = drawY + (spritePhase >= 3 ? 49 : 47);
     if (spritePhase === 1) {
-      if (expression === 'dark') {
-        ctx.fillStyle = '#000000';
-        ctx.fillRect(eyeLBoxX, eyeTopY, 12, 10);
-        ctx.fillRect(eyeRBoxX, eyeTopY, 12, 10);
-      } else if (expression === 'closed' || isSleeping || ((expression === 'normal' || expression === 'tired') && (time % 4.6) > 4.46)) {
+      if (expression === 'closed' || isSleeping) {
         ctx.fillStyle = '#ffffff';
-        ctx.fillRect(eyeLBoxX, eyeTopY, 12, 10);
-        ctx.fillRect(eyeRBoxX, eyeTopY, 12, 10);
-        ctx.fillStyle = '#000000';
-        ctx.fillRect(eyeLBoxX, eyeTopY + 4, 12, 2);
-        ctx.fillRect(eyeRBoxX, eyeTopY + 4, 12, 2);
+        ctx.fillRect(eyeLCx - 5, eyeCY, 10, 2);
+        ctx.fillRect(eyeRCx - 5, eyeCY, 10, 2);
       } else if (expression === 'blueEye') {
-        ctx.fillStyle = '#000000';
-        ctx.fillRect(eyeLBoxX, eyeTopY, 12, 10);
-        ctx.fillRect(eyeRBoxX, eyeTopY, 12, 10);
         const isYellow = Math.floor(time * 16) % 2 === 0;
         const eyeMain = isYellow ? '#ffff00' : '#2ce8f5';
         ctx.fillStyle = eyeMain;
