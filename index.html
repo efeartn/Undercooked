@@ -120,7 +120,6 @@
         <div class="drawer-title">LOADOUT &amp; OPTIONS</div>
         <div class="drawer-grid">
           <button id="btnModifiers" class="hud-btn" type="button">⚡ Loadout &amp; Mods</button>
-          <button id="btnJukebox" class="hud-btn" type="button">🎵 Sound Test</button>
           <button id="btnAchievements" class="hud-btn" type="button">🏆 Trophies (<span id="achCount">0/18</span>)</button>
           <button id="btnAssist" class="hud-btn" type="button">🛡 Assist</button>
           <button id="btnDrawerTouchPc" class="hud-btn desktop-only" type="button">👆 Touch PC: OFF</button>
@@ -128,10 +127,12 @@
         </div>
       </div>
       <div class="drawer-section">
-        <div class="drawer-title">TOUCH &amp; AUDIO</div>
-        <div class="drawer-row">
+        <div class="drawer-title">SETTINGS · TOUCH &amp; AUDIO</div>
+        <div class="drawer-grid">
           <button id="btnDrawerPadSwap" class="hud-btn" type="button">Pad: Precision D-Pad</button>
-          <button id="btnDrawerMute" class="hud-btn" type="button">🔊 Audio: ON</button>
+          <button id="btnDrawerMute" class="hud-btn" type="button">🔊 SFX: ON</button>
+          <button id="btnDrawerMusic" class="hud-btn" type="button">🎵 Music: OFF</button>
+          <button id="btnJukebox" class="hud-btn" type="button">🎵 Sound Test</button>
         </div>
         <label class="vol-wrap drawer-vol">
           <span>VOLUME</span>
@@ -148,9 +149,10 @@
         <h2 id="jukeboxModalTitle">🎵 SOUND TEST (8)</h2>
         <button id="btnCloseJukebox" class="hud-btn hud-btn-sm" type="button" aria-label="Close">✕</button>
       </div>
-      <div id="jukeboxNowPlaying" class="ach-summary">Select a track to play synthesized audio.</div>
+      <div id="jukeboxNowPlaying" class="ach-summary">Music is OFF by default. Click a track to preview.</div>
       <canvas id="jukeboxViz" class="jukebox-viz" width="520" height="84"></canvas>
       <div class="jukebox-toolbar">
+        <button id="btnJukeboxMusicToggle" class="hud-btn hud-btn-sm" type="button">🎵 Music: OFF</button>
         <button id="btnJukeboxStop" class="hud-btn hud-btn-sm" type="button">⏹ Stop BGM</button>
         <label class="vol-wrap">
           <span>TEMPO <strong id="jukeboxTempoLabel">1.00x</strong></span>

@@ -1808,7 +1808,7 @@ export class BattleEngine {
     }
     if (audio.muted && !this.metaCalloutsUsed.has('mute') && this.turnsTaken >= 1) {
       this.metaCalloutsUsed.add('mute');
-      return "muted the synth tracks? fair enough. Toby's original OST is kind of a tough act to follow.";
+      return "muted the sound too? fair enough. dodging skeletons in total silence has its own vibe.";
     }
     if (this.usedMouseThisBattle && !this.metaCalloutsUsed.has('mouse') && this.turnsTaken >= 1) {
       this.metaCalloutsUsed.add('mouse');

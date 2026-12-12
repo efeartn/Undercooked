@@ -264,7 +264,8 @@ export class UndercookedGame {
   returnToTitle() {
     this.mode = 'TITLE';
     audio.setTempoMult?.(1.0);
-    if (audio.ctx && audio.ctx.state === 'running') {
+    audio.intendedTrack = 'title';
+    if (audio.musicEnabled && audio.ctx && audio.ctx.state === 'running') {
       audio.playBGM('title');
     } else {
       audio.stopBGM();
@@ -361,6 +362,7 @@ export class UndercookedGame {
 
   openAttackSelect() {
     audio.ensureContext();
+    audio.intendedTrack = null;
     audio.stopBGM();
     this.attackSelectPage = Math.floor((this.attackSelectIndex || 0) / 12);
     this.mode = 'ATTACK_SELECT';
@@ -1156,17 +1158,38 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'
     ]);
 
+    const MUSIC_ENABLED_KEY = 'undercooked_music_v1';
+    try {
+      const savedMusic = localStorage.getItem(MUSIC_ENABLED_KEY);
+      audio.setMusicEnabled(savedMusic === '1');
+    } catch {
+      audio.setMusicEnabled(false);
+    }
+
     const btnMute = document.getElementById('btnMute');
     const btnDrawerMute = document.getElementById('btnDrawerMute');
+    const btnDrawerMusic = document.getElementById('btnDrawerMusic');
+    const btnJukeboxMusicToggle = document.getElementById('btnJukeboxMusicToggle');
     const syncMuteButtons = () => {
       if (btnMute) btnMute.textContent = audio.muted ? '🔇' : '🔊';
-      if (btnDrawerMute) btnDrawerMute.textContent = audio.muted ? '🔇 Audio: OFF' : '🔊 Audio: ON';
+      if (btnDrawerMute) btnDrawerMute.textContent = audio.muted ? '🔇 SFX: OFF' : '🔊 SFX: ON';
+      if (btnDrawerMusic) {
+        btnDrawerMusic.textContent = audio.musicEnabled ? '🎵 Music: ON' : '🎵 Music: OFF';
+        btnDrawerMusic.classList.toggle('active', audio.musicEnabled);
+      }
+      if (btnJukeboxMusicToggle) {
+        btnJukeboxMusicToggle.textContent = audio.musicEnabled ? '🎵 Music: ON' : '🎵 Music: OFF';
+        btnJukeboxMusicToggle.classList.toggle('active', audio.musicEnabled);
+      }
     };
 
     const ensureTitleMusic = () => {
       audio.ensureContext();
-      if (game.mode === 'TITLE' && !audio.currentTrack) {
-        audio.playBGM('title');
+      if (game.mode === 'TITLE') {
+        audio.intendedTrack = 'title';
+        if (audio.musicEnabled && !audio.currentTrack) {
+          audio.playBGM('title');
+        }
       }
     };
 
@@ -1176,6 +1199,9 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
           const modal = document.getElementById(mid);
           if (modal && !modal.classList.contains('hidden')) {
             modal.classList.add('hidden');
+            if (mid === 'jukeboxModal' && !audio.musicEnabled) {
+              audio.stopBGM();
+            }
             return;
           }
         }
@@ -1498,6 +1524,28 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     btnMute?.addEventListener('click', () => handleMuteToggle(btnMute));
     btnDrawerMute?.addEventListener('click', () => handleMuteToggle(btnDrawerMute));
 
+    const handleMusicToggle = (btn) => {
+      audio.ensureContext();
+      const next = audio.toggleMusicEnabled();
+      try {
+        localStorage.setItem(MUSIC_ENABLED_KEY, next ? '1' : '0');
+      } catch {
+        // Ignore storage errors
+      }
+      if (next && !audio.intendedTrack) {
+        audio.intendedTrack = game.mode === 'BATTLE' ? `phase${Math.min(5, Math.max(1, game.battle.phase || 1))}` : 'title';
+      }
+      if (next && audio.intendedTrack && !audio.currentTrack) {
+        audio.playBGM(audio.intendedTrack);
+      }
+      audio.menuSelect();
+      syncMuteButtons();
+      renderJukeboxGrid?.();
+      btn?.blur();
+    };
+    btnDrawerMusic?.addEventListener('click', () => handleMusicToggle(btnDrawerMusic));
+    btnJukeboxMusicToggle?.addEventListener('click', () => handleMusicToggle(btnJukeboxMusicToggle));
+
     const rngVolume = document.getElementById('rngVolume');
     rngVolume?.addEventListener('input', () => {
       audio.ensureContext();
@@ -1588,7 +1636,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
         card.appendChild(sEl);
         card.addEventListener('click', () => {
           audio.ensureContext();
-          audio.playBGM(tr.id);
+          audio.playBGM(tr.id, { preview: true });
           if (jbNow) jbNow.textContent = `NOW PLAYING: ${tr.title} — ${tr.subtitle} (${Math.round(tr.bpm * audio.tempoMult)} BPM)`;
           renderJukeboxGrid();
         });
@@ -1620,18 +1668,26 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
 
     btnJukebox?.addEventListener('click', () => {
       closeDrawerFocus();
+      if (jbNow && !audio.currentTrack) {
+        jbNow.textContent = audio.musicEnabled
+          ? 'Select a track to play.'
+          : 'Music is OFF by default. Click a track to preview.';
+      }
       renderJukeboxGrid();
       jbModal?.classList.remove('hidden');
       if (!jbRafId) jbRafId = window.requestAnimationFrame(drawJukeboxViz);
     });
-    btnCloseJukebox?.addEventListener('click', () => {
+    const closeJukeboxModal = () => {
       jbModal?.classList.add('hidden');
+      if (!audio.musicEnabled) {
+        audio.stopBGM();
+      }
       canvas.focus();
-    });
+    };
+    btnCloseJukebox?.addEventListener('click', closeJukeboxModal);
     jbModal?.addEventListener('click', (e) => {
       if (e.target === jbModal) {
-        jbModal.classList.add('hidden');
-        canvas.focus();
+        closeJukeboxModal();
       }
     });
     btnJukeboxStop?.addEventListener('click', () => {
@@ -1727,7 +1783,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
         modGrid.innerHTML = '';
         const defs = [
           { key: 'ironman', title: 'Ironman (1 HP)', desc: 'Survive at 1/1 Max HP with Assist disabled.' },
-          { key: 'hyperSpeed', title: 'Hyper Speed (1.35x)', desc: '35% faster bullets & intensified music tempo.' },
+          { key: 'hyperSpeed', title: 'Hyper Speed (1.35x)', desc: '35% faster bullets & intensified attack pacing.' },
           { key: 'invertedGravity', title: 'Inverted Gravity', desc: 'Flips all Blue SOUL gravity directions upside down.' },
           { key: 'mirrorBox', title: 'Mirror Horizon', desc: 'Reverses Left/Right steering inside Battle Box.' }
         ];

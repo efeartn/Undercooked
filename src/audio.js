@@ -34,6 +34,8 @@ class SoundEngine {
     this.waves = {};
 
     this.muted = false;
+    this.musicEnabled = false;
+    this.intendedTrack = null;
     this.volume = 0.72;
     this.tempoMult = 1.0;
     this.beatPulse = 0;
@@ -108,8 +110,8 @@ class SoundEngine {
         this.sfxGain = this.ctx.createGain();
 
         this.master.gain.value = this.muted ? 0 : this.volume;
-        this.bgmGain.gain.value = 0.44;
-        this.sfxGain.gain.value = 0.54;
+        this.bgmGain.gain.value = this.musicEnabled ? 0.44 : 0;
+        this.sfxGain.gain.value = 0.58;
 
         this._initPeriodicWaves();
 
@@ -260,6 +262,23 @@ class SoundEngine {
   toggleMute() {
     this.setMuted(!this.muted);
     return this.muted;
+  }
+
+  setMusicEnabled(enabled) {
+    this.musicEnabled = Boolean(enabled);
+    if (this.bgmGain && this.ctx) {
+      this.bgmGain.gain.setTargetAtTime(this.musicEnabled ? 0.44 : 0, this.ctx.currentTime, 0.02);
+    }
+    if (!this.musicEnabled) {
+      this.stopBGM();
+    } else if (this.intendedTrack && !this.currentTrack) {
+      this.playBGM(this.intendedTrack);
+    }
+    return this.musicEnabled;
+  }
+
+  toggleMusicEnabled() {
+    return this.setMusicEnabled(!this.musicEnabled);
   }
 
   _tone(fStart, fEnd, duration, type = 'square', gainPeak = 0.22, dest = 'sfx', delay = 0) {
@@ -592,11 +611,17 @@ class SoundEngine {
   }
 
   transitionToBGM(trackName) {
-    if (this.currentTrack === trackName) return;
+    const resolved = TRACKS[trackName] ? trackName : 'phase1';
+    this.intendedTrack = resolved;
+    if (!this.musicEnabled) {
+      this.stopBGM();
+      return;
+    }
+    if (this.currentTrack === resolved) return;
     if (this.ensureContext() && !this.muted) {
       this._scheduleCrash(this.ctx.currentTime + 0.01);
     }
-    this.playBGM(trackName);
+    this.playBGM(resolved);
   }
 
   getVisualizerData(outArray) {
@@ -619,13 +644,23 @@ class SoundEngine {
 
   // --- Legato-Aware Orchestral & Rock Sequencer ---
 
-  playBGM(trackName) {
+  playBGM(trackName, { preview = false } = {}) {
     const resolved = TRACKS[trackName] ? trackName : 'phase1';
+    if (!preview) {
+      this.intendedTrack = resolved;
+    }
+    if (!this.musicEnabled && !preview) {
+      this.stopBGM();
+      return;
+    }
     if (this.currentTrack === resolved) return;
     this.stopBGM();
     this.currentTrack = resolved;
     this.stepIndex = 0;
     if (!this.ensureContext()) return;
+    if (this.bgmGain) {
+      this.bgmGain.gain.setTargetAtTime(0.44, this.ctx.currentTime, 0.02);
+    }
     this.nextNoteTime = this.ctx.currentTime + 0.05;
     this.schedulerTimer = setInterval(() => this._scheduleLoop(), 25);
   }
@@ -635,6 +670,9 @@ class SoundEngine {
     if (this.schedulerTimer) {
       clearInterval(this.schedulerTimer);
       this.schedulerTimer = null;
+    }
+    if (!this.musicEnabled && this.bgmGain && this.ctx) {
+      this.bgmGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.02);
     }
   }
 
